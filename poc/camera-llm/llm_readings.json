@@ -1,0 +1,104 @@
+{
+  "a_intrare_zi.jpg": {
+    "people_in_queue": 32,
+    "people_range": [
+      28,
+      36
+    ],
+    "queue_type": "entry_scan",
+    "servers_visible": 1,
+    "queue_shape": "single_line",
+    "confidence": 0.85,
+    "occlusion_notes": "rear of line partially obscured",
+    "lighting_notes": "bright daylight",
+    "latency_s": 11.9,
+    "assumed_service_rate_per_min": 6.0,
+    "wait_min_little": 5.3,
+    "model": "xai:grok-4.3"
+  },
+  "b_bar_noapte.jpg": {
+    "people_in_queue": 42,
+    "people_range": [
+      35,
+      50
+    ],
+    "queue_type": "bar",
+    "servers_visible": 3,
+    "queue_shape": "swarm",
+    "confidence": 0.85,
+    "occlusion_notes": "dense overlapping heads, partial view of bar front",
+    "lighting_notes": "strong colored beams (purple/red/blue), haze/smoke, low ambient",
+    "latency_s": 11.8,
+    "assumed_service_rate_per_min": 4.5,
+    "wait_min_little": 9.3,
+    "model": "xai:grok-4.3"
+  },
+  "c_toalete_amurg.jpg": {
+    "people_in_queue": 23,
+    "people_range": [
+      21,
+      25
+    ],
+    "queue_type": "toilets",
+    "servers_visible": 0,
+    "queue_shape": "single_line",
+    "confidence": 0.88,
+    "occlusion_notes": "few partial backs, low occlusion",
+    "lighting_notes": "dusk, mixed festival lighting",
+    "latency_s": 15.2,
+    "assumed_service_rate_per_min": 0.4,
+    "wait_min_little": 57.5,
+    "model": "xai:grok-4.3"
+  },
+  "d_cashless_topup.jpg": {
+    "people_in_queue": 62,
+    "people_range": [
+      55,
+      70
+    ],
+    "queue_type": "cashless_topup",
+    "servers_visible": 2,
+    "queue_shape": "zigzag",
+    "confidence": 0.82,
+    "occlusion_notes": "barriers and overlapping people hide some individuals",
+    "lighting_notes": "bright sunlight with distinct shadows",
+    "latency_s": 15.9,
+    "assumed_service_rate_per_min": 2.0,
+    "wait_min_little": 31.0,
+    "model": "xai:grok-4.3"
+  },
+  "e_food_truck.jpg": {
+    "people_in_queue": 6,
+    "people_range": [
+      6,
+      6
+    ],
+    "queue_type": "food",
+    "servers_visible": 1,
+    "queue_shape": "single_line",
+    "confidence": 0.9,
+    "occlusion_notes": "none",
+    "lighting_notes": "bright daylight",
+    "latency_s": 12.0,
+    "assumed_service_rate_per_min": 0.5,
+    "wait_min_little": 12.0,
+    "model": "xai:grok-4.3"
+  },
+  "f_dens_ploaie_noapte.jpg": {
+    "people_in_queue": 380,
+    "people_range": [
+      320,
+      450
+    ],
+    "queue_type": "security",
+    "servers_visible": 9,
+    "queue_shape": "swarm",
+    "confidence": 0.75,
+    "occlusion_notes": "dense umbrellas + rain obscure count",
+    "lighting_notes": "harsh spotlight glare, night scene",
+    "latency_s": 12.4,
+    "assumed_service_rate_per_min": 18.0,
+    "wait_min_little": 21.1,
+    "model": "xai:grok-4.3"
+  }
+}
