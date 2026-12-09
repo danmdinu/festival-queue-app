@@ -1,0 +1,94 @@
+{
+  "front_a_bar_markere.jpg": {
+    "visible_people_in_queue": 115,
+    "people_range": [
+      95,
+      135
+    ],
+    "queue_end_visible": false,
+    "queue_end_marker": "beyond_20m",
+    "queue_end_distance_m": 35,
+    "lanes": 2,
+    "servers_visible": 1,
+    "queue_type": "bar",
+    "occlusion_level": "medium",
+    "confidence": 0.75,
+    "notes": "dense queue past 20m markers, barriers form 2 lanes",
+    "latency_s": 10.6,
+    "L_direct_count": 115,
+    "L_marker_x_density": 122,
+    "wait_min_count": 76.7,
+    "wait_min_marker": 81.3,
+    "assumed_service_rate_per_min": 1.5,
+    "model": "xai:grok-4.3"
+  },
+  "front_b_fara_markere.jpg": {
+    "visible_people_in_queue": 32,
+    "people_range": [
+      1,
+      32
+    ],
+    "queue_end_visible": false,
+    "queue_end_marker": "unknown",
+    "queue_end_distance_m": null,
+    "lanes": 1,
+    "servers_visible": 1,
+    "queue_type": "entry_scan",
+    "occlusion_level": "medium",
+    "confidence": 0.75,
+    "notes": "single long queue, end out of frame, one staff at desk",
+    "latency_s": 12.8,
+    "L_direct_count": 32,
+    "L_marker_x_density": null,
+    "wait_min_count": 5.3,
+    "wait_min_marker": null,
+    "assumed_service_rate_per_min": 6.0,
+    "model": "xai:grok-4.3"
+  },
+  "front_c_intrare_markere.jpg": {
+    "visible_people_in_queue": 48,
+    "people_range": [
+      42,
+      55
+    ],
+    "queue_end_visible": false,
+    "queue_end_marker": "beyond_20 m",
+    "queue_end_distance_m": null,
+    "lanes": 1,
+    "servers_visible": 1,
+    "queue_type": "entry_scan",
+    "occlusion_level": "medium",
+    "confidence": 0.72,
+    "notes": "single corridor, multiple 20m signs, front staff visible, end extends beyond frame",
+    "latency_s": 19.0,
+    "L_direct_count": 48,
+    "L_marker_x_density": null,
+    "wait_min_count": 8.0,
+    "wait_min_marker": null,
+    "assumed_service_rate_per_min": 6.0,
+    "model": "xai:grok-4.3"
+  },
+  "front_d_nivel_ochi.jpg": {
+    "visible_people_in_queue": 48,
+    "people_range": [
+      40,
+      55
+    ],
+    "queue_end_visible": false,
+    "queue_end_marker": "unknown",
+    "queue_end_distance_m": null,
+    "lanes": 1,
+    "servers_visible": 1,
+    "queue_type": "bar",
+    "occlusion_level": "medium",
+    "confidence": 0.8,
+    "notes": "long single-file queue, bar counter visible left, end not in frame",
+    "latency_s": 15.9,
+    "L_direct_count": 48,
+    "L_marker_x_density": null,
+    "wait_min_count": 32.0,
+    "wait_min_marker": null,
+    "assumed_service_rate_per_min": 1.5,
+    "model": "xai:grok-4.3"
+  }
+}
