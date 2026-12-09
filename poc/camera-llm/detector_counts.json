@@ -1,0 +1,182 @@
+{
+  "a_intrare_zi.jpg": {
+    "yolo11n.pt": {
+      "plain": 24,
+      "plain_roi": 23,
+      "tiled": 29,
+      "tiled_roi": 27,
+      "sec_plain": 0.16,
+      "sec_tiled": 0.24
+    },
+    "yolo11x.pt": {
+      "plain": 23,
+      "plain_roi": 22,
+      "tiled": 27,
+      "tiled_roi": 26,
+      "sec_plain": 0.84,
+      "sec_tiled": 2.48
+    }
+  },
+  "b_bar_noapte.jpg": {
+    "yolo11n.pt": {
+      "plain": 24,
+      "plain_roi": 20,
+      "tiled": 29,
+      "tiled_roi": 25,
+      "sec_plain": 0.04,
+      "sec_tiled": 0.22
+    },
+    "yolo11x.pt": {
+      "plain": 30,
+      "plain_roi": 26,
+      "tiled": 37,
+      "tiled_roi": 28,
+      "sec_plain": 0.53,
+      "sec_tiled": 2.22
+    }
+  },
+  "c_toalete_amurg.jpg": {
+    "yolo11n.pt": {
+      "plain": 26,
+      "plain_roi": 18,
+      "tiled": 33,
+      "tiled_roi": 19,
+      "sec_plain": 0.05,
+      "sec_tiled": 0.21
+    },
+    "yolo11x.pt": {
+      "plain": 18,
+      "plain_roi": 18,
+      "tiled": 25,
+      "tiled_roi": 20,
+      "sec_plain": 0.55,
+      "sec_tiled": 2.2
+    }
+  },
+  "d_cashless_topup.jpg": {
+    "yolo11n.pt": {
+      "plain": 38,
+      "plain_roi": 31,
+      "tiled": 49,
+      "tiled_roi": 36,
+      "sec_plain": 0.04,
+      "sec_tiled": 0.23
+    },
+    "yolo11x.pt": {
+      "plain": 38,
+      "plain_roi": 33,
+      "tiled": 44,
+      "tiled_roi": 33,
+      "sec_plain": 0.5,
+      "sec_tiled": 2.18
+    }
+  },
+  "e_food_truck.jpg": {
+    "yolo11n.pt": {
+      "plain": 17,
+      "plain_roi": 6,
+      "tiled": 22,
+      "tiled_roi": 6,
+      "sec_plain": 0.04,
+      "sec_tiled": 0.21
+    },
+    "yolo11x.pt": {
+      "plain": 20,
+      "plain_roi": 6,
+      "tiled": 20,
+      "tiled_roi": 6,
+      "sec_plain": 0.46,
+      "sec_tiled": 2.12
+    }
+  },
+  "f_dens_ploaie_noapte.jpg": {
+    "yolo11n.pt": {
+      "plain": 1,
+      "plain_roi": 1,
+      "tiled": 4,
+      "tiled_roi": 4,
+      "sec_plain": 0.04,
+      "sec_tiled": 0.2
+    },
+    "yolo11x.pt": {
+      "plain": 16,
+      "plain_roi": 16,
+      "tiled": 30,
+      "tiled_roi": 30,
+      "sec_plain": 0.46,
+      "sec_tiled": 2.2
+    }
+  },
+  "front_a_bar_markere.jpg": {
+    "yolo11n.pt": {
+      "plain": 28,
+      "plain_roi": 12,
+      "tiled": 43,
+      "tiled_roi": 16,
+      "sec_plain": 0.04,
+      "sec_tiled": 0.2
+    },
+    "yolo11x.pt": {
+      "plain": 34,
+      "plain_roi": 13,
+      "tiled": 42,
+      "tiled_roi": 16,
+      "sec_plain": 0.47,
+      "sec_tiled": 2.36
+    }
+  },
+  "front_b_fara_markere.jpg": {
+    "yolo11n.pt": {
+      "plain": 17,
+      "plain_roi": 16,
+      "tiled": 24,
+      "tiled_roi": 22,
+      "sec_plain": 0.04,
+      "sec_tiled": 0.2
+    },
+    "yolo11x.pt": {
+      "plain": 20,
+      "plain_roi": 19,
+      "tiled": 26,
+      "tiled_roi": 25,
+      "sec_plain": 0.49,
+      "sec_tiled": 2.08
+    }
+  },
+  "front_c_intrare_markere.jpg": {
+    "yolo11n.pt": {
+      "plain": 20,
+      "plain_roi": 16,
+      "tiled": 30,
+      "tiled_roi": 19,
+      "sec_plain": 0.04,
+      "sec_tiled": 0.19
+    },
+    "yolo11x.pt": {
+      "plain": 27,
+      "plain_roi": 25,
+      "tiled": 33,
+      "tiled_roi": 26,
+      "sec_plain": 0.5,
+      "sec_tiled": 2.04
+    }
+  },
+  "front_d_nivel_ochi.jpg": {
+    "yolo11n.pt": {
+      "plain": 14,
+      "plain_roi": 7,
+      "tiled": 22,
+      "tiled_roi": 14,
+      "sec_plain": 0.04,
+      "sec_tiled": 0.19
+    },
+    "yolo11x.pt": {
+      "plain": 22,
+      "plain_roi": 15,
+      "tiled": 22,
+      "tiled_roi": 13,
+      "sec_plain": 0.47,
+      "sec_tiled": 2.1
+    }
+  }
+}
