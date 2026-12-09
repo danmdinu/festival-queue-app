@@ -33,7 +33,7 @@ Ritmul de servire λ în runda 2 vine tot din presupunerile din runda 1 (scanare
 
 ## Verdict
 1. Camera din față plus marcaje **nu bate** numărarea capetelor de sus pe aceste imagini. Merge doar când coada e un culoar clar delimitat (b, c: eroare sub 10%). Când capătul cozii se pierde în mulțime, LLM-ul numără tot publicul (a: 115 în loc de ~20).
-2. Metoda cu marcaje n-a putut fi testat cinstit, pentru că generatorul de imagini a pus semne duplicate („20 m” de două ori). Pe teren, semnele reale și unice sunt o condiție obligatorie, nu un detaliu.
+2. Metoda cu marcaje n-a putut fi testată cinstit, pentru că generatorul de imagini a pus semne duplicate („20 m” de două ori). Pe teren, semnele reale și unice sunt o condiție obligatorie, nu un detaliu.
 3. La nivelul ochilor, ocluzia e chiar mai rea decât ne așteptam: se văd clar 3–4 oameni, iar LLM-ul inventează o lungime de ~48. Și sunt fețe în prim-plan, adică cea mai proastă variantă GDPR.
 4. Avantajul real al camerei din față e că poate **măsura λ** (câți plătesc sau intră pe minut). Asta rezolvă cea mai mare problemă din runda 1, timpul de așteptare greșit din λ presupus.
 
