@@ -146,6 +146,7 @@ function Photo({ src, alt, caption, note }: { src: string; alt: string; caption:
         width={1600}
         height={900}
         decoding="sync"
+        style={{ filter: "none", transform: "none" }}
         className="block h-auto w-full bg-[#111]"
       />
       <figcaption className="px-3 py-2 text-sm font-semibold">
