@@ -3,6 +3,7 @@ import { busiestHour, hourlyWait, peakSlots } from "../../lib/hours";
 import { detailPane, displayedWait, formatMin, queuePill } from "../../lib/metrics";
 import { useNow } from "../../lib/useNow";
 import type { Stand } from "../../types";
+import { SafetyBanner } from "./SafetyBanner";
 import { StageTimeline } from "./StageTimeline";
 
 export function WavesTab({ stands, startedAt }: { stands: Stand[]; startedAt: number }) {
@@ -17,7 +18,40 @@ export function WavesTab({ stands, startedAt }: { stands: Stand[]; startedAt: nu
 
   return (
     <section className="grid gap-4">
+      <SafetyBanner stands={stands} />
       <StageTimeline startedAt={startedAt} />
+      <article className="rounded-[24px] border border-[#242424] bg-[#111] p-4 md:p-5">
+        <h2 className="font-display text-xl font-extrabold uppercase tracking-wide">Densitate acum, înainte de val</h2>
+        <ul className="mt-4 grid gap-3">
+          {[...stands]
+            .sort((a, b) => displayedWait(b) - displayedWait(a))
+            .slice(0, 6)
+            .map((stand) => (
+              <li key={stand.id}>
+                <div className="mb-1 flex items-center justify-between gap-3 text-sm">
+                  <span>
+                    <span className="mr-2 rounded-full border border-[#c1a5fc]/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#c1a5fc]">
+                      {queuePill(stand)}
+                    </span>
+                    {stand.name}
+                  </span>
+                  <span className="tabular-nums text-white/70">
+                    {stand.live.queueCount} oameni · {formatMin(displayedWait(stand))}
+                  </span>
+                </div>
+                <div className="h-2 overflow-hidden rounded-full bg-[#242424]">
+                  <div
+                    className="h-full rounded-full"
+                    style={{
+                      width: `${Math.min(100, (displayedWait(stand) / 20) * 100)}%`,
+                      background: displayedWait(stand) >= 12 ? "#ff6a6a" : displayedWait(stand) >= 6 ? "#ddbb63" : "#74ca3b",
+                    }}
+                  />
+                </div>
+              </li>
+            ))}
+        </ul>
+      </article>
       <article className="rounded-[24px] border border-[#242424] bg-[#111] p-4 md:p-5">
         <h2 className="font-display text-xl font-extrabold uppercase tracking-wide">Valuri pe ore</h2>
         <p className="mt-1 text-sm text-white/55">

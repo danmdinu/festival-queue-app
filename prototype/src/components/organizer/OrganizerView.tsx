@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { detailPane, displayedWait, formatMin, queuePill, totals, type DetailPane } from "../../lib/metrics";
+import { detailPane, displayedWait, formatMin, queuePill, STATUS_COLOR, statusFromWait, totals, type DetailPane } from "../../lib/metrics";
 import { useStore } from "../../state/store";
 import { DaySummaryTab } from "./DaySummaryTab";
 import { DetailTab } from "./DetailTab";
@@ -27,7 +27,7 @@ const JUMPS: { id: DetailPane; label: string }[] = [
 ];
 
 export function OrganizerView() {
-  const { state, openCamera } = useStore();
+  const { state, openCamera, toggleSim } = useStore();
   const [tab, setTab] = useState<MainTab>("dashboard");
   const [pane, setPane] = useState<DetailPane>("intrari");
   const kpi = totals(state.stands);
@@ -54,6 +54,16 @@ export function OrganizerView() {
             {item.label}
           </button>
         ))}
+        <button
+          type="button"
+          aria-pressed={state.liveSim}
+          className={`focus-ring ml-auto rounded-full px-4 py-2 text-sm font-semibold ${
+            state.liveSim ? "bg-[#ffa0d1] text-black" : "border border-[#242424] text-white/80"
+          }`}
+          onClick={toggleSim}
+        >
+          Simulare live
+        </button>
       </div>
 
       {tab === "dashboard" && (
@@ -75,7 +85,13 @@ export function OrganizerView() {
                   onClick={() => openDetail(item.id)}
                 >
                   <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#ffa4d7]">{item.label}</span>
-                  <span className="mt-1 block font-display text-2xl font-extrabold tabular-nums">{formatMin(avg)}</span>
+                  <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-[#242424]">
+                    <span
+                      className="block h-full rounded-full"
+                      style={{ width: `${Math.min(100, (avg / 20) * 100)}%`, background: STATUS_COLOR[statusFromWait(avg)] }}
+                    />
+                  </span>
+                  <span className="mt-2 block font-display text-2xl font-extrabold tabular-nums">{formatMin(avg)}</span>
                   <span className="mt-1 block text-xs text-white/50">
                     {people} oameni{worst ? ` · ${queuePill(worst)}` : ""}
                   </span>
@@ -88,7 +104,15 @@ export function OrganizerView() {
       )}
 
       {tab === "val" && <WavesTab stands={state.stands} startedAt={state.showStartedAt} />}
-      {tab === "analiza" && <DetailTab stands={state.stands} pane={pane} onPane={setPane} />}
+      {tab === "analiza" && (
+        <DetailTab
+          stands={state.stands}
+          trail={state.waitTrail}
+          pane={pane}
+          onPane={setPane}
+          onOpenCamera={openCamera}
+        />
+      )}
       {tab === "sumar" && <DaySummaryTab stands={state.stands} />}
 
       {state.cameraStandId && (

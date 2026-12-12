@@ -85,7 +85,17 @@ export function OpsQueues({ stands, filter }: { stands: Stand[]; filter: "toate"
                   </dd>
                 </div>
               </dl>
-              <p className={`mt-3 text-xs font-semibold ${online ? "text-[#74ca3b]" : "text-[#ff6a6a]"}`}>
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#242424]">
+                <div
+                  className="h-full rounded-full"
+                  style={{ width: `${Math.min(100, (displayedWait(stand) / 20) * 100)}%`, background: STATUS_COLOR[status] }}
+                />
+              </div>
+              <p className="mt-2 text-xs text-white/70">
+                {stand.capacity.open} / {stand.capacity.max} {stand.capacity.unit} deschise · {stand.capacity.staff} oameni acum,{" "}
+                {stand.capacity.recommended} la vârf
+              </p>
+              <p className={`mt-2 text-xs font-semibold ${online ? "text-[#74ca3b]" : "text-[#ff6a6a]"}`}>
                 {online ? "Cameră activă" : "Cameră offline"}
                 <span className="font-normal text-white/40"> · {stand.live.camera.cameraId}</span>
               </p>

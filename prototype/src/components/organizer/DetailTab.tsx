@@ -1,18 +1,14 @@
 import {
-  balking,
   detailPane,
   displayedWait,
-  formatMin,
-  formatNum,
-  formatRon,
-  serviceDiagnosis,
-  standRevenue,
-  STATUS_COLOR,
-  statusOf,
+  isSeller,
   type DetailPane,
 } from "../../lib/metrics";
-import { opsAction } from "../../lib/metrics";
 import type { Stand } from "../../types";
+import { OpsQueues } from "./OpsQueues";
+import { SalesBoard } from "./SalesBoard";
+import { StandCard } from "./StandCard";
+import { WaitBreakdown } from "./WaitBreakdown";
 
 const PANES: { id: DetailPane; label: string }[] = [
   { id: "intrari", label: "Intrări" },
@@ -21,26 +17,23 @@ const PANES: { id: DetailPane; label: string }[] = [
   { id: "utilitati", label: "Utilități" },
 ];
 
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <p className="text-[11px] uppercase tracking-[0.12em] text-white/40">{label}</p>
-      <p className="mt-1 text-sm font-semibold tabular-nums">{value}</p>
-    </div>
-  );
-}
-
 export function DetailTab({
   stands,
+  trail,
   pane,
   onPane,
+  onOpenCamera,
 }: {
   stands: Stand[];
+  trail: Record<string, number[]>;
   pane: DetailPane;
   onPane: (pane: DetailPane) => void;
+  onOpenCamera: (id: string) => void;
 }) {
   const rows = stands.filter((stand) => detailPane(stand) === pane).sort((a, b) => displayedWait(b) - displayedWait(a));
   const commercial = pane === "food" || pane === "bar";
+  const avg = rows.length ? rows.reduce((sum, stand) => sum + displayedWait(stand), 0) / rows.length : 0;
+  const busiest = rows[0];
 
   return (
     <section className="grid gap-4">
@@ -60,46 +53,39 @@ export function DetailTab({
           </button>
         ))}
       </div>
-      <div className="grid gap-3">
-        {rows.map((stand) => {
-          const loss = balking(stand);
-          const speed = serviceDiagnosis(stand);
-          const online = stand.live.camera.online !== false;
-          return (
-            <article key={stand.id} className="rounded-[24px] border border-[#242424] bg-[#111] p-4">
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                  <h3 className="font-display text-lg font-extrabold uppercase tracking-wide">{stand.name}</h3>
-                  <p className="text-xs text-white/45">{stand.zone}</p>
-                </div>
-                <span className="rounded-full px-2.5 py-1 text-[11px] font-bold uppercase text-black" style={{ background: STATUS_COLOR[statusOf(stand)] }}>
-                  {formatMin(displayedWait(stand))}
-                </span>
-              </div>
-              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <Stat label="Oameni" value={formatNum(stand.live.queueCount, 0)} />
-                <Stat label="Ritm" value={`${formatNum(stand.live.serviceRatePerMin, 1)} pers/min`} />
-                <Stat label="Deschise" value={`${stand.capacity.open} / ${stand.capacity.max} ${stand.capacity.unit}`} />
-                <Stat label="Staff" value={`${stand.capacity.staff} / ${stand.capacity.recommended} la vârf`} />
-                {commercial && <Stat label="Vânzări live" value={formatRon(standRevenue(stand))} />}
-                {commercial && <Stat label="Pierderi / oră" value={formatRon(loss.lostRonPerHour)} />}
-                {commercial && <Stat label="Servire" value={`${formatNum(speed.seconds, 0)} sec/comandă`} />}
-                <Stat label="Cameră" value={online ? "Activă" : "Offline"} />
-              </div>
-              {commercial && stand.live.products.length > 0 && (
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {stand.live.products.map((product) => (
-                    <li key={product.id} className="rounded-full border border-[#242424] px-3 py-1 text-xs">
-                      {product.name} · {formatNum(product.unitsSold, 0)} · {formatRon(product.unitsSold * product.priceRon)}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {!commercial && <p className="mt-3 text-sm text-white/75">{opsAction(stand, stands)}</p>}
-            </article>
-          );
-        })}
-      </div>
+
+      <WaitBreakdown stands={rows} trail={trail} avgWait={avg} />
+
+      {commercial ? (
+        <>
+          <SalesBoard stands={rows.filter(isSeller)} />
+          <div className="grid gap-4 xl:grid-cols-2">
+            {rows.map((stand) => (
+              <StandCard key={stand.id} stand={stand} />
+            ))}
+          </div>
+        </>
+      ) : (
+        <OpsQueues stands={rows} filter="toate" />
+      )}
+
+      <section className="flex flex-wrap items-center justify-between gap-3 rounded-[24px] border border-[#242424] bg-[#111] p-4">
+        <div>
+          <h2 className="font-display text-lg font-extrabold uppercase tracking-wide">Cadre live</h2>
+          <p className="mt-1 max-w-xl text-sm text-white/55">
+            Flux simulat pentru punctul din categoria asta: status, zonă ROI și numărul din coadă.
+          </p>
+        </div>
+        {busiest && (
+          <button
+            type="button"
+            className="focus-ring rounded-full bg-[#ffa0d1] px-4 py-2 text-sm font-semibold text-black"
+            onClick={() => onOpenCamera(busiest.id)}
+          >
+            Cadre live
+          </button>
+        )}
+      </section>
     </section>
   );
 }
