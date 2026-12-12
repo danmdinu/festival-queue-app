@@ -6,13 +6,15 @@ const cases = [
     title: "Trecători prin fața cozii",
     image: sceneUrl("e_food_truck"),
     alt: "Food truck văzut de sus, cu o coadă scurtă",
+    note: "Poză făcută pentru test, nu o filmare de la festival.",
     fact: "Fără zona cozii, sistemul numără 20 de oameni în loc de 6. La mâncare, ziua, mai lasă pe dinafară 29 de trecători.",
     fix: "Desenăm o dată zona cozii, la fiecare stand.",
   },
   {
     title: "Cameră pusă prea jos (la nivelul ochilor)",
     image: sceneUrl("front_d_nivel_ochi"),
-    alt: "Coadă filmată de la înălțimea ochilor",
+    alt: "Poză de test cu o coadă văzută de la înălțimea ochilor",
+    note: "Poză făcută pentru test, nu o filmare de la festival.",
     fact: "După primii 3–4 oameni, restul se acoperă. AI-ul general spune 48, deși se văd cam 16. La Trenta Pizza, ca să compensăm, am înmulțit cu 2,6 și cu 2,9, încă neverificat.",
     fix: "Camera se pune sus, la 3–4 metri, și se ajustează o dată pentru acea cameră.",
   },
@@ -26,7 +28,8 @@ const cases = [
   {
     title: "Coadă lipită de mulțime",
     image: sceneUrl("front_a_bar_markere"),
-    alt: "Bar văzut de sus, cu culoar și mulțime în jur",
+    alt: "Poză de test cu un bar văzut de sus, culoar și mulțime în jur",
+    note: "Poză făcută pentru test, nu o filmare de la festival.",
     fact: "AI-ul general numără toată mulțimea: 115, față de ~20 pe culoar.",
     fix: "Zona cozii ține doar culoarul: 18 oameni.",
   },
@@ -65,6 +68,7 @@ export function CornerCases() {
             )}
             <div className="p-4">
               <h3 className="font-display text-lg font-extrabold">{item.title}</h3>
+              {item.note ? <p className="mt-1 text-xs text-white/45">{item.note}</p> : null}
               <p className="mt-2 text-sm leading-snug text-white/75">{item.fact}</p>
               <p className="mt-2 text-sm leading-snug text-[#ffa4d7]">{item.fix}</p>
             </div>
