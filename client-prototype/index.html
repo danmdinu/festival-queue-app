@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="ro" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NIBIRU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter+Tight:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#000;--fg:#fff;--card:#111;--card2:#0a0a0a;--sep:#242424;--line:#242424;--muted:rgba(255,255,255,.62);--muted2:rgba(255,255,255,.38);
+--pink:#ffa0d1;--pinkText:#ffa4d7;--pinkBorder:#ff93d9;--purple:#c1a5fc;--blue:#bce7ff;--green:#74ca3b;--amber:#ddbb63;--red:#ff6a6a;
+--greenT:#74ca3b;--amberT:#ddbb63;--redT:#ff6a6a;--glowP:40%;--glowK:42%;--mapbg:#070707;--path:#1b1b1b;--zone:rgba(255,255,255,.34);--zonefill:rgba(255,255,255,.035);
+--navbg:rgba(10,10,10,.88);--chipbg:#0d0d0d;--inv:#fff;--invfg:#000}
+[data-theme=light]{--bg:#fff;--fg:#303030;--card:#f7ede2;--card2:#fbf5ee;--sep:#ebebeb;--line:rgba(48,48,48,.09);--muted:rgba(0,0,0,.6);--muted2:rgba(0,0,0,.38);
+--pinkText:#bd2a83;--amber:#d9b24d;--greenT:#3c8312;--amberT:#8f6b0c;--redT:#d12f2f;--glowP:28%;--glowK:32%;--mapbg:#fbf5ee;--path:#efe2d2;--zone:rgba(48,48,48,.45);--zonefill:rgba(48,48,48,.04);
+--navbg:rgba(255,255,255,.9);--chipbg:#fff;--inv:#303030;--invfg:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;background:#050505;color:var(--fg);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+input{font:inherit;color:inherit}
+svg{display:block}
+.disp{font-family:'Inter Tight','Archivo',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.eyebrow{font-family:'Inter Tight','Archivo',sans-serif;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--pinkText)}
+.stage{height:100%;display:flex;flex-direction:column;align-items:center;background:radial-gradient(60% 50% at 50% 0%,rgba(193,165,252,.2),transparent 70%),radial-gradient(60% 50% at 50% 100%,rgba(255,160,209,.18),transparent 70%),#050505}
+.ctl{display:flex;justify-content:center;gap:12px;padding:14px 16px 4px;flex:none}
+.seg{display:inline-flex;background:#0f0f0f;border:1px solid #242424;border-radius:999px;padding:3px;gap:2px}
+.seg button{padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.62);white-space:nowrap}
+.seg button.on{background:var(--pink);color:#000}
+.stagebody{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.scaler{transform-origin:center center}
+.frame{width:412px;height:866px;padding:11px;border-radius:62px;background:linear-gradient(145deg,#2b2b2e,#0c0c0d 40%,#1c1c1f);box-shadow:0 0 0 1.5px #3a3a3e,0 40px 90px rgba(0,0,0,.7),0 0 120px rgba(193,165,252,.14)}
+.app{width:390px;height:844px;border-radius:51px;overflow:hidden;position:relative;background:var(--bg);color:var(--fg);isolation:isolate}
+.isl{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:112px;height:32px;background:#000;border-radius:20px;z-index:60}
+.aura{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(90% 55% at 50% -6%,color-mix(in oklab,var(--purple) var(--glowP),transparent),transparent 62%),radial-gradient(90% 50% at 50% 106%,color-mix(in oklab,var(--pink) var(--glowK),transparent),transparent 58%)}
+.sb{display:none;position:absolute;top:0;left:0;right:0;height:44px;align-items:flex-end;justify-content:space-between;padding:0 30px 6px 34px;font-weight:700;font-size:15px;z-index:70;pointer-events:none}
+.framed .sb,.showsb .sb{display:flex}
+.sb .r{display:flex;gap:6px;align-items:center}
+.col{position:absolute;inset:0;display:flex;flex-direction:column;z-index:1}
+.framed .col,.showsb .col{padding-top:44px}
+.hdr{display:flex;gap:10px;align-items:center;padding:10px 20px 8px;flex:none}
+.logo{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--inv);color:var(--invfg)}
+.search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;background:var(--chipbg);border:1px solid var(--line);color:var(--muted)}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:14px;color:var(--fg)}
+.search input::placeholder{color:var(--muted2)}
+.ibtn{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--chipbg);border:1px solid var(--line);position:relative}
+.badge{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;border-radius:9px;background:var(--pink);color:#000;font-size:10.5px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.badge:empty{display:none}
+#main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px 0 170px;scrollbar-width:none}
+#main::-webkit-scrollbar,.hs::-webkit-scrollbar,.sheetScroll::-webkit-scrollbar,.chips::-webkit-scrollbar,#chatBody::-webkit-scrollbar{display:none}
+.pad{padding:0 20px}
+.h2{margin:0;font-size:20px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;padding:32px 20px 14px}
+.link{color:var(--pinkText);font-size:13px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px}
+.hs{display:flex;gap:12px;overflow-x:auto;padding:0 20px 4px;scrollbar-width:none}
+.hs>*{flex:none}
+.nav{position:absolute;left:0;right:0;bottom:0;z-index:20;padding:8px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 45%,transparent)}
+.nav .in{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--navbg);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:30px;padding:5px}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;border-radius:24px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.nav button.on{background:color-mix(in oklab,var(--pink) 22%,transparent);color:var(--pinkText)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 20px;scrollbar-width:none}
+.chip{flex:none;padding:9px 16px;border-radius:999px;border:1px solid var(--sep);font-size:13px;font-weight:600;background:var(--chipbg);white-space:nowrap}
+[data-theme=light] .chip{border-color:rgba(48,48,48,.18)}
+.chip.on{background:var(--pink);color:#000;border-color:var(--pink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 22px;border-radius:999px;background:var(--pink);color:#000;font-weight:700;font-size:15px;white-space:nowrap}
+.btn.sm{height:38px;padding:0 16px;font-size:13.5px}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--sep)}
+.btn.block{width:100%}
+.btn:active,.chip:active,.ibtn:active{transform:scale(.97)}
+.st{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.st i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.green{color:var(--greenT);background:color-mix(in oklab,var(--green) 14%,transparent)}
+.st.yellow{color:var(--amberT);background:color-mix(in oklab,var(--amber) 14%,transparent)}
+.st.red{color:var(--redT);background:color-mix(in oklab,var(--red) 14%,transparent)}
+.pp{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:color-mix(in oklab,var(--pink) 20%,transparent);border:1px solid color-mix(in oklab,var(--pink) 45%,transparent);color:var(--pinkText);font-weight:700;font-size:12px;white-space:nowrap}
+.t-green{color:var(--greenT)}.t-yellow{color:var(--amberT)}.t-red{color:var(--redT)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.green{background:var(--green)}.dot.yellow{background:var(--amber)}.dot.red{background:var(--red)}
+.meta{font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.num{font-family:'Inter Tight';font-weight:800;line-height:1;letter-spacing:-.03em}
+.num span{font-family:'Space Grotesk';font-size:.38em;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:0}
+/* home */
+.hero{margin:12px 20px 0;padding:22px 20px 20px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in oklab,var(--purple) 16%,var(--card)),var(--card) 60%)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 14px}
+.gate{padding:16px;border-radius:22px;background:color-mix(in oklab,var(--bg) 55%,transparent);border:1px solid var(--line);display:block;width:100%}
+.gate small{display:block;font-size:12px;color:var(--muted);margin-bottom:10px;height:15px}
+.gate .num{font-size:46px}
+.gate.best{border-color:color-mix(in oklab,var(--green) 55%,transparent)}
+.hero p{margin:0 0 18px;font-size:14px;color:var(--muted)}
+.hero p b{color:var(--fg)}
+.nx{margin:20px 20px 0;padding:20px;border-radius:24px;border:1.5px solid var(--pinkBorder);display:flex;gap:14px;align-items:center;width:calc(100% - 40px);background:color-mix(in oklab,var(--pink) 7%,var(--card))}
+.nx b{display:block;font-size:16px;line-height:1.3;margin:6px 0 4px}
+.nx span{font-size:13px;color:var(--muted)}
+.nx .go{margin-left:auto;color:var(--pinkText);flex:none}
+.fc{width:176px;padding:18px;border-radius:24px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.fc b.n{font-size:15.5px}
+.fc .num{font-size:42px;margin:10px 0 8px}
+/* map */
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 16px}
+.mhead h1{margin:0;font-size:26px}
+.pill{display:flex;background:var(--chipbg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.pill button{padding:7px 15px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted)}
+.pill button.on{background:var(--fg);color:var(--bg)}
+.mapwrap{margin:16px 20px 0;border-radius:28px;overflow:hidden;position:relative;border:1px solid var(--line);aspect-ratio:360/440;background:var(--mapbg);touch-action:none;user-select:none;-webkit-user-select:none}
+.mc{position:absolute;inset:0;transform-origin:0 0;--ik:1}
+.mc svg.mapsvg{position:absolute;inset:0;width:100%;height:100%}
+.heat{position:absolute;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;aspect-ratio:1}
+.heat.red{background:radial-gradient(circle,rgba(255,106,106,.62),rgba(255,106,106,0) 68%)}
+.heat.yellow{background:radial-gradient(circle,rgba(221,187,99,.5),rgba(221,187,99,0) 68%)}
+.heat.green{background:radial-gradient(circle,rgba(116,202,59,.34),rgba(116,202,59,0) 68%)}
+.gsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pin{position:absolute;width:34px;height:34px;transform:translate(-50%,-50%) scale(var(--ik));z-index:3}
+.pin .pn{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;color:#000;border:2.5px solid color-mix(in oklab,var(--bg) 80%,transparent);box-shadow:0 4px 12px rgba(0,0,0,.3);font-family:'Inter Tight';font-weight:800;font-size:14.5px}
+.pin.green .pn{background:var(--green)}.pin.yellow .pn{background:var(--amber)}.pin.red .pn{background:var(--red)}
+.pin.red .pn::after,.pin.focus .pn::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--red);opacity:0;animation:ring 1.6s infinite}
+.pin.focus .pn::after{border-color:var(--pink);opacity:1}
+.pin.focus{z-index:6}.pin.focus .pn{box-shadow:0 0 0 4px var(--pink)}
+.pin .pb{position:absolute;right:-9px;top:-9px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--pink);color:#000;font-size:9.5px;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg)}
+.pin .pl{position:absolute;top:38px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9.5px;font-weight:700;color:var(--fg);text-shadow:0 0 4px var(--bg),0 0 4px var(--bg),0 0 8px var(--bg)}
+.pin.dim{opacity:.13;pointer-events:none}
+.you{position:absolute;transform:translate(-50%,-50%) scale(var(--ik));z-index:2;width:0;height:0}
+.you i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--blue);border:3px solid #fff;animation:pulse 2s infinite}
+.mctl{position:absolute;right:12px;top:12px;z-index:8;display:flex;flex-direction:column;gap:6px}
+.mctl button{width:36px;height:36px;border-radius:50%;background:var(--navbg);border:1px solid var(--line);display:grid;place-items:center;backdrop-filter:blur(8px)}
+.legend{display:flex;gap:16px;padding:14px 22px 0;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.guide{margin:14px 20px 0;padding:8px 8px 8px 16px;border-radius:999px;background:var(--pink);color:#000;font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.guide button{background:#000;color:#fff;border-radius:999px;padding:7px 14px;font-size:12px}
+.row{display:flex;gap:14px;align-items:center;padding:18px 20px;margin:0 20px 12px;border-radius:24px;background:var(--card);border:1px solid var(--line);width:calc(100% - 40px)}
+.row .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.row .rt{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.row .rt .num{font-size:30px}
+.row h3{margin:0;font-size:16px}
+/* sheet */
+.layer{position:absolute;inset:0;z-index:40}
+.back{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .3s}
+.sheet{position:absolute;left:0;right:0;bottom:0;top:60px;background:var(--bg);border-radius:32px 32px 0 0;transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.9,.25,1);overflow:hidden;border-top:1px solid var(--line);display:flex;flex-direction:column}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 40% at 50% -6%,color-mix(in oklab,var(--purple) var(--glowP),transparent),transparent 62%),radial-gradient(90% 40% at 50% 108%,color-mix(in oklab,var(--pink) var(--glowK),transparent),transparent 58%)}
+.open .back{opacity:1}.open .sheet{transform:none}
+.grab{width:42px;height:5px;border-radius:3px;background:var(--muted2);margin:9px auto 0;flex:none;position:relative}
+.sheetScroll{flex:1;overflow-y:auto;position:relative;padding:14px 24px 130px;scrollbar-width:none}
+.xbtn{position:absolute;top:14px;right:18px;z-index:3}
+.sname{margin:6px 0 0;font-size:30px;line-height:1.05;padding-right:50px}
+.bigw{display:flex;align-items:baseline;gap:8px;margin:22px 0 12px}
+.bigw .num{font-size:92px}
+.bigw span.u{font-size:22px;font-weight:600;color:var(--muted)}
+.lvl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.upd{font-size:12px;color:var(--muted2);margin-top:12px}
+.alt{margin-top:28px;padding:20px;border-radius:26px;border:1.5px solid var(--pinkBorder);background:color-mix(in oklab,var(--pink) 8%,var(--card))}
+.alt h3{margin:8px 0 6px;font-size:19px;line-height:1.2}
+.alt p{margin:0 0 16px;font-size:14px;line-height:1.45;color:var(--muted)}
+.alt p b{color:var(--fg)}
+.offer{margin-top:20px;padding:20px;border-radius:26px;background:var(--card);border:1px solid var(--line);display:flex;gap:16px;align-items:center}
+.offer .num{font-size:40px;color:var(--pinkText)}
+.offer p{margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.4}
+.alertrow{margin-top:20px;display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:24px;background:var(--card);border:1px solid var(--line);font-size:14.5px;font-weight:600;line-height:1.3}
+.alertrow small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:3px}
+.alertrow>div{flex:1}
+.sw{width:50px;height:30px;border-radius:15px;background:var(--sep);position:relative;flex:none;transition:.25s;border:1px solid var(--line)}
+[data-theme=light] .sw{background:#e0d4c6}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.sw.on{background:var(--pink)}.sw.on::after{left:22px}
+.actbar{position:absolute;left:20px;right:20px;bottom:24px;z-index:5}
+.actbar .btn{height:56px;width:100%;box-shadow:0 12px 30px color-mix(in oklab,var(--pink) 30%,transparent)}
+/* program */
+.otitle{padding:8px 20px 6px}.otitle h1{margin:8px 0 0;font-size:30px;line-height:1.02}
+.lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);padding:26px 20px 12px}
+.dep{margin:26px 20px 0;padding:22px 20px;border-radius:28px;border:1.5px solid var(--pinkBorder);background:linear-gradient(150deg,color-mix(in oklab,var(--pink) 16%,var(--card)),var(--card) 65%)}
+.dep .num{font-size:60px;color:var(--pinkText);margin:12px 0 12px}
+.dep p{margin:0 0 18px;font-size:14px;line-height:1.5;color:var(--muted)}
+.dep p b{color:var(--fg)}
+.tl{margin:26px 20px 0;padding-left:26px;position:relative}
+.tl::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;background:var(--sep)}
+.ti{position:relative;margin-bottom:16px}
+.ti::before{content:"";position:absolute;left:-26px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--purple)}
+.ti.tip::before{border-color:var(--pink);background:var(--pink)}
+.cc{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.cc .num{font-size:22px;color:var(--pinkText);min-width:56px}
+.cc b{display:block;font-size:16px}.cc small{color:var(--muted);font-size:12.5px}
+.tc{padding:20px;border-radius:24px;border:1px solid color-mix(in oklab,var(--pink) 50%,transparent);background:color-mix(in oklab,var(--pink) 6%,var(--card))}
+.tc p{margin:8px 0 16px;font-size:14px;line-height:1.5;color:var(--muted)}.tc p b{color:var(--fg)}
+/* cashless */
+.wband{margin:12px 20px 0;height:190px;border-radius:30px;padding:22px;position:relative;overflow:hidden;color:#000;background:linear-gradient(135deg,#c1a5fc 0%,#ffa0d1 75%,#ffafaf 100%)}
+.wband svg.w{position:absolute;right:-30px;bottom:-30px;opacity:.22;width:250px}
+.wband small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.7;position:relative}
+.wband .num{font-size:54px;position:relative;margin-top:10px}.wband .num span{color:#000;opacity:.7}
+.wband .bt{position:absolute;left:22px;right:22px;bottom:18px;display:flex;justify-content:space-between;font-size:12px;font-weight:600}
+.tops{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 20px 0}
+.tops button{height:56px;border-radius:20px;border:1.5px solid var(--pinkBorder);font-weight:800;font-size:16px;font-family:'Inter Tight';display:flex;align-items:center;justify-content:center;background:var(--card2)}
+[data-theme=light] .tops button{background:#fff}
+.al{display:flex;align-items:center;gap:14px;padding:16px 18px;margin:0 20px 10px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.al .mid{flex:1;min-width:0}.al b{font-size:15px;display:block}.al small{color:var(--muted);font-size:12.5px}
+.seg2{display:grid;gap:4px;background:var(--card);border-radius:999px;padding:4px;border:1px solid var(--line);margin:0 20px}
+.seg2 button{padding:10px 4px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted);text-align:center}
+.seg2 button.on{background:var(--pink);color:#000}
+/* pass */
+.vwrap{position:absolute;inset:0;display:grid;place-items:center;padding:24px;transform:scale(.93);opacity:0;transition:.3s}
+.open .vwrap{transform:none;opacity:1}
+.vpass{width:100%;max-width:340px;background:var(--bg);border-radius:30px;overflow:hidden;border:1.5px solid var(--pinkBorder);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.vtop{background:linear-gradient(135deg,#ffa0d1,#c1a5fc);color:#000;padding:24px;text-align:center}
+.vtop .vey{font-family:'Inter Tight';font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:11.5px}
+.vtop h2{margin:6px 0 0;font-size:24px}
+.vbig{font-family:'Inter Tight';font-weight:800;font-size:70px;line-height:1.05;letter-spacing:-.03em}
+.vtop p{margin:6px 0 0;font-size:13px;font-weight:500}
+.vperf{border-top:2px dashed var(--sep)}
+.vbot{padding:20px 24px 24px;text-align:center}
+.vbot small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.vtime{font-family:'Inter Tight';font-weight:800;font-size:50px;line-height:1.1;font-variant-numeric:tabular-nums}
+.vbar{height:6px;border-radius:3px;background:var(--sep);margin:8px 0 12px;overflow:hidden}.vbar i{display:block;height:100%;background:var(--pink);width:100%}
+.vcode{font-size:12px;color:var(--muted)}
+/* nibi */
+#nibiBtn{position:absolute;right:20px;bottom:100px;z-index:22;height:46px;padding:0 18px 0 14px;border-radius:999px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;color:#000;background:linear-gradient(135deg,#c1a5fc,#ffa0d1);box-shadow:0 8px 28px color-mix(in oklab,var(--pink) 40%,transparent),0 0 0 4px color-mix(in oklab,var(--purple) 18%,transparent)}
+#nibiBtn svg{fill:#000}
+.chat{display:flex;flex-direction:column;height:100%;position:relative}
+.chat .hd{padding:16px 24px 10px;flex:none;position:relative}
+.chat .hd b{display:block;font-size:19px;font-family:'Inter Tight';font-weight:800}
+.chat .hd span{font-size:12.5px;color:var(--muted)}
+#chatBody{flex:1;overflow-y:auto;padding:8px 20px 12px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none;position:relative}
+.msg{max-width:88%;padding:14px 16px;border-radius:20px;font-size:14px;line-height:1.5}
+.msg b{font-weight:700}
+.msg.nb{background:var(--card);border:1px solid var(--line);border-top-left-radius:6px;align-self:flex-start}
+.msg.me{background:var(--pink);color:#000;align-self:flex-end;border-top-right-radius:6px;font-weight:500}
+.ncard{margin-top:12px;padding:14px;border-radius:18px;background:color-mix(in oklab,var(--bg) 60%,transparent);border:1px solid var(--line)}
+.ncard .t{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ncard .t b{font-size:14.5px}
+.ncard .t .num{font-size:24px}
+.ncard .m{font-size:12px;color:var(--muted);margin:3px 0 10px;display:flex;gap:8px;align-items:center}
+.ncard .bs{display:flex;gap:8px}
+.ncard .bs .btn{flex:1;height:36px;padding:0 10px;font-size:13px}
+.typing{display:flex;gap:5px;padding:16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted2);animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+.qchips{display:flex;gap:8px;overflow-x:auto;padding:4px 20px 10px;flex:none;scrollbar-width:none}
+.qchips::-webkit-scrollbar{display:none}
+.qchips .chip{font-size:12.5px;padding:8px 14px}
+.cin{display:flex;gap:10px;padding:6px 20px 26px;flex:none}
+.cin input{flex:1;height:48px;border-radius:999px;border:1px solid var(--sep);background:var(--chipbg);padding:0 18px;outline:0;font-size:14.5px}
+.cin input:focus{border-color:var(--pinkBorder)}
+.cin button{width:48px;height:48px;border-radius:50%;background:var(--pink);color:#000;display:grid;place-items:center;flex:none}
+#toast{position:absolute;left:20px;right:20px;top:60px;z-index:90;display:flex;justify-content:center;pointer-events:none}
+.toast{background:var(--fg);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:600;box-shadow:0 10px 34px rgba(0,0,0,.45);display:flex;align-items:center;gap:8px;animation:tin .35s cubic-bezier(.2,1.2,.4,1)}
+.toast.out{opacity:0;transform:translateY(-10px);transition:.3s}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(188,231,255,.7)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes ring{0%{transform:scale(.9);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+@keyframes tin{from{opacity:0;transform:translateY(-14px) scale(.95)}}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+@media (max-width:520px){
+ body{background:var(--bg)}
+ .ctl{display:none}.stage{display:block;background:none}.stagebody{display:block;height:100%}
+ .scaler{transform:none!important;width:100%;height:100%}
+ .frame{width:100%;height:100%;padding:0;border-radius:0;background:none;box-shadow:none}
+ .app{width:100%;height:100%;border-radius:0}.isl{display:none}
+ .framed .sb{display:none}.showsb .sb{display:flex}
+ .framed .col{padding-top:0}.showsb .col{padding-top:44px}
+ .hdr{padding-top:max(10px,env(safe-area-inset-top))}
+}
+</style></head>
+<body class="framed">
+<div class="stage">
+ <div class="ctl"><div class="seg"><button data-act="time" data-t="19:30" data-timebtn="19:30" class="on">19:30</button><button data-act="time" data-t="21:30" data-timebtn="21:30">21:30</button><button data-act="time" data-t="23:30" data-timebtn="23:30">23:30</button></div>
+ <div class="seg"><button data-act="theme" data-t="dark" data-themebtn="dark" class="on">Dark</button><button data-act="theme" data-t="light" data-themebtn="light">Light</button></div></div>
+ <div class="stagebody"><div class="scaler"><div class="frame"><div class="app" id="app">
+  <div class="aura"></div><div class="isl"></div>
+  <div class="sb"><span>9:41</span><span class="r"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.500" width="3" height="9.500" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.500" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg></span></div>
+  <div class="col">
+   <header class="hdr"><button class="logo" data-act="tab" data-tab="home" aria-label="NIBIRU"></button>
+    <label class="search"><span id="sIc"></span><input id="q" placeholder="Caută stand, zonă…" autocomplete="off" aria-label="Caută"></label>
+    <button class="ibtn" id="bellBtn" data-act="bell" aria-label="Alerte"><span class="badge" id="bellBadge"></span></button></header>
+   <main id="main"></main>
+  </div>
+  <button id="nibiBtn" data-act="nibi" aria-label="Nibi"></button>
+  <nav class="nav"><div class="in"></div></nav>
+  <div id="sheetLayer"></div><div id="passLayer"></div><div id="bellLayer"></div><div id="nibiLayer"></div><div id="toast"></div>
+ </div></div></div></div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ICONS={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>',map:'<path d="M12 21s-7-6.2-7-11.2A7 7 0 0 1 19 9.8C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/>',
+cal:'<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2"/>',
+bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+close:'<path d="M6 6l12 12M18 6 6 18"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',reset:'<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/>',
+walk:'<circle cx="13" cy="4.5" r="1.8"/><path d="m9.5 21 2-6-2.4-2.4 1.2-4.6 3.2.6 1.8 3.4 2.7.6M11.5 15l3.2 1.6 1 4.4"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',arrow:'<path d="M5 12h14m-5-5 5 5-5 5"/>',route:'<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h6a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h5.5"/>',
+tag:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.4"/><circle cx="17" cy="17" r="2.4"/>',send:'<path d="M5 12h14m-5-5 5 5-5 5"/>',nfc:'<path d="M8 8c2.5 2.5 2.5 5.5 0 8M12 5.5c4 3.5 4 9.5 0 13M16 3c5.5 4.5 5.5 13.5 0 18"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+star:'<path d="M12 3l1.9 5.3L19.5 10l-5.6 1.7L12 17l-1.9-5.3L4.5 10l5.6-1.7z" fill="currentColor" stroke="none"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor" stroke="none"/>'};
+const ic=(n,s=22,w=1.9)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[n]||'')+'</svg>';
+const LOGO='<svg width="28" height="28" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M7 14c4.500-5 8.500 5 13 0s8.500-5 13 0"/><path d="M7 21c4.500-5 8.500 5 13 0s8.500-5 13 0"/><path d="M7 28c4.500-5 8.500 5 13 0s8.500-5 13 0"/></svg>';
+const pad2=n=>String(n).padStart(2,'0');
+const hm=t=>{t=((Math.round(t)%1440)+1440)%1440;return pad2(Math.floor(t/60))+':'+pad2(t%60)};
+const tm=s=>{const [h,m]=s.split(':').map(Number);let t=h*60+m;if(t<360)t+=1440;return t};
+
+/* ===== DATE STANDURI (schema Camera Queue POC) ===== */
+const USER={x:36,y:51};
+const TIMES=['19:30','21:30','23:30'];
+const BASE=[
+ {id:'gate-main',n:'Intrarea Principală',c:'entrance',z:'Poarta Principală',x:14,y:90,r:14,w:[26,3,28]},
+ {id:'gate-n',n:'Intrarea Nord',c:'entrance',z:'Poarta Nord',x:50,y:8,r:14,w:[4,2,3]},
+ {id:'gate-e',n:'Intrarea Est',c:'entrance',z:'Poarta Est',x:92,y:50,r:14,w:[12,3,15]},
+ {id:'food-central',n:'Food Court Central',c:'food',z:'Food Court',x:50,y:40,r:4,w:[24,27,30]},
+ {id:'food-taco',n:'Taco Libre',c:'food',z:'Food Court Nord',x:68,y:22,r:3,w:[2,4,24]},
+ {id:'food-green',n:'Green Bowl',c:'food',z:'Garden',x:18,y:56,r:3,w:[3,2,4]},
+ {id:'food-burger',n:'Street Burger Nord',c:'food',z:'Food Court Nord',x:30,y:22,r:3,w:[4,26,32]},
+ {id:'food-kebab',n:'Kebab Station',c:'food',z:'Zona Est',x:80,y:40,r:3,w:[12,14,28]},
+ {id:'food-pizza',n:'Pizza Nova',c:'food',z:'Food Court Nord',x:20,y:36,r:3,w:[14,29,13]},
+ {id:'bar-main',n:'Bar Main Stage',c:'bar',z:'Main Stage',x:50,y:76,r:6,w:[29,31,32]},
+ {id:'bar-est',n:'Bar Est',c:'bar',z:'Zona Est',x:82,y:64,r:5,w:[3,4,26]},
+ {id:'bar-garden',n:'Bar Garden',c:'bar',z:'Garden',x:30,y:68,r:4,w:[12,15,3]},
+ {id:'cash-c',n:'Cashless Central',c:'cashless',z:'Plaza Centrală',x:50,y:58,r:5,w:[21,25,24]},
+ {id:'cash-n',n:'Cashless Nord',c:'cashless',z:'Zona Nord',x:76,y:9,r:5,w:[3,3,12]}];
+let stands=[];
+const statusOf=w=>w<5?'green':w<=15?'yellow':'red';
+function applyTime(t){
+ const i=TIMES.indexOf(t),now=Date.now();
+ stands=BASE.map((b,k)=>{
+  const w=b.w[i],ref=i>0?b.w[i-1]:b.w[1];let trend='flat';
+  if(i>0){if(w-ref>=3)trend='up';else if(ref-w>=3)trend='down'}else{if(ref-w>=3)trend='up';else if(w-ref>=3)trend='down'}
+  const st=statusOf(w),pp=(b.c==='food'||b.c==='bar')&&st==='green'?(w<=2?20:15):0;
+  const walk=Math.max(1,Math.round(Math.hypot((b.x-USER.x)*3.6,(b.y-USER.y)*4.4)*1.25/80));
+  return {stand_id:b.id,stand_name:b.n,category:b.c,zone:b.z,x:b.x,y:b.y,walk_minutes:walk,queue_count:w*b.r,wait_minutes:w,status:st,trend,
+   promo_percent:pp,promo_label:pp?('−'+pp+'% acum'):'',updated_at:new Date(now-(3+(k*5)%35)*1000).toISOString(),
+   menu:(b.c==='food'?[{name:'Meniul zilei',price:32},{name:'Porție mică',price:18},{name:'Băutură',price:12}]:b.c==='bar'?[{name:'Bere draft 0,5 L',price:16},{name:'Cocktail',price:32},{name:'Apă',price:8}]:[])};
+ });
+}
+const SM={green:'Liber',yellow:'Moderat',red:'Aglomerat'};
+const CAT={food:'Mâncare',bar:'Bar',cashless:'Cashless',entrance:'Intrare'};
+const byId=id=>stands.find(s=>s.stand_id===id);
+const ago=iso=>{const s=Math.max(1,Math.round((Date.now()-new Date(iso))/1000));return s<60?'acum '+s+' s':'acum '+Math.floor(s/60)+' min'};
+const statusPill=s=>'<span class="st '+s.status+'"><i></i>'+SM[s.status]+'</span>';
+const pp=s=>s.promo_percent?'<span class="pp">−'+s.promo_percent+'%</span>':'';
+function altFor(s){
+ if(s.status==='green')return null;
+ const c=stands.filter(o=>o.stand_id!==s.stand_id&&o.category===s.category&&o.status==='green'&&o.wait_minutes<=s.wait_minutes-4);
+ c.sort((a,b)=>(a.wait_minutes+a.walk_minutes*.4)-(b.wait_minutes+b.walk_minutes*.4));return c[0]||null}
+const gatesSorted=()=>stands.filter(s=>s.category==='entrance').sort((a,b)=>a.wait_minutes-b.wait_minutes);
+
+/* ===== LINEUP & PLAN ===== */
+const LINEUP=[
+ {id:'alt',time:'19:30',name:'Alternosfera',stage:'Main Stage',dur:50},
+ {id:'irina',time:'20:30',name:'Irina Rimes',stage:'Main Stage',dur:50},
+ {id:'smiley',time:'22:00',name:'Smiley',stage:'Main Stage',dur:70},
+ {id:'sub',time:'23:30',name:'Subcarpați',stage:'Main Stage',dur:60},
+ {id:'mahony',time:'00:45',name:'Mahony',stage:'Techno Tent',dur:75}];
+LINEUP.forEach(c=>{c.s=tm(c.time);c.e=c.s+c.dur});
+const S={theme:'dark',time:'19:30',tab:'home',view:'map',filter:'all',q:'',sheet:null,bell:false,nibi:false,passes:{},guide:null,focus:null,pend:null,
+ alerts:{'bar-main':{triggered:false}},reminder:false,remTime:'',remFor:'',sel:{irina:1,smiley:1,sub:1},travel:30,balance:245,stats:{min:38},
+ notes:[],mv:{k:1,tx:0,ty:0},chat:[],moved:false};
+const foodsSorted=()=>stands.filter(s=>s.category==='food').sort((a,b)=>a.wait_minutes-b.wait_minutes||a.walk_minutes-b.walk_minutes);
+function plan(){
+ const sel=LINEUP.filter(c=>S.sel[c.id]).sort((a,b)=>a.s-b.s),items=[];let dep=null;
+ if(sel[0]){const d=sel[0].s-45-S.travel;dep={t:d,arr:d+S.travel,c:sel[0],g:gatesSorted()[0]}}
+ sel.forEach((c,i)=>{
+  if(i>0){const fs=foodsSorted(),free=fs.filter(s=>s.wait_minutes<5);items.push({type:'food',c,w0:c.s-55,w1:c.s-35,top:(free.length?free:fs).slice(0,2),free:free.length>0})}
+  items.push({type:'c',c})});
+ return {sel,dep,items}}
+const tagF=x=>'<b>'+esc(x.stand_name)+'</b> — '+x.wait_minutes+' min'+(x.promo_percent?', −'+x.promo_percent+'%':'');
+function foodText(it){
+ if(it.free)return 'Vrei să-l prinzi pe <b>'+it.c.name+'</b> la <b>'+it.c.time+'</b>? Mergi la Food Court între <b>'+hm(it.w0)+'–'+hm(it.w1)+'</b> și alege un stand sub 5 min ('+it.top.map(tagF).join(' sau ')+').';
+ return 'Înainte de <b>'+it.c.name+'</b> ('+it.c.time+'): acum toate standurile au coadă. Cel mai scurt e '+tagF(it.top[0])+'. Încearcă între <b>'+hm(it.w0)+'–'+hm(it.w1)+'</b> sau setează o alertă.'}
+function nextStep(){
+ const P=plan(),f=P.items.find(i=>i.type==='food');
+ if(f)return {t:f.c.name+' la '+f.c.time+' · Mergi la mâncare '+hm(f.w0)+'–'+hm(f.w1),s:f.top[0].stand_name+' · '+f.top[0].wait_minutes+' min coadă'+(f.top[0].promo_percent?' · −'+f.top[0].promo_percent+'%':'')};
+ if(P.dep)return {t:'Pleacă de acasă la '+hm(P.dep.t),s:P.dep.g.stand_name+' · '+P.dep.g.wait_minutes+' min coadă'};
+ return {t:'Alege concertele tale',s:'Îți calculăm când să pleci și când să mănânci.'}}
+
+/* ===== UI ===== */
+let toastT;
+function toast(msg,i='check'){const t=$('#toast');t.innerHTML='<div class="toast">'+ic(i,17,2.4)+'<span>'+msg+'</span></div>';clearTimeout(toastT);
+ toastT=setTimeout(()=>{const e=$('.toast',t);if(e){e.classList.add('out');setTimeout(()=>t.innerHTML='',300)}},2400)}
+function showLayer(id,html){const L=$('#'+id);L.className='layer';L.innerHTML=html;requestAnimationFrame(()=>requestAnimationFrame(()=>L.classList.add('open')))}
+function hideLayer(id){const L=$('#'+id);L.classList.remove('open');setTimeout(()=>{if(!L.classList.contains('open')){L.innerHTML='';L.className=''}},380)}
+const alertCount=()=>Object.keys(S.alerts).length+(S.reminder?1:0);
+function updateChrome(){
+ $('#bellBadge').textContent=alertCount()||'';
+ $$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));
+ document.documentElement.dataset.theme=S.theme;
+ $$('[data-themebtn]').forEach(b=>b.classList.toggle('on',b.dataset.themebtn===S.theme));
+ $$('[data-timebtn]').forEach(b=>b.classList.toggle('on',b.dataset.timebtn===S.time));
+}
+const sec=(t,l)=>'<div class="sec"><h2 class="h2 disp">'+t+'</h2>'+(l||'')+'</div>';
+function viewHome(){
+ const main=byId('gate-main'),bg=gatesSorted().filter(s=>s.stand_id!=='gate-main')[0],ns=nextStep();
+ const free=stands.filter(s=>(s.category==='food'||s.category==='bar')&&s.wait_minutes<5).sort((a,b)=>a.wait_minutes-b.wait_minutes||b.promo_percent-a.promo_percent).slice(0,3);
+ const diff=main.wait_minutes-bg.wait_minutes;
+ return '<div class="hero"><div class="eyebrow">Coada la intrare acum</div><div class="duo">'+
+ '<button class="gate" data-act="open" data-id="'+main.stand_id+'"><small>'+esc(main.stand_name)+'</small><div class="num t-'+main.status+'">'+main.wait_minutes+'<span>min</span></div></button>'+
+ '<button class="gate best" data-act="open" data-id="'+bg.stand_id+'"><small>'+esc(bg.stand_name)+'</small><div class="num t-'+bg.status+'">'+bg.wait_minutes+'<span>min</span></div></button></div>'+
+ '<p>'+(diff>=4?'Prin <b>'+esc(bg.stand_name)+'</b> intri cu <b>'+diff+' min</b> mai repede.':'Intrările merg fluent acum.')+'</p>'+
+ '<button class="btn block" data-act="tab" data-tab="map">Deschide harta</button></div>'+
+ '<button class="nx" data-act="tab" data-tab="program"><div><div class="eyebrow">Următorul pas din programul tău</div><b>'+esc(ns.t)+'</b><span>'+esc(ns.s)+'</span></div><span class="go">'+ic('arrow',20,2.2)+'</span></button>'+
+ sec('Libere acum','<a class="link" data-act="filter" data-f="free" data-go="map">Vezi pe hartă</a>')+
+ '<div class="hs">'+free.map(s=>'<button class="fc" data-act="open" data-id="'+s.stand_id+'"><b class="n">'+esc(s.stand_name)+'</b><span class="meta">'+esc(s.zone)+' · '+s.walk_minutes+' min mers</span><div class="num t-green">'+s.wait_minutes+'<span>min</span></div>'+pp(s)+'</button>').join('')+'</div>';
+}
+const FILTERS=[['all','Toate'],['free','Sub 5 min'],['food','Mâncare'],['bar','Baruri'],['entrance','Intrări'],['cashless','Cashless']];
+function matches(s){const f=S.filter;
+ if(f==='free'&&s.wait_minutes>=5)return false;
+ if(['food','bar','entrance','cashless'].includes(f)&&s.category!==f)return false;
+ const q=S.q.trim().toLowerCase();if(q&&!(s.stand_name+' '+s.zone+' '+CAT[s.category]).toLowerCase().includes(q))return false;return true}
+function mapSvg(){return '<svg class="mapsvg" viewBox="0 0 360 440" preserveAspectRatio="none"><defs><radialGradient id="gS" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c1a5fc" stop-opacity=".55"/><stop offset="1" stop-color="#c1a5fc" stop-opacity="0"/></radialGradient>'+
+ '<linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bce7ff" stop-opacity=".26"/><stop offset="1" stop-color="#bce7ff" stop-opacity=".02"/></linearGradient>'+
+ '<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="currentColor" opacity=".12"/></pattern></defs>'+
+ '<rect width="360" height="440" fill="var(--mapbg)"/><rect width="360" height="440" fill="url(#dots)" style="color:var(--fg)"/>'+
+ '<path d="M0 0H360V50C330 60 310 42 280 50S230 60 200 48 150 42 120 50 50 60 0 46Z" fill="url(#gSea)"/>'+
+ '<rect x="10" y="10" width="340" height="420" rx="30" fill="none" stroke="var(--fg)" stroke-opacity=".12" stroke-dasharray="3 5"/>'+
+ '<g fill="none" stroke="var(--path)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M180 26V150L180 255 180 330"/><path d="M50 205H322"/><path d="M47 330 47 210 70 160"/><path d="M180 150 245 100"/><path d="M180 150 110 100"/><path d="M180 255 295 280"/><path d="M322 205 332 220"/></g>'+
+ '<g fill="var(--zonefill)" stroke="var(--fg)" stroke-opacity=".14" stroke-dasharray="4 4"><rect x="52" y="64" width="236" height="84" rx="28"/><rect x="240" y="140" width="84" height="76" rx="26"/></g>'+
+ '<ellipse cx="62" cy="255" rx="62" ry="92" fill="#74ca3b" fill-opacity=".06" stroke="#74ca3b" stroke-opacity=".25" stroke-dasharray="4 4"/>'+
+ '<circle cx="180" cy="410" r="100" fill="url(#gS)"/><path d="M106 440A74 74 0 0 1 254 440Z" fill="#c1a5fc" fill-opacity=".2" stroke="#c1a5fc" stroke-width="1.5"/>'+
+ '<path d="M278 440A40 40 0 0 1 348 420 40 40 0 0 1 348 440Z" fill="#bce7ff" fill-opacity=".14" stroke="#bce7ff" stroke-opacity=".6" stroke-width="1.2"/>'+
+ '<g font-family="Inter Tight,sans-serif" font-weight="800" letter-spacing="1.6" font-size="8.5" text-anchor="middle"><text x="62" y="352" fill="var(--zone)">GARDEN</text><text x="180" y="431" fill="#c1a5fc" font-size="10">MAIN STAGE</text><text x="52" y="30" fill="#bce7ff" opacity=".7">ZONA PLAJĂ</text></g>'+
+ '<g fill="var(--pink)"><rect x="162" y="8" width="36" height="5" rx="2.500"/><rect x="347" y="204" width="5" height="36" rx="2.500"/><rect x="28" y="426" width="36" height="5" rx="2.500"/></g></svg>'}
+function heatHtml(){return stands.map(s=>{const w=s.status==='red'?18+s.wait_minutes*.55:s.status==='yellow'?20:11;return '<div class="heat '+s.status+'" style="left:'+s.x+'%;top:'+s.y+'%;width:'+w.toFixed(1)+'%"></div>'}).join('')}
+function guideSvg(){const g=S.guide&&byId(S.guide);if(!g)return '';return '<svg class="gsvg" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="'+USER.x+'" y1="'+USER.y+'" x2="'+g.x+'" y2="'+g.y+'" stroke="#ffa0d1" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'}
+function row(s){return '<button class="row" data-act="open" data-id="'+s.stand_id+'"><div class="mid"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h3>'+esc(s.stand_name)+'</h3>'+pp(s)+'</div><div class="meta">'+esc(s.zone)+' · '+s.walk_minutes+' min mers</div></div><div class="rt"><div class="num t-'+s.status+'">'+s.wait_minutes+'<span>min</span></div></div></button>'}
+function viewMap(){
+ const list=stands.filter(matches).sort((a,b)=>a.wait_minutes-b.wait_minutes);
+ let h='<div class="mhead"><h1 class="disp">Hartă</h1><div class="pill"><button data-act="view" data-v="map" class="'+(S.view==='map'?'on':'')+'">Hartă</button><button data-act="view" data-v="list" class="'+(S.view==='list'?'on':'')+'">Listă</button></div></div>'+
+ '<div class="chips">'+FILTERS.map(f=>'<button class="chip '+(S.filter===f[0]?'on':'')+'" data-act="filter" data-f="'+f[0]+'">'+f[1]+'</button>').join('')+'</div>';
+ const g=S.guide&&byId(S.guide);
+ if(g)h+='<div class="guide"><span>Ghidare către '+esc(g.stand_name)+' · '+g.walk_minutes+' min mers</span><button data-act="noguide">Oprește</button></div>';
+ if(S.view==='map'){
+  h+='<div class="mapwrap"><div class="mc" id="mc">'+mapSvg()+heatHtml()+guideSvg()+stands.map(s=>'<button class="pin '+s.status+(matches(s)?'':' dim')+(S.focus===s.stand_id?' focus':'')+'" style="left:'+s.x+'%;top:'+s.y+'%" data-act="open" data-id="'+s.stand_id+'" aria-label="'+esc(s.stand_name)+'"><span class="pn">'+s.wait_minutes+'</span>'+(s.promo_percent?'<em class="pb">%</em>':'')+'<span class="pl">'+esc(s.stand_name.replace('Intrarea ','Intr. ').replace('Cashless ','Cash. '))+'</span></button>').join('')+'<div class="you" style="left:'+USER.x+'%;top:'+USER.y+'%"><i></i></div></div>'+
+  '<div class="mctl"><button data-act="mz" data-d="in" aria-label="Mărește">'+ic('plus',18,2.2)+'</button><button data-act="mz" data-d="out" aria-label="Micșorează">'+ic('minus',18,2.2)+'</button><button data-act="mz" data-d="reset" aria-label="Resetează harta">'+ic('reset',17,2)+'</button></div></div>'+
+  '<div class="legend"><span><i class="dot green"></i>sub 5 min</span><span><i class="dot yellow"></i>5–15 min</span><span><i class="dot red"></i>peste 15 min</span></div>';
+ }else h+='<div style="height:20px"></div>'+(list.length?list.map(row).join(''):'<div class="pad"><div class="card meta" style="justify-content:center">Niciun stand găsit.</div></div>');
+ return h}
+/* zoom / pan */
+function clampMV(){const w=$('.mapwrap');if(!w)return;const W=w.clientWidth,H=w.clientHeight,m=S.mv;m.k=Math.min(3.2,Math.max(1,m.k));m.tx=Math.min(0,Math.max(W-W*m.k,m.tx));m.ty=Math.min(0,Math.max(H-H*m.k,m.ty))}
+function applyMV(){const mc=$('#mc');if(!mc)return;clampMV();mc.style.transform='translate('+S.mv.tx+'px,'+S.mv.ty+'px) scale('+S.mv.k+')';mc.style.setProperty('--ik',(1/S.mv.k).toFixed(3))}
+function zoomAt(k2,cx,cy,b){b=b||{...S.mv};k2=Math.min(3.2,Math.max(1,k2));S.mv={k:k2,tx:cx-(cx-b.tx)*(k2/b.k),ty:cy-(cy-b.ty)*(k2/b.k)};applyMV()}
+function focusPin(id){const s=byId(id),w=$('.mapwrap');if(!s||!w)return;const W=w.clientWidth,H=w.clientHeight,k=2;S.mv={k,tx:W/2-s.x/100*W*k,ty:H/2-s.y/100*H*k};}
+const ptrs=new Map();let gst=null;
+const pdist=()=>{const p=[...ptrs.values()];return p.length<2?0:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)};
+document.addEventListener('pointerdown',e=>{const w=e.target.closest('.mapwrap');if(!w||e.target.closest('.mctl'))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});S.moved=false;gst={...S.mv,x:e.clientX,y:e.clientY,d:pdist()}});
+window.addEventListener('pointermove',e=>{if(!gst||!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ const w=$('.mapwrap');if(!w)return;
+ if(ptrs.size>=2&&gst.d){const r=w.getBoundingClientRect(),p=[...ptrs.values()];zoomAt(gst.k*pdist()/gst.d,(p[0].x+p[1].x)/2-r.left,(p[0].y+p[1].y)/2-r.top,gst);S.moved=true}
+ else if(ptrs.size===1){const dx=e.clientX-gst.x,dy=e.clientY-gst.y;if(Math.abs(dx)+Math.abs(dy)>6)S.moved=true;if(S.moved){S.mv.tx=gst.tx+dx;S.mv.ty=gst.ty+dy;applyMV()}}});
+const endP=e=>{ptrs.delete(e.pointerId);if(ptrs.size===1){const p=[...ptrs.values()][0];gst={...S.mv,x:p.x,y:p.y,d:0}}if(!ptrs.size)gst=null};
+window.addEventListener('pointerup',endP);window.addEventListener('pointercancel',endP);
+document.addEventListener('wheel',e=>{const w=e.target.closest('.mapwrap');if(!w)return;e.preventDefault();const r=w.getBoundingClientRect();zoomAt(S.mv.k*(e.deltaY<0?1.15:.87),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+
+function viewProgram(){
+ const P=plan(),main=byId('gate-main');
+ let o='<div class="otitle"><div class="eyebrow">Program</div><h1 class="disp">Planul tău<br>anti-coadă</h1></div>'+
+ '<div class="lbl">Concertele tale</div><div class="chips">'+LINEUP.map(c=>'<button class="chip '+(S.sel[c.id]?'on':'')+'" data-act="tog" data-id="'+c.id+'">'+(S.sel[c.id]?'<b>'+c.time+'</b> ':'<b style="color:var(--pinkText)">'+c.time+'</b> ')+c.name+'</button>').join('')+'</div>'+
+ '<div class="lbl" style="padding-top:22px">Cât stai de festival</div><div class="chips">'+[15,30,45].map(m=>'<button class="chip '+(S.travel===m?'on':'')+'" data-act="trav" data-m="'+m+'">'+m+' min</button>').join('')+'</div>';
+ if(P.dep){const d=P.dep,rush=Math.floor(Math.max(...BASE.filter(b=>b.id==='gate-main').map(b=>Math.max(...b.w)))/5)*5;
+  o+='<div class="dep"><div class="eyebrow">Când să pleci de acasă</div><div class="num">'+hm(d.t)+'</div><p>Pleacă la <b>'+hm(d.t)+'</b> · <b>Intrarea Principală</b> ajunge la <b>'+rush+'+ min</b> după '+hm(d.arr+5)+'. Prin <b>'+esc(d.g.stand_name)+'</b> intri în <b>'+d.g.wait_minutes+' min</b>.</p>'+
+  '<button class="btn block" data-act="rem" data-t="'+hm(d.t)+'" data-for="'+esc(d.c.name)+'">'+ic(S.reminder?'check':'bell',18,2.2)+(S.reminder?'Reminder setat · '+S.remTime:'Setează reminder')+'</button></div>';
+ }else o+='<div class="dep"><p style="margin:0">Alege cel puțin un concert și îți spunem când să pleci.</p></div>';
+ o+='<div class="tl">'+P.items.map(it=>it.type==='c'?
+  '<div class="ti"><div class="cc"><div class="num">'+it.c.time+'</div><div><b>'+it.c.name+'</b><small>'+it.c.stage+' · până la '+hm(it.c.e)+'</small></div></div></div>':
+  '<div class="ti tip"><div class="tc"><div class="eyebrow">Fereastră de mâncare</div><p>'+foodText(it)+'</p><button class="btn sm" data-act="jump" data-id="'+it.top[0].stand_id+'">Vezi pe hartă</button></div></div>').join('')+'</div>';
+ return o}
+function remRow(){return S.reminder?'<div class="al"><div class="mid"><b>Plecare de acasă · '+S.remTime+'</b><small>Reminder pentru '+esc(S.remFor)+'</small></div><button class="ibtn" style="width:36px;height:36px" data-act="rem" aria-label="Șterge">'+ic('close',15,2.2)+'</button></div>':''}
+function alertRows(){return Object.entries(S.alerts).map(([id,a])=>{const s=byId(id);return '<div class="al"><i class="dot '+s.status+'" style="width:11px;height:11px"></i><div class="mid"><b>'+esc(s.stand_name)+'</b><small>'+(a.triggered?'<span class="t-green">A scăzut sub 5 min — acum '+s.wait_minutes+' min</span>':'Te anunțăm sub 5 min · acum '+s.wait_minutes+' min')+'</small></div>'+(a.triggered?'<button class="btn sm" data-act="open" data-id="'+id+'">Vezi</button>':'')+'<button class="ibtn" style="width:36px;height:36px" data-act="rmalert" data-id="'+id+'" aria-label="Șterge alerta">'+ic('close',15,2.2)+'</button></div>'}).join('')}
+function countTo(el,from,to){const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function viewCash(){
+ const cc=byId('cash-c'),al=alertRows()+remRow();
+ return '<div class="otitle"><div class="eyebrow">Cashless</div><h1 class="disp">Brățara ta</h1></div>'+
+ '<div class="wband"><svg class="w" viewBox="0 0 200 200" fill="none" stroke="#000" stroke-width="5"><path d="M10 60c30-30 50 30 90 0s60-30 90 0"/><path d="M10 100c30-30 50 30 90 0s60-30 90 0"/><path d="M10 140c30-30 50 30 90 0s60-30 90 0"/></svg><small>Sold disponibil</small><div class="num"><span style="margin:0;font-size:inherit;opacity:1" id="balNum">'+S.balance+'</span><span> RON</span></div><div class="bt"><span>•••• 4821</span><span style="display:flex;gap:6px;align-items:center">'+ic('nfc',17,2.2)+'Atinge la plată</span></div></div>'+
+ '<div class="tops">'+[50,100,200].map(a=>'<button data-act="topup" data-a="'+a+'">+'+a+'</button>').join('')+'</div>'+
+ '<div class="pad" style="margin-top:16px"><div class="meta" style="line-height:1.45">Încarci din aplicație și sari peste cei <b style="color:var(--fg)">'+cc.wait_minutes+' min</b> de la '+esc(cc.stand_name)+'.</div></div>'+
+ sec('Alertele mele')+(al||'<div class="pad"><div class="card meta" style="justify-content:center">Nicio alertă activă.</div></div>')+
+ sec('Setări')+'<div class="lbl" style="padding-top:0">Ora festivalului</div><div class="seg2" style="grid-template-columns:repeat(3,1fr)">'+TIMES.map(t=>'<button data-act="time" data-t="'+t+'" data-timebtn="'+t+'" class="'+(S.time===t?'on':'')+'">'+t+'</button>').join('')+'</div>'+
+ '<div class="lbl">Aspect</div><div class="seg2" style="grid-template-columns:1fr 1fr"><button data-act="theme" data-t="dark" data-themebtn="dark" class="'+(S.theme==='dark'?'on':'')+'">Dark</button><button data-act="theme" data-t="light" data-themebtn="light" class="'+(S.theme==='light'?'on':'')+'">Light</button></div>'}
+/* ===== SHEET ===== */
+function sheetBody(s){
+ const alt=altFor(s),al=S.alerts[s.stand_id],ps=S.passes[s.stand_id];
+ let h='<div class="eyebrow">'+CAT[s.category]+' · '+esc(s.zone)+'</div><h1 class="sname disp">'+esc(s.stand_name)+'</h1>'+
+ '<div class="bigw"><div class="num t-'+s.status+'">'+s.wait_minutes+'</div><span class="u">min</span></div>'+
+ '<div class="lvl">'+statusPill(s)+'<span>'+s.queue_count+' persoane</span><span>·</span><span>'+s.walk_minutes+' min mers</span></div>'+
+ '<div class="upd">Actualizat <span data-ts="'+s.updated_at+'">'+ago(s.updated_at)+'</span></div>';
+ if(alt)h+='<div class="alt"><div class="eyebrow">Alternativă mai liberă</div><h3>Evită coada de '+s.wait_minutes+' min</h3><p><b>'+esc(alt.stand_name)+'</b> e la '+alt.walk_minutes+' min mers · '+alt.wait_minutes+' min coadă '+pp(alt)+'</p><button class="btn block" data-act="guide" data-id="'+alt.stand_id+'">Mergi la '+esc(alt.stand_name)+'</button></div>';
+ if(s.promo_percent)h+='<div class="offer"><div class="num">−'+s.promo_percent+'%</div><div><p>Stand liber acum — reducere la tejghea, fără comandă în aplicație.</p><button class="btn sm" data-act="pass" data-id="'+s.stand_id+'">'+(ps&&ps.exp>Date.now()?'Vezi pass-ul':'Activează pass-ul')+'</button></div></div>';
+ if(s.wait_minutes>=5||al)h+='<div class="alertrow"><div>Anunță-mă sub 5 min<small>'+(al?(al.triggered?'Coada e acum sub 5 min':'Alertă activă'):'Primești o notificare')+'</small></div><button class="sw '+(al?'on':'')+'" data-act="alert" data-id="'+s.stand_id+'" role="switch" aria-checked="'+(!!al)+'" aria-label="Alertă coadă"></button></div>';
+ return h}
+function renderSheet(reset){const s=byId(S.sheet);if(!s)return;const sc=$('#sheetBody');if(!sc)return;const top=reset?0:sc.scrollTop;sc.innerHTML=sheetBody(s);sc.scrollTop=top;
+ $('#cb').innerHTML='<button class="btn" data-act="guide" data-id="'+s.stand_id+'">'+ic('route',19,2.1)+'Ghidează-mă</button>'}
+function openSheet(id){
+ if(S.sheet&&$('#sheetBody')){S.sheet=id;renderSheet(true);return}
+ S.sheet=id;showLayer('sheetLayer','<div class="back" data-act="closesheet"></div><div class="sheet"><div class="grab"></div><button class="ibtn xbtn" data-act="closesheet" aria-label="Închide">'+ic('close',18,2.2)+'</button><div class="sheetScroll" id="sheetBody"></div><div class="actbar" id="cb"></div></div>');renderSheet(true)}
+function closeSheet(){S.sheet=null;hideLayer('sheetLayer')}
+/* pass */
+function openPass(id){const s=byId(id);if(!s)return;let p=S.passes[id];
+ if(!p||p.exp<=Date.now()){if(!s.promo_percent){toast('Oferta nu mai e activă','clock');return}p=S.passes[id]={exp:Date.now()+20*60000,pp:s.promo_percent};toast('Pass activat · 20 min','check')}
+ const code='NB-'+(1000+[...id].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%9000);
+ showLayer('passLayer','<div class="back" data-act="closepass"></div><div class="vwrap"><div class="vpass"><div class="vtop"><div class="vey">Ofertă la stand</div><h2 class="disp">'+esc(s.stand_name)+'</h2><div class="vbig">−'+p.pp+'%</div><p>Arată pass-ul la tejghea</p></div><div class="vperf"></div><div class="vbot"><small>Expiră în</small><div class="vtime" data-exp="'+p.exp+'">20:00</div><div class="vbar"><i></i></div><div class="vcode">'+code+' · o singură utilizare</div><div style="display:flex;gap:10px;margin-top:20px"><button class="btn" style="flex:1" data-act="guide" data-id="'+id+'">Ghidează-mă</button><button class="btn ghost" data-act="closepass">Închide</button></div></div></div></div>');tickP()}
+function tickP(){$$('[data-exp]').forEach(n=>{const l=+n.dataset.exp-Date.now();n.textContent=l>0?pad2(Math.floor(l/60000))+':'+pad2(Math.floor(l/1000)%60):'Expirat';const b=n.parentElement.querySelector('.vbar i');if(b)b.style.width=Math.max(0,l/12000)+'%'})}
+/* bell */
+function openBell(){S.bell=true;showLayer('bellLayer','<div class="back" data-act="closebell"></div><div class="sheet" style="top:auto;height:430px"><div class="grab"></div><button class="ibtn xbtn" data-act="closebell" aria-label="Închide">'+ic('close',18,2.2)+'</button><div class="sheetScroll" style="padding:18px 0 40px"><div class="eyebrow" style="padding:0 20px">Notificări</div><h1 class="disp" style="font-size:26px;margin:8px 20px 20px">Alerte active</h1>'+(alertRows()+remRow()||'<div class="pad"><div class="meta">Nicio alertă activă.</div></div>')+'</div></div>')}
+/* ===== NIBI ===== */
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const wtx=s=>'<b>'+esc(s.stand_name)+'</b> ('+s.wait_minutes+' min'+(s.promo_percent?', −'+s.promo_percent+'%':'')+')';
+function nibiAnswer(q){
+ const n=norm(q),has=(...k)=>k.some(x=>n.includes(x));
+ const gs=gatesSorted(),main=byId('gate-main'),bg=gs.filter(s=>s.stand_id!=='gate-main')[0]||gs[0];
+ const free=c=>stands.filter(s=>s.category===c&&s.wait_minutes<5).sort((a,b)=>a.wait_minutes-b.wait_minutes||a.walk_minutes-b.walk_minutes);
+ const low=c=>stands.filter(s=>s.category===c).sort((a,b)=>a.wait_minutes-b.wait_minutes);
+ const bad=stands.filter(s=>s.status==='red').sort((a,b)=>b.wait_minutes-a.wait_minutes);
+ let t='',ids=[],acts=[];
+ if(has('intrare','poarta','intru','acces')){
+  if(main.wait_minutes-bg.wait_minutes>=4){t='Ocolește <b>'+esc(main.stand_name)+'</b> ('+main.wait_minutes+' min) și intră pe <b>'+esc(bg.stand_name)+'</b>: doar '+bg.wait_minutes+' min, cu ~'+(main.wait_minutes-bg.wait_minutes)+' min mai repede. De la tine e la '+bg.walk_minutes+' min mers.'}
+  else t='Acum toate intrările merg bine. Cea mai liberă e <b>'+esc(bg.stand_name)+'</b> ('+bg.wait_minutes+' min).';
+  ids=[bg.stand_id];
+ }else if(has('plec','pleca','smiley','irina','alternosfera','subcarp','mahony','concert','program')){
+  const P=plan(),f=LINEUP.find(c=>n.includes(norm(c.name).split(' ')[0])),c=f||P.sel[0]||LINEUP[1],dep=c.s-45-S.travel;
+  t='Pentru <b>'+c.name+'</b> ('+c.time+') pleacă de acasă la <b>'+hm(dep)+'</b> (drum de '+S.travel+' min). Intră pe <b>'+esc(bg.stand_name)+'</b> ('+bg.wait_minutes+' min acum'+(main.wait_minutes>=15?', nu pe Principală — '+main.wait_minutes+' min':'')+') și fii la scenă pe la '+hm(c.s-15)+'.';
+  ids=[bg.stand_id];const it=P.items.find(i=>i.type==='food'&&i.c.id===c.id);
+  if(it){t+=' Pentru mâncare, între <b>'+hm(it.w0)+'–'+hm(it.w1)+'</b> încearcă '+wtx(it.top[0])+'.';ids.push(it.top[0].stand_id)}
+  acts=[{t:hm(dep),f:c.name}];
+ }else if(has('bar','bere','bautur','cocktail','sete','spritz','pahar')){
+  const f=free('bar');
+  if(f.length){t='Cele mai libere baruri acum: '+f.slice(0,2).map(wtx).join(' și ')+'.'+(byId('bar-main').status==='red'?' Evită <b>Bar Main Stage</b> ('+byId('bar-main').wait_minutes+' min).':'');ids=f.slice(0,2).map(s=>s.stand_id)}
+  else{const l=low('bar')[0];t='Toate barurile au coadă acum. Cel mai scurt e '+wtx(l)+'. Poți seta o alertă pentru când scade sub 5 min.';ids=[l.stand_id]}
+ }else if(has('mananc','mancare','food','foame','burger','taco','pizza','restaurant','kebab','masa')){
+  const f=free('food');
+  if(f.length){t='Fără coadă acum: '+f.slice(0,3).map(wtx).join(', ')+'.'+(byId('food-central').status==='red'?' <b>Food Court Central</b> are '+byId('food-central').wait_minutes+' min — sari peste el.':'');ids=f.slice(0,3).map(s=>s.stand_id)}
+  else{const l=low('food')[0];t='Acum toate au coadă. Cel mai scurt e '+wtx(l)+'. Revino peste ~20 min sau pune o alertă.';ids=[l.stand_id]}
+ }else if(has('cashless','incarc','bratara','sold','bani')){
+  const f=free('cashless')[0],cc=byId('cash-c');
+  t='Nu sta la coadă la hub: încarci din aplicație în câteva secunde.'+(cc.wait_minutes>=10?' La <b>'+esc(cc.stand_name)+'</b> sunt '+cc.wait_minutes+' min.':'')+(f?' Dacă vrei totuși un punct fizic, <b>'+esc(f.stand_name)+'</b> e liber ('+f.wait_minutes+' min).':'');ids=f?[f.stand_id]:[];acts=[{top:100}]
+ }else if(has('reducer','oferta','discount','promo','ieftin')){
+  const p=stands.filter(s=>s.promo_percent>0).sort((a,b)=>b.promo_percent-a.promo_percent||a.wait_minutes-b.wait_minutes);
+  if(p.length){t='Reduceri active acum la standurile libere: '+p.slice(0,3).map(wtx).join(', ')+'. Deschide standul și activezi pass-ul.';ids=p.slice(0,3).map(s=>s.stand_id)}else t='Acum nu sunt reduceri — standurile au coadă. Revin cu vești când se eliberează.';
+ }else if(has('evit','aglomer','coada','liber','unde')){
+  const f=stands.filter(s=>s.wait_minutes<5&&s.category!=='entrance').sort((a,b)=>a.wait_minutes-b.wait_minutes).slice(0,2);
+  t=(bad.length?'Evită acum: '+bad.slice(0,3).map(s=>'<b>'+esc(s.stand_name)+'</b> ('+s.wait_minutes+' min)').join(', ')+'. ':'')+(f.length?'Mai liber: '+f.map(wtx).join(' și ')+'.':'');ids=f.map(s=>s.stand_id)
+ }else if(has('salut','buna','hey','ajutor','nibi','cine')){
+  t='Salut! Sunt <b>Nibi</b>, asistentul tău NIBIRU. Îți spun unde e liber acum, când să pleci de acasă și când e momentul bun să mănânci.';
+ }else{
+  t='Nu am prins exact, dar uite ce e bine acum: intră pe <b>'+esc(bg.stand_name)+'</b> ('+bg.wait_minutes+' min)'+(free('food')[0]?' și mănâncă la '+wtx(free('food')[0]):'')+'. Încearcă una din întrebările de mai jos.';ids=[bg.stand_id]}
+ return {t,ids,acts}}
+function ncard(s){return '<div class="ncard"><div class="t"><b>'+esc(s.stand_name)+'</b><div class="num t-'+s.status+'">'+s.wait_minutes+'<span>min</span></div></div><div class="m"><span>'+esc(s.zone)+' · '+s.walk_minutes+' min mers</span>'+pp(s)+'</div><div class="bs"><button class="btn sm ghost" data-act="jump" data-id="'+s.stand_id+'">Vezi pe hartă</button><button class="btn sm" data-act="guide" data-id="'+s.stand_id+'">Ghidează-mă</button></div></div>'}
+function msgHtml(m){
+ if(m.typing)return '<div class="msg nb typing"><i></i><i></i><i></i></div>';
+ if(m.me)return '<div class="msg me">'+esc(m.t)+'</div>';
+ return '<div class="msg nb">'+m.t+(m.ids||[]).map(id=>byId(id)?ncard(byId(id)):'').join('')+(m.acts||[]).map(a=>a.top?'<div class="bs" style="margin-top:12px"><button class="btn sm" style="flex:1" data-act="topup" data-a="100">Încarcă +100 RON</button></div>':'<div class="bs" style="margin-top:12px"><button class="btn sm ghost" style="flex:1" data-act="rem" data-t="'+a.t+'" data-for="'+esc(a.f)+'">'+ic('bell',15,2.2)+'Reminder la '+a.t+'</button></div>').join('')+'</div>'}
+function renderChat(){const b=$('#chatBody');if(!b)return;b.innerHTML=S.chat.map(msgHtml).join('');b.scrollTop=b.scrollHeight}
+const QS=['Unde mănânc fără coadă?','Când plec pentru Smiley?','Cel mai liber bar acum','Cum evit coada la intrare?'];
+function openNibi(){
+ S.nibi=true;
+ if(!S.chat.length){const main=byId('gate-main'),bg=gatesSorted().filter(s=>s.stand_id!=='gate-main')[0];S.chat.push({t:'Salut! Sunt <b>Nibi</b>. Acum e <b>'+S.time+'</b>: <b>'+esc(bg.stand_name)+'</b> are '+bg.wait_minutes+' min, iar <b>'+esc(main.stand_name)+'</b> '+main.wait_minutes+' min. Cu ce te ajut?'})}
+ showLayer('nibiLayer','<div class="back" data-act="closenibi"></div><div class="sheet"><div class="grab"></div><button class="ibtn xbtn" data-act="closenibi" aria-label="Închide">'+ic('close',18,2.2)+'</button><div class="chat"><div class="hd"><b>Nibi · Asistentul tău NIBIRU</b><span>Sfaturi live despre cozi și program</span></div><div id="chatBody"></div><div class="qchips">'+QS.map(q=>'<button class="chip" data-act="nibiq" data-q="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div><div class="cin"><input id="nibiIn" placeholder="Întreabă-l pe Nibi…" autocomplete="off" aria-label="Întreabă-l pe Nibi"><button data-act="nibisend" aria-label="Trimite">'+ic('send',20,2.3)+'</button></div></div></div>');
+ renderChat()}
+function closeNibi(){S.nibi=false;hideLayer('nibiLayer')}
+function nibiAsk(q){q=q.trim();if(!q)return;S.chat.push({me:true,t:q});S.chat.push({typing:true});renderChat();const inp=$('#nibiIn');if(inp)inp.value='';
+ setTimeout(()=>{S.chat=S.chat.filter(m=>!m.typing);const a=nibiAnswer(q);S.chat.push({t:a.t,ids:a.ids,acts:a.acts});renderChat()},650)}
+/* ===== RENDER & EVENTS ===== */
+let lastTab=null;
+function renderMain(){const m=$('#main'),top=lastTab===S.tab?m.scrollTop:0;
+ m.innerHTML=({home:viewHome,map:viewMap,program:viewProgram,cashless:viewCash})[S.tab]();m.scrollTop=top;lastTab=S.tab;
+ if(S.tab==='map'){if(S.pend){focusPin(S.pend);S.pend=null}applyMV()}}
+function renderAll(){renderMain();updateChrome();if(S.sheet)renderSheet()}
+function setTime(t){S.time=t;applyTime(t);
+ for(const [id,a] of Object.entries(S.alerts)){const s=byId(id);if(s.wait_minutes<5&&!a.triggered){a.triggered=true;S.notes.unshift(s.stand_name);toast('Coada la '+s.stand_name+' a scăzut la '+s.wait_minutes+' min','bell')}else if(s.wait_minutes>=5)a.triggered=false}
+ renderAll();if(S.nibi)renderChat()}
+function goMap(id){if(S.sheet)closeSheet();if(S.nibi)closeNibi();hideLayer('passLayer');S.tab='map';S.view='map';S.filter='all';S.q='';$('#q').value='';S.focus=id;S.pend=id;renderAll()}
+const A={
+ tab:e=>{if(S.sheet)closeSheet();S.tab=e.dataset.tab;renderAll()},
+ open:e=>{if(S.moved){S.moved=false;return}openSheet(e.dataset.id)},
+ closesheet:()=>closeSheet(),
+ filter:e=>{S.filter=e.dataset.f;if(e.dataset.go){S.tab='map';S.view='map'}renderAll()},
+ view:e=>{S.view=e.dataset.v;renderMain()},
+ mz:e=>{const w=$('.mapwrap');if(!w)return;const d=e.dataset.d,W=w.clientWidth,H=w.clientHeight;if(d==='reset'){S.mv={k:1,tx:0,ty:0};applyMV()}else zoomAt(S.mv.k*(d==='in'?1.5:1/1.5),W/2,H/2)},
+ alert:e=>{const id=e.dataset.id;if(S.alerts[id]){delete S.alerts[id];toast('Alertă dezactivată','bell')}else{S.alerts[id]={triggered:false};toast('Te anunțăm când coada scade sub 5 min','bell')}updateChrome();renderSheet();if(S.tab==='cashless')renderMain()},
+ rmalert:e=>{delete S.alerts[e.dataset.id];renderAll()},
+ guide:e=>{const id=e.dataset.id;S.guide=id;goMap(id);toast('Ghidare către '+byId(id).stand_name,'route')},
+ jump:e=>goMap(e.dataset.id),
+ noguide:()=>{S.guide=null;S.focus=null;renderAll()},
+ pass:e=>openPass(e.dataset.id),closepass:()=>hideLayer('passLayer'),
+ bell:()=>openBell(),closebell:()=>{S.bell=false;hideLayer('bellLayer')},
+ nibi:()=>openNibi(),closenibi:()=>closeNibi(),
+ nibiq:e=>nibiAsk(e.dataset.q),nibisend:()=>nibiAsk(($('#nibiIn')||{}).value||''),
+ tog:e=>{const id=e.dataset.id;if(S.sel[id])delete S.sel[id];else S.sel[id]=1;S.reminder=false;renderAll()},
+ trav:e=>{S.travel=+e.dataset.m;S.reminder=false;renderAll()},
+ rem:e=>{if(S.reminder){S.reminder=false;toast('Reminder dezactivat','bell')}else{S.reminder=true;S.remTime=e.dataset.t||(plan().dep?hm(plan().dep.t):'');S.remFor=e.dataset.for||'';toast('Reminder setat pentru '+S.remTime,'bell')}renderAll();if(S.nibi)renderChat()},
+ topup:e=>{const a=+e.dataset.a,from=S.balance;S.balance+=a;renderMain();const n=$('#balNum');if(n)countTo(n,from,S.balance);toast('+'+a+' RON în brățară','wallet')},
+ time:e=>{setTime(e.dataset.t)},
+ theme:e=>{S.theme=e.dataset.t;updateChrome()}
+};
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-act]');if(!e)return;const f=A[e.dataset.act];if(f)f(e)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nibiIn'){e.preventDefault();nibiAsk(e.target.value)}});
+document.addEventListener('DOMContentLoaded',()=>{
+ const P=new URLSearchParams(location.search);
+ if(P.get('sb'))document.body.classList.add('showsb');
+ if(P.get('theme')==='light')S.theme='light';
+ if(TIMES.includes(P.get('t')))S.time=P.get('t');
+ applyTime(S.time);
+ $('.logo').innerHTML=LOGO;
+ $('#bellBtn').insertAdjacentHTML('afterbegin',ic('bell',20));
+ $('#sIc').innerHTML=ic('search',17,2);
+ $('#nibiBtn').innerHTML=ic('star',20,0)+'Nibi';
+ const T=[['home','Acasă','home'],['map','Hartă','map'],['program','Program','cal'],['cashless','Cashless','wallet']];
+ $('.nav .in').innerHTML=T.map(t=>'<button data-act="tab" data-tab="'+t[0]+'">'+ic(t[2],22,1.9)+'<span>'+t[1]+'</span></button>').join('');
+ const q=$('#q');
+ q.addEventListener('focus',()=>{if(S.tab!=='map'||S.view!=='list'){if(S.sheet)closeSheet();S.tab='map';S.view='list';renderAll()}});
+ q.addEventListener('input',()=>{S.q=q.value;if(S.tab!=='map'){S.tab='map';S.view='list'}renderMain();updateChrome()});
+ renderAll();
+ setInterval(()=>{$$('[data-ts]').forEach(n=>n.textContent=ago(n.dataset.ts));tickP()},1000);
+ const fit=()=>{const el=$('.scaler');if(innerWidth<=520){el.style.transform='';return}const h=$('.stagebody').clientHeight-16;el.style.transform='scale('+Math.min(1,h/866)+')'};
+ addEventListener('resize',fit);fit();setTimeout(fit,100);
+});
+</script>
+</body></html>
