@@ -4,7 +4,7 @@ import { useStore } from "../../state/store";
 import { KpiStrip } from "./KpiStrip";
 import { NibiAssistant } from "./NibiAssistant";
 import { LiveCameraModal } from "./LiveCameraModal";
-import { NextDayPlan } from "./NextDayPlan";
+import { DaySummary } from "./DaySummary";
 import { OpsQueues, OpsSummary } from "./OpsQueues";
 import { RankBoards } from "./RankBoards";
 import { SafetyBanner } from "./SafetyBanner";
@@ -120,7 +120,7 @@ export function OrganizerView() {
         </section>
       )}
 
-      <NextDayPlan />
+      <DaySummary />
 
       {state.cameraStandId && (
         <LiveCameraModal
