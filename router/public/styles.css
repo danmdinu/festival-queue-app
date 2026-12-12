@@ -280,6 +280,12 @@ h1 .accent { color: var(--pink); }
   line-height: 1.35;
 }
 
+.values strong {
+  color: #ffa0d1;
+  font-family: var(--tight);
+  font-weight: 700;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
