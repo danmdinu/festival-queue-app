@@ -4,7 +4,7 @@ const kpis = [
   {
     label: "Cât de aproape",
     value: "Eroare medie ~4% (0–9%)",
-    note: "pe camerele montate sus (3–4 m)",
+    note: "cu o cameră montată la 3–4 m",
   },
   {
     label: "Cât de repede",
@@ -14,12 +14,12 @@ const kpis = [
   {
     label: "Câte camere",
     value: "1 cameră = 3–4 standuri",
-    note: "folosim ~12–18 din cele 150+ camere existente",
+    note: "montată sus, la 3–4 metri",
   },
 ];
 
 const steps = [
-  { n: "1", title: "Camera existentă de sus", text: "Deja montată, la 3–4 metri" },
+  { n: "1", title: "Cameră montată sus (3–4 m)", text: "CCTV pusă la înălțimea potrivită" },
   { n: "2", title: "Numărăm doar oamenii din coadă", text: "Trecătorii de lângă nu intră" },
   { n: "3", title: "Combinăm cu ritmul de la casă", text: "Câți oameni sunt serviți pe minut" },
   { n: "4", title: "Afișăm minutele de așteptare", text: "Un număr simplu, chiar acum" },
@@ -33,7 +33,7 @@ export function Hero() {
         De la cameră la estimarea cozii
       </h1>
       <p className="mt-2 max-w-3xl text-base text-white/75">
-        Luăm camera de festival deja montată și ritmul de la casă, apoi spunem câte minute se așteaptă la coadă.
+        Luăm o cameră montată la 3–4 m și ritmul de la casă, apoi spunem câte minute se așteaptă la coadă.
       </p>
 
       <dl className="mt-4 grid gap-2 md:grid-cols-3">
