@@ -6,6 +6,15 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   baruri: "Baruri",
   cashless: "Cashless",
   intrari: "Intrări",
+  toalete: "Toalete",
+  apa: "Apă",
+  garderoba: "Garderobă",
+};
+
+export const OPS_STATUS_LABEL: Record<CameraStatus, string> = {
+  green: "Verde",
+  yellow: "Galben",
+  red: "Roșu",
 };
 
 export const STATUS_LABEL: Record<CameraStatus, string> = {
@@ -57,7 +66,34 @@ export function isOverloaded(stand: Stand): boolean {
 export function flowLabel(category: Category): string {
   if (category === "intrari") return "Scanări sosite vs. trecute";
   if (category === "cashless") return "Top-up-uri date vs. preluate";
+  if (category === "toalete" || category === "apa" || category === "garderoba") return "Persoane sosite vs. servite";
   return "Comenzi date vs. preluate";
+}
+
+export type QueueFamily = "comercial" | "intrari" | "toalete" | "utilitati";
+
+export function queueFamily(stand: Stand): QueueFamily {
+  if (stand.category === "mancare" || stand.category === "baruri") return "comercial";
+  if (stand.category === "intrari") return "intrari";
+  if (stand.category === "toalete") return "toalete";
+  return "utilitati";
+}
+
+export function isOperational(stand: Stand): boolean {
+  return queueFamily(stand) !== "comercial";
+}
+
+export function queuePill(stand: Stand): string {
+  const family = queueFamily(stand);
+  if (family === "comercial") return "Food & Bar";
+  if (family === "intrari") return "Intrare";
+  if (family === "toalete") return "Toalete";
+  return "Utilități";
+}
+
+export function matchesQueueFilter(stand: Stand, filter: "toate" | QueueFamily): boolean {
+  if (filter === "toate") return true;
+  return queueFamily(stand) === filter;
 }
 
 export type Totals = {
@@ -75,13 +111,13 @@ export function totals(stands: Stand[]): Totals {
   const avgWait = stands.length
     ? stands.reduce((sum, stand) => sum + displayedWait(stand), 0) / stands.length
     : 0;
-  const vendors = stands.filter((stand) => stand.category === "mancare" || stand.category === "baruri");
+  const vendors = stands.filter(isSeller);
   const placed = vendors.reduce((sum, stand) => sum + stand.live.ordersPlaced15, 0);
   const picked = vendors.reduce((sum, stand) => sum + stand.live.ordersPicked15, 0);
-  const balk = stands.map(balking);
+  const balk = vendors.map(balking);
   const balkPeoplePerHour = balk.reduce((sum, row) => sum + row.peoplePerHour, 0);
   const balkRonPerHour = balk.reduce((sum, row) => sum + row.lostRonPerHour, 0);
-  const revenue = stands.reduce((sum, stand) => sum + standRevenue(stand), 0);
+  const revenue = vendors.reduce((sum, stand) => sum + standRevenue(stand), 0);
   return { people, avgWait, placed, picked, balkPeoplePerHour, balkRonPerHour, revenue };
 }
 
@@ -140,10 +176,38 @@ export function standRevenueToday(stand: Stand): number {
   return stand.live.products.reduce((sum, product) => sum + productRevenue(product, "unitsSold"), 0);
 }
 
-/** Running takings for one location: products sold so far, or POS ticket when the stand has no menu. */
+/** Commercial takings only. Entrances, toilets, water, wardrobe, and top-up add nothing. */
 export function standRevenue(stand: Stand): number {
+  if (!isSeller(stand)) return 0;
   if (stand.live.products.length > 0) return standRevenueToday(stand);
   return stand.live.ordersPicked15 * stand.avgTicketRon;
+}
+
+export function opsAverages(stands: Stand[]): Record<"intrari" | "toalete" | "utilitati", number> {
+  const avg = (family: "intrari" | "toalete" | "utilitati") => {
+    const rows = stands.filter((stand) => queueFamily(stand) === family);
+    if (rows.length === 0) return 0;
+    return rows.reduce((sum, stand) => sum + displayedWait(stand), 0) / rows.length;
+  };
+  return { intrari: avg("intrari"), toalete: avg("toalete"), utilitati: avg("utilitati") };
+}
+
+export function opsAction(stand: Stand, stands: Stand[]): string {
+  const wait = displayedWait(stand);
+  const foodCourt = stands.find((item) => item.id === "toalete-food-court");
+  if (stand.id === "toalete-main-stage" && foodCourt && wait >= 8) {
+    return `Redirecționează spre Toalete Food Court — ${formatMin(displayedWait(foodCourt))}`;
+  }
+  if ((stand.id === "intrare-sud" || stand.id === "poarta-nord") && wait >= 8) {
+    return "Deschide 2 porți suplimentare";
+  }
+  if (stand.id === "acces-vip") return "Ține o bandă liberă pentru presă";
+  if (stand.category === "cashless" && wait >= 6) return "Deschide un ghișeu suplimentar";
+  if (stand.category === "apa") return "Verifică dozatoarele și recipientele";
+  if (stand.category === "garderoba" && wait >= 8) return "Deschide fereastra de predare 3";
+  if (stand.category === "toalete" && wait < 6) return "Ține grupul deschis, fluxul e scurt";
+  if (wait >= 12) return "Mută oameni spre locația mai liberă din aceeași zonă";
+  return "Ritm ok, ține supravegherea";
 }
 
 export type ProductRollup = {

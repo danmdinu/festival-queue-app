@@ -1,9 +1,11 @@
-import { totals } from "../../lib/metrics";
+import { useState } from "react";
+import { isSeller, matchesQueueFilter, totals, type QueueFamily } from "../../lib/metrics";
 import { useStore } from "../../state/store";
 import { KpiStrip } from "./KpiStrip";
 import { NibiAssistant } from "./NibiAssistant";
 import { LiveCameraModal } from "./LiveCameraModal";
 import { NextDayPlan } from "./NextDayPlan";
+import { OpsQueues, OpsSummary } from "./OpsQueues";
 import { RankBoards } from "./RankBoards";
 import { SafetyBanner } from "./SafetyBanner";
 import { SalesBoard } from "./SalesBoard";
@@ -15,6 +17,16 @@ export function OrganizerView() {
   const { state, toggleSim, openCamera } = useStore();
   const kpi = totals(state.stands);
   const busiest = [...state.stands].sort((a, b) => b.live.queueCount - a.live.queueCount)[0];
+  const [filter, setFilter] = useState<"toate" | QueueFamily>("toate");
+  const visible = state.stands.filter((stand) => matchesQueueFilter(stand, filter));
+  const commercial = visible.filter(isSeller);
+  const filters = [
+    ["toate", "Toate"],
+    ["comercial", "Food & Bar"],
+    ["intrari", "Intrări"],
+    ["toalete", "Toalete"],
+    ["utilitati", "Utilități"],
+  ] as const;
 
   return (
     <main className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-6 pb-24 md:px-6">
@@ -43,6 +55,7 @@ export function OrganizerView() {
       <NibiAssistant />
       <SafetyBanner stands={state.stands} />
       <KpiStrip totals={kpi} />
+      <OpsSummary stands={state.stands} />
 
       <details className="text-xs text-white/45">
         <summary className="cursor-pointer text-[#ffa4d7]">Cum estimăm abandonul</summary>
@@ -52,8 +65,26 @@ export function OrganizerView() {
         </p>
       </details>
 
+      <div className="flex flex-wrap gap-2" role="toolbar" aria-label="Filtru cozi">
+        {filters.map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={filter === id}
+            className={`focus-ring rounded-full px-3 py-1.5 text-xs font-semibold ${
+              filter === id ? "bg-[#ffa0d1] text-black" : "border border-[#242424] text-white/75"
+            }`}
+            onClick={() => setFilter(id)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <OpsQueues stands={state.stands} filter={filter} />
+
       <StageTimeline startedAt={state.showStartedAt} />
-      <WaitBreakdown stands={state.stands} trail={state.waitTrail} avgWait={kpi.avgWait} />
+      <WaitBreakdown stands={visible} trail={state.waitTrail} avgWait={kpi.avgWait} />
       <RankBoards stands={state.stands} />
       <SalesBoard stands={state.stands} />
 
@@ -73,19 +104,21 @@ export function OrganizerView() {
         </button>
       </section>
 
-      <section>
-        <div className="mb-3 flex items-end justify-between gap-3">
-          <h2 className="font-display text-xl font-extrabold uppercase tracking-wide">Standuri live</h2>
-          <p className="text-xs text-white/40">
-            Actualizat {new Date(state.updatedAt).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
-          </p>
-        </div>
-        <div className="grid gap-4 xl:grid-cols-2">
-          {state.stands.map((stand) => (
-            <StandCard key={stand.id} stand={stand} />
-          ))}
-        </div>
-      </section>
+      {commercial.length > 0 && (
+        <section>
+          <div className="mb-3 flex items-end justify-between gap-3">
+            <h2 className="font-display text-xl font-extrabold uppercase tracking-wide">Standuri live · Food & Bar</h2>
+            <p className="text-xs text-white/40">
+              Actualizat {new Date(state.updatedAt).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+            </p>
+          </div>
+          <div className="grid gap-4 xl:grid-cols-2">
+            {commercial.map((stand) => (
+              <StandCard key={stand.id} stand={stand} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <NextDayPlan />
 

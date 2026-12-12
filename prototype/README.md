@@ -18,4 +18,6 @@ Numerele sunt **Date demo simulate**. `Resetează` readuce datele de bază.
 
 La final de zi: **Decizii final de zi · Acțiuni pentru ziua următoare**, cu bifă „Aplică pentru mâine” și brief descărcabil pentru Ziua 2.
 
-**Nibi** stă sus pe dashboard, cu avatar și balon „Nibi spune:”. Sfaturile `Sfat acum`, `Val Main Stage` și `Plan mâine` se schimbă din datele live. Întrebările din card sau din sertar primesc răspuns la persoana întâi, fără API extern.
+**Nibi** stă sus pe dashboard, cu avatar și balon „Nibi spune:”. Sfaturile se schimbă din datele live, inclusiv intrările și toaletele.
+
+Cozile fără vânzare (intrări, toalete, top-up, apă, garderobă) stau în **Cozi operaționale**. `Venit total live` și `Pierderi estimate / oră` rămân doar pe mâncare și baruri.

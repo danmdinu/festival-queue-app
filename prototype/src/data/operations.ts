@@ -15,6 +15,13 @@ export const PEAKS: Record<string, Peak> = {
   "main-stage-bar": { window: "21:40–23:10", reason: "headliner-ul de pe Main Stage" },
   "garden-bar": { window: "18:30–20:00", reason: "plimbarea de pe promenadă" },
   "cashless-plaza": { window: "18:20–19:30", reason: "top-up-ul dinainte de cină" },
+  "intrare-sud": { window: "16:10–17:40", reason: "check-in-ul de brățări" },
+  "acces-vip": { window: "17:00–19:00", reason: "acreditările de presă" },
+  "toalete-main-stage": { window: "21:20–23:00", reason: "pauza de dinaintea headliner-ului" },
+  "toalete-food-court": { window: "19:00–20:30", reason: "fluxul de la cină" },
+  "topup-nord": { window: "18:00–19:20", reason: "încărcarea brățărilor" },
+  "apa-plaja": { window: "15:30–17:30", reason: "setul de pe plajă" },
+  "garderoba-est": { window: "16:30–18:30", reason: "predarea bagajelor" },
 };
 
 /** Corridors a long queue can block. */
@@ -23,6 +30,8 @@ export const CORRIDORS: Record<string, string> = {
   "main-stage-bar": "culoarul de acces la scenă",
   "nebula-grill": "aleea din Food Court Nord",
   "cashless-plaza": "trecerea prin piața centrală",
+  "intrare-sud": "culoarul de check-in sud",
+  "toalete-main-stage": "accesul la toaletele de lângă Main Stage",
 };
 
 export type StageSet = {

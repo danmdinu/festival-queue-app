@@ -4,6 +4,7 @@ import {
   formatNum,
   isSeller,
   ordersPerMin,
+  queuePill,
   queuePressure,
   serviceSeconds,
   STATUS_COLOR,
@@ -33,7 +34,9 @@ export function RankBoards({ stands }: { stands: Stand[] }) {
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-white/40">#{index + 1}</p>
                     <p className="mt-1 font-semibold">{stand.name}</p>
-                    <p className="text-[11px] text-white/40">{stand.zone}</p>
+                    <p className="mt-1 inline-flex rounded-full border border-[#c1a5fc]/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#c1a5fc]">
+                      {queuePill(stand)}
+                    </p>
                   </div>
                   <div className="text-right">
                     <p className="font-display text-2xl font-extrabold tabular-nums">{formatNum(stand.live.queueCount, 0)}</p>
