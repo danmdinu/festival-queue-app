@@ -45,7 +45,7 @@ export function NibiAssistant() {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const [cardDraft, setCardDraft] = useState("");
-  const [tipId, setTipId] = useState<"now" | "wave" | "tomorrow" | "ops">("now");
+  const [tipId, setTipId] = useState<"now" | "wave" | "tomorrow" | "gates" | "util">("now");
   const [chat, setChat] = useState<ChatItem[]>([]);
   const listRef = useRef<HTMLDivElement>(null);
   const nextId = useRef(1);

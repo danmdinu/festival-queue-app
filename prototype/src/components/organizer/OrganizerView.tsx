@@ -14,7 +14,7 @@ import { StageTimeline } from "./StageTimeline";
 import { StandCard } from "./StandCard";
 import { WaitBreakdown } from "./WaitBreakdown";
 
-type Pane = "toate" | "val" | "intrari" | "food" | "bar" | "utilitati";
+type Pane = "toate" | "val" | "intrari" | "food" | "bar" | "utilitati" | "sumar";
 
 const PANES: { id: Pane; label: string }[] = [
   { id: "toate", label: "Toate" },
@@ -23,6 +23,7 @@ const PANES: { id: Pane; label: string }[] = [
   { id: "food", label: "Food" },
   { id: "bar", label: "Bar" },
   { id: "utilitati", label: "Utilități" },
+  { id: "sumar", label: "Sumar al zilei" },
 ];
 
 export function OrganizerView() {
@@ -45,7 +46,7 @@ export function OrganizerView() {
             Dashboard Organizator
           </h1>
           <p className="mt-2 max-w-xl text-sm text-white/60">
-            Cozi, vânzări și siguranța culoarelor, în același ecran. La final de zi rămân acțiunile pentru mâine.
+            Cozi, vânzări și siguranța culoarelor. Sumarul zilei e în tabul de sus.
           </p>
         </div>
         <button
@@ -60,20 +61,7 @@ export function OrganizerView() {
         </button>
       </div>
 
-      <NibiAssistant />
-      <SafetyBanner stands={state.stands} />
-      <KpiStrip totals={kpi} />
-      <OpsSummary stands={state.stands} />
-
-      <details className="text-xs text-white/45">
-        <summary className="cursor-pointer text-[#ffa4d7]">Cum estimăm abandonul</summary>
-        <p className="mt-2 max-w-3xl leading-relaxed">
-          Când W trece de 10 min, o parte din ritmul de sosire pleacă fără să cumpere. Oameni/oră = λ × 60 × min(0,55, (W − 8) / 20).
-          Venitul pierdut e acei oameni × bonul mediu. Date demo simulate.
-        </p>
-      </details>
-
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Categorii">
+      <div className="sticky top-[4.25rem] z-30 -mx-4 flex flex-wrap gap-2 bg-black/90 px-4 py-2 backdrop-blur-md md:-mx-6 md:px-6" role="tablist" aria-label="Categorii">
         {PANES.map((item) => (
           <button
             key={item.id}
@@ -90,7 +78,26 @@ export function OrganizerView() {
         ))}
       </div>
 
-      {pane === "val" ? (
+      {pane !== "sumar" && (
+        <>
+      <NibiAssistant />
+      <SafetyBanner stands={state.stands} />
+      <KpiStrip totals={kpi} />
+      <OpsSummary stands={state.stands} />
+
+      <details className="text-xs text-white/45">
+        <summary className="cursor-pointer text-[#ffa4d7]">Cum estimăm abandonul</summary>
+        <p className="mt-2 max-w-3xl leading-relaxed">
+          Când W trece de 10 min, o parte din ritmul de sosire pleacă fără să cumpere. Oameni/oră = λ × 60 × min(0,55, (W − 8) / 20).
+          Venitul pierdut e acei oameni × bonul mediu. Date demo simulate.
+        </p>
+      </details>
+        </>
+      )}
+
+      {pane === "sumar" ? (
+        <DaySummary />
+      ) : pane === "val" ? (
         <>
           <StageTimeline startedAt={state.showStartedAt} />
           <article className="rounded-[24px] border border-[#242424] bg-[#111] p-4 md:p-5">
@@ -140,15 +147,15 @@ export function OrganizerView() {
         </>
       ) : (
         <>
-          {(pane === "toate" || pane === "intrari" || pane === "utilitati") && (
-            <OpsQueues stands={state.stands} filter={pane === "toate" ? "toate" : pane} />
-          )}
+          {(pane === "toate" || pane === "intrari") && <OpsQueues stands={state.stands} filter="intrari" />}
+          {(pane === "toate" || pane === "utilitati") && <OpsQueues stands={state.stands} filter="utilitati" />}
           <WaitBreakdown stands={visible} trail={state.waitTrail} avgWait={kpi.avgWait} />
           {pane === "toate" && <RankBoards stands={state.stands} />}
           {(pane === "toate" || pane === "food" || pane === "bar") && <SalesBoard stands={shownCommercial} />}
         </>
       )}
 
+      {pane !== "sumar" && (
       <section id="cadre-live" className="flex flex-wrap items-center justify-between gap-3 rounded-[24px] border border-[#242424] bg-[#111] p-4 md:p-5">
         <div>
           <h2 className="font-display text-xl font-extrabold uppercase tracking-wide">Cadre live</h2>
@@ -164,8 +171,9 @@ export function OrganizerView() {
           Cadre live
         </button>
       </section>
+      )}
 
-      {pane !== "val" && shownCommercial.length > 0 && (
+      {pane !== "val" && pane !== "sumar" && shownCommercial.length > 0 && (
         <section>
           <div className="mb-3 flex items-end justify-between gap-3">
             <h2 className="font-display text-xl font-extrabold uppercase tracking-wide">
@@ -182,8 +190,6 @@ export function OrganizerView() {
           </div>
         </section>
       )}
-
-      <DaySummary />
 
       {state.cameraStandId && (
         <LiveCameraModal

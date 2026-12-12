@@ -42,13 +42,17 @@ export function OpsQueues({ stands, filter }: { stands: Stand[]; filter: "toate"
   if (rows.length === 0) return null;
 
   return (
-    <section id="cozi-operationale">
+    <section id={`cozi-${filter}`}>
       <div className="mb-3">
         <h2 className="font-display text-xl font-extrabold uppercase tracking-wide">
-          Cozi operaționale · Intrări, Toalete & Utilități
+          {filter === "intrari" ? "Intrări" : filter === "utilitati" ? "Utilități" : "Cozi operaționale"}
         </h2>
         <p className="mt-1 max-w-2xl text-sm text-white/55">
-          Locurile fără vânzare, unde tot se formează coadă. Nu intră în venitul live.
+          {filter === "intrari"
+            ? "Doar porți și check-in."
+            : filter === "utilitati"
+              ? "Toalete, top-up, apă și garderobă. Nu intră în venitul live."
+              : "Fără vânzare. Nu intră în venitul live."}
         </p>
       </div>
       <div className="grid gap-3 md:grid-cols-2">
