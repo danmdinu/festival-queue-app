@@ -1,7 +1,7 @@
 import { corridorAlert, formatNum } from "../../lib/metrics";
 import type { Stand } from "../../types";
 
-export function SafetyBanner({ stands }: { stands: Stand[] }) {
+export function SafetyBanner({ stands, compact = false }: { stands: Stand[]; compact?: boolean }) {
   const risks = stands
     .map((stand) => ({ stand, corridor: corridorAlert(stand) }))
     .filter((row): row is { stand: Stand; corridor: string } => row.corridor != null)
@@ -23,22 +23,24 @@ export function SafetyBanner({ stands }: { stands: Stand[] }) {
           Securitate / Ops
         </span>
       </div>
-      <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/90">
+      <p className={`max-w-3xl text-sm leading-relaxed text-white/90 ${compact ? "mt-0" : "mt-3"}`}>
         {risks.length === 1
-          ? "O coadă a trecut densitatea critică și poate bloca un culoar de acces."
-          : `${risks.length} cozi au trecut densitatea critică și pot bloca culoarele de acces.`}
+          ? `${risks[0].stand.name} blochează ${risks[0].corridor}.`
+          : `${risks.length} cozi blochează culoarele: ${risks.map((row) => row.stand.name).join(", ")}.`}
       </p>
-      <ul className="mt-3 grid gap-2">
-        {risks.map(({ stand, corridor }) => (
-          <li key={stand.id} className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
-            <span>
-              <span className="font-semibold">{stand.name}</span>
-              <span className="text-white/60"> · {corridor}</span>
-            </span>
-            <span className="tabular-nums text-[#ffb4b4]">{formatNum(stand.live.queueCount, 0)} oameni</span>
-          </li>
-        ))}
-      </ul>
+      {!compact && (
+        <ul className="mt-3 grid gap-2">
+          {risks.map(({ stand, corridor }) => (
+            <li key={stand.id} className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+              <span>
+                <span className="font-semibold">{stand.name}</span>
+                <span className="text-white/60"> · {corridor}</span>
+              </span>
+              <span className="tabular-nums text-[#ffb4b4]">{formatNum(stand.live.queueCount, 0)} oameni</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

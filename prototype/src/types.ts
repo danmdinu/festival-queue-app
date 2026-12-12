@@ -39,6 +39,14 @@ export type LiveMetrics = Baseline & {
   camera: CameraMeta;
 };
 
+export type PointCapacity = {
+  open: number;
+  max: number;
+  staff: number;
+  recommended: number;
+  unit: string;
+};
+
 export type Stand = {
   id: string;
   name: string;
@@ -52,6 +60,7 @@ export type Stand = {
   y: number;
   baseline: Baseline;
   live: LiveMetrics;
+  capacity: PointCapacity;
 };
 
 export type AppState = {
