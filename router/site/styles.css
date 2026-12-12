@@ -552,6 +552,7 @@ h1 .accent { color: var(--pink); }
 
 .bc-criteria > li,
 .bc-demos > li,
+.bc-demos > article,
 .bc-steps > li,
 .bc-callout {
   min-width: 0;
@@ -647,7 +648,10 @@ footer a:focus-visible {
 }
 
 @media (min-width: 980px) {
-  .page { padding: 10px 0 24px; gap: 8px; }
+  .page { padding: 10px 0 24px; gap: 0; }
+  .team { margin-top: 64px; }
+  #business-case { margin-top: 64px; padding-top: 0; }
+  footer { margin-top: 32px; }
 
   .fold {
     min-height: 0;
@@ -663,8 +667,7 @@ footer a:focus-visible {
   .badge { margin-bottom: 6px; }
   .summary { margin: 6px 0 10px; }
   .cta { min-height: 36px; }
-  .team-title { margin: 4px 0 10px; font-size: 24px; }
-  #business-case { padding-top: 10px; }
+  .team-title { margin: 0 0 12px; font-size: 24px; }
 }
 
 @media (max-width: 979px) {
@@ -673,8 +676,12 @@ footer a:focus-visible {
     width: auto;
     margin: 0;
     padding: 20px 16px 28px;
-    gap: 18px;
+    gap: 0;
   }
+  .team { margin-top: 44px; }
+  .team-title { margin-top: 0; }
+  #business-case { margin-top: 44px; padding-top: 0; }
+  footer { margin-top: 28px; }
   .top { align-items: flex-start; flex-wrap: wrap; }
   .pill { white-space: normal; letter-spacing: 0.08em; }
   h1 { font-size: clamp(30px, 8.4vw, 42px); }

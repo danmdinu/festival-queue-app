@@ -7,7 +7,7 @@
     <title>SlowNib · Live Demo Hub</title>
     <meta
       name="description"
-      content="SlowNib transformă camerele CCTV existente din festivaluri în timpi reali de așteptare, predicții de val și direcționare live — zero hardware nou, trei aplicații, lansare B2B din Ziua 1."
+      content="SlowNib are două aplicații, pentru participanți și pentru organizator, plus un demo tehnic care arată cum numărăm cozile din camerele existente. Fără hardware nou."
     />
     <script type="application/ld+json">
       {
@@ -17,12 +17,11 @@
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
         "inLanguage": "ro",
-        "description": "SlowNib transformă camerele CCTV existente din festivaluri în timpi reali de așteptare, predicții de val și direcționare live a mulțimii, fără hardware nou. Trei aplicații: Nibi FestivalApp, Nibi Organizer și SlowNib Tech POC, lansate împreună B2B din Ziua 1.",
+        "description": "SlowNib are două aplicații care lucrează împreună din prima zi: Nibi FestivalApp pentru participanți și Nibi Organizer pentru echipa festivalului. SlowNib Tech POC este demo-ul tehnic: arată cum numărăm cozile din camerele existente, fără să salvăm poze sau video și fără să recunoaștem fețe.",
         "featureList": [
-          "Hartă live pentru participanți, pe harta oficială NIBIRU 2026",
-          "Panou de operare pentru organizator: alerte, așteptare, încasări și recomandări",
-          "Benchmark YOLO11x cu ROI față de un VLM general, fără video stocat",
-          "Lansare unificată B2B din Ziua 1, pe camere CCTV existente"
+          "Nibi FestivalApp: hartă live și oferte spre standurile libere",
+          "Nibi Organizer: alerte, timpi de așteptare, încasări și recomandări",
+          "Demo tehnic YOLO11x pe camerele existente, fără poze sau video salvate"
         ]
       }
     </script>
@@ -54,7 +53,7 @@
         </h1>
         <ul class="values">
           <li><strong>Mai mult timp la scene, nu la coadă</strong> — 45% dintre fani abandonează coada azi</li>
-          <li><strong>Până la +42% vânzări F&amp;B</strong> dacă se înjumătățește așteptarea (studiu Oracle)</li>
+          <li><strong>Până la +42% vânzări food&amp;beverage</strong> dacă se înjumătățește așteptarea (studiu Oracle)</li>
           <li><strong>Timpi reali de așteptare</strong> din CCTV existent + POS, <strong>fără hardware nou</strong></li>
         </ul>
       </header>
@@ -90,9 +89,9 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          <p class="badge">Edge AI · GDPR-by-Design</p>
+          <p class="badge">Edge AI · Demo tehnic</p>
           <h2>SlowNib Tech POC</h2>
-          <p class="summary">Motorul de viziune: estimează așteptarea din camerele CCTV existente.</p>
+          <p class="summary">Demo pentru soluția tehnică: arată cum numărăm cozile din camere, fără să salvăm poze sau video și fără să recunoaștem fețe.</p>
           <span class="cta">Deschide SlowNib Tech POC →</span>
         </a>
       </main>
@@ -166,75 +165,49 @@
 
       <section id="business-case" aria-labelledby="business-case-title">
         <h2 class="bc-title" id="business-case-title">Business Case</h2>
-        <p class="bc-kicker">Art. 5.1 Evenimente live și festivaluri · Art. 6.2</p>
 
-        <h3>TL;DR pentru juriu</h3>
-        <p class="bc-tldr">SlowNib transformă camerele CCTV existente din festivaluri în timpi reali de așteptare, predicții de val și direcționare live a mulțimii — zero hardware nou, trei aplicații funcționale, lansare unificată B2B din Ziua 1.</p>
+        <h3>Problema</h3>
+        <p>Oamenii vin la festival pentru muzică și prieteni. Nu ca să stea 40–50 de minute la cozi la mâncare, baruri, intrări sau toalete și să rateze artiștii pe care îi așteptau.</p>
+        <p>Din studiul Oracle, 45% dintre oameni renunță și pleacă din coadă când așteptarea e prea lungă. Când reduci timpul de așteptare la jumătate, vânzările food&amp;beverage pot crește cu până la 42%. Sisteme similare, cu camere, cum e WaitTime, sunt deja folosite pe stadioane mari din SUA.</p>
 
-        <h3>Problema rezolvată</h3>
-        <p>La festivalurile mari, 45% dintre participanți abandonează cozile din lipsă de vizibilitate, iar organizatorii reacționează abia după ce apar blocajele de siguranță și pierderile de vânzări F&amp;B.</p>
-
-        <h3>Checklist HACKSTAGE.AI</h3>
-        <ol class="bc-criteria">
-          <li>
-            <h3><span class="bc-weight">30%</span> Impact</h3>
-            <p>Reducerea timpului de așteptare la jumătate crește vânzările F&amp;B cu până la <strong>+42%</strong> (studiu Oracle; 45% abandonează cozile astăzi) și reduce riscul de aglomerație critică; vizibil în <strong>Nibi · Organizer</strong> → tab-urile <strong>Încasări &amp; Comenzi</strong> și <strong>Alerte Securitate</strong>.</p>
-          </li>
-          <li>
-            <h3><span class="bc-weight">25%</span> Funcționalitate</h3>
-            <p>Trei aplicații live interactive (nu mockup-uri statice): <strong>Nibi · FestivalApp</strong> (tab-urile <em>Acum</em>, <em>Cozi Live</em>, <em>Program</em> pe harta oficială NIBIRU 2026), <strong>Nibi · Organizer</strong> (60 de puncte, 6 tab-uri live: <em>Dashboard</em>, <em>Alerte Securitate</em>, <em>Timp de așteptare</em>, <em>Încasări &amp; Comenzi</em>, <em>Top 10</em>, <em>Recomandări</em>) și <strong>SlowNib Tech POC</strong> (detecție reală pe cadre de festival și poza de la Trenta Pizza — Nibiru Hackstage).</p>
-          </li>
-          <li>
-            <h3><span class="bc-weight">20%</span> Originalitate tehnică</h3>
-            <p>Benchmark real <strong>YOLO11x tiled + ROI (11,8% MAE, deterministic, procesare offline / GDPR-by-design)</strong> vs. VLM general (care supraestimează de 2–6× și e instabil până la 3×); vizibil direct în <strong>SlowNib Tech POC</strong>.</p>
-          </li>
-          <li>
-            <h3><span class="bc-weight">15%</span> Aplicabilitate</h3>
-            <p>Construit pe infrastructura reală <strong>NIBIRU Costinești</strong> (harta oficială 2026), funcționează peste camerele CCTV existente <strong>fără hardware nou</strong>, cu <strong>lansare unificată B2B din Ziua 1</strong> (Organizer Ops + Harta live pentru participanți + promoții dinamice pe zone libere funcționând împreună ca un singur produs, fără separare An 1 / An 2).</p>
-          </li>
-          <li>
-            <h3><span class="bc-weight">10%</span> Prezentare &amp; Echipă</h3>
-            <p>Echipă cu <em>founder-market fit</em> rar: 4 organizatori care livrează peste 150 de evenimente naționale (Romanian Business Leaders) + CTO cu 15+ ani experiență (SOLO, ex-Skype, Microsoft, Bolt, Grafana); vizibil în secțiunea <strong>Echipa</strong> de mai sus (cu profiluri LinkedIn și poze reale).</p>
-          </li>
-        </ol>
-
-        <h3>Cele 3 demo-uri live</h3>
-        <ol class="bc-demos">
-          <li>
+        <h3>Ce am construit</h3>
+        <p>Am construit două aplicații care lucrează împreună din prima zi. Le vindem direct organizatorului de festival, ca un singur produs. Nu le-am împărțit în Anul 1 și Anul 2.</p>
+        <div class="bc-demos">
+          <article>
             <h3>Nibi · FestivalApp</h3>
-            <p>Harta oficială NIBIRU 2026 cu timpi live pe standuri, redirecționare către puncte libere și promoții dinamice.</p>
-          </li>
-          <li>
+            <p>E pentru participanți. Văd în timp real unde e liber și primesc oferte ca să se mute spre standurile libere. Harta e cea oficială NIBIRU 2026.</p>
+          </article>
+          <article>
             <h3>Nibi · Organizer</h3>
-            <p>Centru de comandă cu 6 tab-uri: Alerte Securitate, Timp mediu de așteptare (general + Food, Bar, Intrări, Utilități cu Toalete), Încasări/Pierderi &amp; Comenzi date/preluate, Top 10 cozi &amp; locații libere și Recomandări pentru ziua următoare.</p>
-          </li>
-          <li>
+            <p>E pentru echipa festivalului. Vede alertele de securitate, timpii de așteptare pe zone, impactul în încasări și recomandări concrete pentru ziua următoare.</p>
+          </article>
+          <article>
             <h3>SlowNib Tech POC</h3>
-            <p>Pipeline-ul video pe camere CCTV existente (YOLO11x tiled + ROI vs. VLM) testat inclusiv pe poza reală de la Trenta Pizza — Nibiru Hackstage.</p>
-          </li>
-        </ol>
+            <p>Nu e o a treia aplicație. E demo-ul pentru soluția tehnică: arată cum numărăm cozile din camere.</p>
+          </article>
+        </div>
 
-        <h3>Demo în 60 de secunde</h3>
+        <h3>De ce funcționează tehnic</h3>
+        <p>Numărăm cozile cu YOLO11x, pe camerele CCTV care sunt deja montate. Eroarea medie e de 11,8%. Rulează local, nu salvează poze sau video și nu recunoaște fețe. L-am testat și pe coada reală de la Trenta Pizza, de la Hackstage. Pus lângă el, un model general greșește de 2 până la 6 ori.</p>
+
+        <h3>Cum câștigă organizatorul bani</h3>
+        <p>Când oamenii nu mai stau blocați la coadă, cumpără mai mult. Studiul Oracle spune până la 42% în plus la vânzările food&amp;beverage, dacă așteptarea scade la jumătate. Organizatorul vede încasările și alertele în Nibi · Organizer și poate muta lumea spre zonele libere chiar în timpul festivalului, din prima zi.</p>
+
+        <h3>Cum se testează în 60 de secunde</h3>
         <ol class="bc-steps">
           <li>
-            <h3><span class="bc-weight">0–20s</span> FestivalApp</h3>
-            <p>Deschide <strong>Nibi · FestivalApp</strong> → vezi harta oficială NIBIRU 2026 cu cozile live și rutele către alternative libere.</p>
+            <h3>0–20s</h3>
+            <p>Deschide Nibi · FestivalApp. Vezi harta NIBIRU 2026, cozile live și drumul spre un stand liber.</p>
           </li>
           <li>
-            <h3><span class="bc-weight">20–40s</span> Organizer</h3>
-            <p>Deschide <strong>Nibi · Organizer</strong> → verifică <strong>Alerte Securitate</strong>, <strong>Timp de așteptare</strong>, <strong>Încasări &amp; Comenzi</strong> și <strong>Top 10</strong> cozi vs. locații libere.</p>
+            <h3>20–40s</h3>
+            <p>Deschide Nibi · Organizer. Uită-te la alertele de securitate, la timpii de așteptare, la încasări și la topul cozilor față de locurile libere.</p>
           </li>
           <li>
-            <h3><span class="bc-weight">40–60s</span> Tech POC</h3>
-            <p>Deschide <strong>SlowNib Tech POC</strong> → compară detecția reală YOLO11x cu VLM-ul pe coada reală de la Trenta Pizza — Nibiru Hackstage.</p>
+            <h3>40–60s</h3>
+            <p>Deschide SlowNib Tech POC. Compară numărarea YOLO11x cu modelul general, pe coada reală de la Trenta Pizza.</p>
           </li>
         </ol>
-
-        <aside class="bc-callout">
-          <p class="bc-badge">B2B · Ziua 1</p>
-          <h3>Model B2B unificat din Ziua 1</h3>
-          <p>O singură platformă vândută B2B organizatorului de festival care pornește din Ziua 1 atât panoul operațional + alertele de siguranță, cât și harta live cu promoții dinamice pentru participanți (fără fazare An 1 / An 2).</p>
-        </aside>
       </section>
 
       <footer>
