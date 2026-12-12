@@ -1,63 +1,49 @@
 import { useState } from "react";
-import { detailPane, displayedWait, formatMin, queuePill, STATUS_COLOR, statusFromWait, totals, type DetailPane } from "../../lib/metrics";
+import { isSeller, matchesQueueFilter, totals, type QueueFamily } from "../../lib/metrics";
 import { useStore } from "../../state/store";
-import { DaySummaryTab } from "./DaySummaryTab";
-import { DetailTab } from "./DetailTab";
 import { KpiStrip } from "./KpiStrip";
-import { LiveCameraModal } from "./LiveCameraModal";
 import { NibiAssistant } from "./NibiAssistant";
+import { LiveCameraModal } from "./LiveCameraModal";
+import { NextDayPlan } from "./NextDayPlan";
+import { OpsQueues, OpsSummary } from "./OpsQueues";
 import { RankBoards } from "./RankBoards";
 import { SafetyBanner } from "./SafetyBanner";
-import { WavesTab } from "./WavesTab";
-
-type MainTab = "dashboard" | "val" | "analiza" | "sumar";
-
-const TABS: { id: MainTab; label: string }[] = [
-  { id: "dashboard", label: "Dashboard" },
-  { id: "val", label: "Predicții val" },
-  { id: "analiza", label: "Analiză detaliată" },
-  { id: "sumar", label: "Sumar zi" },
-];
-
-const JUMPS: { id: DetailPane; label: string }[] = [
-  { id: "intrari", label: "Intrări" },
-  { id: "food", label: "Food" },
-  { id: "bar", label: "Bar" },
-  { id: "utilitati", label: "Utilități" },
-];
+import { SalesBoard } from "./SalesBoard";
+import { StageTimeline } from "./StageTimeline";
+import { StandCard } from "./StandCard";
+import { WaitBreakdown } from "./WaitBreakdown";
 
 export function OrganizerView() {
-  const { state, openCamera, toggleSim } = useStore();
-  const [tab, setTab] = useState<MainTab>("dashboard");
-  const [pane, setPane] = useState<DetailPane>("intrari");
+  const { state, toggleSim, openCamera } = useStore();
   const kpi = totals(state.stands);
-
-  function openDetail(next: DetailPane) {
-    setPane(next);
-    setTab("analiza");
-  }
+  const busiest = [...state.stands].sort((a, b) => b.live.queueCount - a.live.queueCount)[0];
+  const [filter, setFilter] = useState<"toate" | QueueFamily>("toate");
+  const visible = state.stands.filter((stand) => matchesQueueFilter(stand, filter));
+  const commercial = visible.filter(isSeller);
+  const filters = [
+    ["toate", "Toate"],
+    ["comercial", "Food & Bar"],
+    ["intrari", "Intrări"],
+    ["toalete", "Toalete"],
+    ["utilitati", "Utilități"],
+  ] as const;
 
   return (
-    <main className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 pb-24 md:px-6">
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Secțiuni">
-        {TABS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={tab === item.id}
-            className={`focus-ring rounded-full px-4 py-2 text-sm font-semibold ${
-              tab === item.id ? "bg-[#ffa0d1] text-black" : "border border-[#242424] text-white/80"
-            }`}
-            onClick={() => setTab(item.id)}
-          >
-            {item.label}
-          </button>
-        ))}
+    <main className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-6 pb-24 md:px-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#ffa0d1]">NIBIRU</p>
+          <h1 className="mt-1 font-display text-3xl font-extrabold uppercase tracking-wide md:text-4xl">
+            Dashboard Organizator
+          </h1>
+          <p className="mt-2 max-w-xl text-sm text-white/60">
+            Cozi, vânzări și siguranța culoarelor, în același ecran. La final de zi rămân acțiunile pentru mâine.
+          </p>
+        </div>
         <button
           type="button"
           aria-pressed={state.liveSim}
-          className={`focus-ring ml-auto rounded-full px-4 py-2 text-sm font-semibold ${
+          className={`focus-ring rounded-full px-4 py-2 text-sm font-semibold ${
             state.liveSim ? "bg-[#ffa0d1] text-black" : "border border-[#242424] text-white/80"
           }`}
           onClick={toggleSim}
@@ -66,54 +52,75 @@ export function OrganizerView() {
         </button>
       </div>
 
-      {tab === "dashboard" && (
-        <div className="grid gap-3">
-          <NibiAssistant />
-          <SafetyBanner stands={state.stands} compact />
-          <KpiStrip totals={kpi} essential />
-          <section className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
-            {JUMPS.map((item) => {
-              const rows = state.stands.filter((stand) => detailPane(stand) === item.id);
-              const people = rows.reduce((sum, stand) => sum + stand.live.queueCount, 0);
-              const avg = rows.length ? rows.reduce((sum, stand) => sum + displayedWait(stand), 0) / rows.length : 0;
-              const worst = [...rows].sort((a, b) => displayedWait(b) - displayedWait(a))[0];
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="focus-ring rounded-[24px] border border-[#242424] bg-[#111] p-3 text-left"
-                  onClick={() => openDetail(item.id)}
-                >
-                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#ffa4d7]">{item.label}</span>
-                  <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-[#242424]">
-                    <span
-                      className="block h-full rounded-full"
-                      style={{ width: `${Math.min(100, (avg / 20) * 100)}%`, background: STATUS_COLOR[statusFromWait(avg)] }}
-                    />
-                  </span>
-                  <span className="mt-2 block font-display text-2xl font-extrabold tabular-nums">{formatMin(avg)}</span>
-                  <span className="mt-1 block text-xs text-white/50">
-                    {people} oameni{worst ? ` · ${queuePill(worst)}` : ""}
-                  </span>
-                </button>
-              );
-            })}
-          </section>
-          <RankBoards stands={state.stands} limit={3} />
+      <NibiAssistant />
+      <SafetyBanner stands={state.stands} />
+      <KpiStrip totals={kpi} />
+      <OpsSummary stands={state.stands} />
+
+      <details className="text-xs text-white/45">
+        <summary className="cursor-pointer text-[#ffa4d7]">Cum estimăm abandonul</summary>
+        <p className="mt-2 max-w-3xl leading-relaxed">
+          Când W trece de 10 min, o parte din ritmul de sosire pleacă fără să cumpere. Oameni/oră = λ × 60 × min(0,55, (W − 8) / 20).
+          Venitul pierdut e acei oameni × bonul mediu. Date demo simulate.
+        </p>
+      </details>
+
+      <div className="flex flex-wrap gap-2" role="toolbar" aria-label="Filtru cozi">
+        {filters.map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={filter === id}
+            className={`focus-ring rounded-full px-3 py-1.5 text-xs font-semibold ${
+              filter === id ? "bg-[#ffa0d1] text-black" : "border border-[#242424] text-white/75"
+            }`}
+            onClick={() => setFilter(id)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <OpsQueues stands={state.stands} filter={filter} />
+
+      <StageTimeline startedAt={state.showStartedAt} />
+      <WaitBreakdown stands={visible} trail={state.waitTrail} avgWait={kpi.avgWait} />
+      <RankBoards stands={state.stands} />
+      <SalesBoard stands={state.stands} />
+
+      <section id="cadre-live" className="flex flex-wrap items-center justify-between gap-3 rounded-[24px] border border-[#242424] bg-[#111] p-4 md:p-5">
+        <div>
+          <h2 className="font-display text-xl font-extrabold uppercase tracking-wide">Cadre live</h2>
+          <p className="mt-1 max-w-xl text-sm text-white/55">
+            Deschide fluxul simulat al oricărui stand: status, zona ROI și numărul din coadă. Fără fotografii de la eveniment.
+          </p>
         </div>
+        <button
+          type="button"
+          className="focus-ring rounded-full bg-[#ffa0d1] px-4 py-2 text-sm font-semibold text-black"
+          onClick={() => busiest && openCamera(busiest.id)}
+        >
+          Cadre live
+        </button>
+      </section>
+
+      {commercial.length > 0 && (
+        <section>
+          <div className="mb-3 flex items-end justify-between gap-3">
+            <h2 className="font-display text-xl font-extrabold uppercase tracking-wide">Standuri live · Food & Bar</h2>
+            <p className="text-xs text-white/40">
+              Actualizat {new Date(state.updatedAt).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+            </p>
+          </div>
+          <div className="grid gap-4 xl:grid-cols-2">
+            {commercial.map((stand) => (
+              <StandCard key={stand.id} stand={stand} />
+            ))}
+          </div>
+        </section>
       )}
 
-      {tab === "val" && <WavesTab stands={state.stands} startedAt={state.showStartedAt} />}
-      {tab === "analiza" && (
-        <DetailTab
-          stands={state.stands}
-          trail={state.waitTrail}
-          pane={pane}
-          onPane={setPane}
-          onOpenCamera={openCamera}
-        />
-      )}
-      {tab === "sumar" && <DaySummaryTab stands={state.stands} />}
+      <NextDayPlan />
 
       {state.cameraStandId && (
         <LiveCameraModal

@@ -1,4 +1,3 @@
-import { capacityFor } from "./pointCapacity";
 import type { Baseline, CameraMeta, Category, Product, Stand } from "../types";
 
 type CameraSeed = Omit<CameraMeta, "updatedAt" | "standName" | "online">;
@@ -509,7 +508,6 @@ export function createStands(now: string): Stand[] {
     x: seed.x,
     y: seed.y,
     baseline: seed.baseline,
-    capacity: capacityFor(seed.id),
     live: {
       ...seed.baseline,
       shiftedIn: 0,

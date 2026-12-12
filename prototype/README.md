@@ -20,4 +20,4 @@ La final de zi: **Decizii final de zi · Acțiuni pentru ziua următoare**, cu b
 
 **Nibi** stă sus pe dashboard, cu avatar și balon „Nibi spune:”. Sfaturile se schimbă din datele live, inclusiv intrările și toaletele.
 
-Patru taburi: **Dashboard** (live, scurt), **Predicții val**, **Analiză detaliată** (`Intrări`, `Food`, `Bar`, `Utilități` — toaletele sunt la utilități) și **Sumar zi**. `Venit total live` și `Pierderi estimate / oră` rămân doar Food + Bar. Acțiunile de mâine sunt porți, ture și stoc, fără semnalizare.
+Cozile fără vânzare (intrări, toalete, top-up, apă, garderobă) stau în **Cozi operaționale**. `Venit total live` și `Pierderi estimate / oră` rămân doar pe mâncare și baruri.
