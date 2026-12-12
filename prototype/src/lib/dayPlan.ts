@@ -62,7 +62,7 @@ export function nextDayActions(stands: Stand[]): DayAction[] {
         id: `stock-${product.name.toLowerCase().replace(/\s+/g, "-")}`,
         eyebrow: "Stoc pentru mâine",
         title: `Pregătește +30% ${product.name}`,
-        detail: `Azi ${formatNum(product.unitsSold, 0)} bucăți, ${formatNum(rate, 1)}/min în ultimele 15 minute (${formatRon(product.revenueToday)} încasări simulate). Cel mai repede iese la ${host?.name ?? "bar"}.`,
+        detail: `Azi ${formatNum(product.unitsSold, 0)} bucăți, ${formatNum(rate, 1)}/min în ultimele 15 minute (${formatRon(product.revenueToday)}, scenariu simulat). Cel mai repede iese la ${host?.name ?? "bar"}.`,
         when: `${NEXT_DAY} · gata înainte de ${peak.window}`,
       };
     });
@@ -87,12 +87,12 @@ export function nextDayBrief(input: {
   const lines = [
     `# NIBIRU · ${FESTIVAL_DAY} · Final de zi → Plan ${NEXT_DAY}`,
     "",
-    "Date demo simulate. Brief de acțiuni pentru ziua următoare a festivalului.",
+    "Scenarii simulate la 4 momente din festival. Logica de decizie e funcțională; datele vin din camere și POS în pilot.",
     "",
     "## Azi, la final de zi",
     `- Așteptare medie: ${formatMin(input.avgWait)}`,
     `- Abandon coadă: ${formatNum(input.balkPeoplePerHour, 0)} oameni/oră`,
-    `- Venit pierdut: ${formatRon(input.balkRonPerHour)}/oră`,
+    `- Venit pierdut estimat: ${formatRon(input.balkRonPerHour)}/oră (scenariu simulat)`,
     "",
     "### Unde se pierde",
   ];
@@ -102,7 +102,7 @@ export function nextDayBrief(input: {
   }
   for (const row of congested) {
     lines.push(
-      `- ${row.stand.name}: ${formatNum(row.loss.peoplePerHour, 0)} oameni/oră · ${formatRon(row.loss.lostRonPerHour)}/oră`,
+      `- ${row.stand.name}: ${formatNum(row.loss.peoplePerHour, 0)} oameni/oră · ${formatRon(row.loss.lostRonPerHour)}/oră (scenariu simulat)`,
     );
   }
 

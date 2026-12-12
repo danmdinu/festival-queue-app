@@ -81,7 +81,7 @@ export function OrganizerView() {
             Dashboard Organizator
           </h1>
           <p className="mt-2 max-w-xl text-sm text-white/60">
-            Patru categorii: Food, Bar, Intrări și Utilități. Toaletele sunt în Utilități. Date demo simulate.
+            Patru categorii: Food, Bar, Intrări și Utilități. Toaletele sunt în Utilități.
           </p>
         </div>
         <button
