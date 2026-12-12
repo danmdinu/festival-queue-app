@@ -18,4 +18,4 @@ Numerele sunt **Date demo simulate**. `Resetează` readuce datele de bază.
 
 La final de zi: **Decizii final de zi · Acțiuni pentru ziua următoare**, cu bifă „Aplică pentru mâine” și brief descărcabil pentru Ziua 2.
 
-**Nibi · Asistent AI** citește starea live a dashboard-ului și răspunde în română, fără API extern. Butonul plutitor deschide sertarul; pe ecran rămâne „Recomandarea lui Nibi acum”.
+**Nibi** stă sus pe dashboard, cu avatar și balon „Nibi spune:”. Sfaturile `Sfat acum`, `Val Main Stage` și `Plan mâine` se schimbă din datele live. Întrebările din card sau din sertar primesc răspuns la persoana întâi, fără API extern.

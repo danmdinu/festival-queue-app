@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { askNibi, NIBI_CHIPS, nibiDecision, type NibiReply } from "../../lib/nibi";
+import { askNibi, NIBI_CHIPS, nibiTips, type NibiReply } from "../../lib/nibi";
 import { useNow } from "../../lib/useNow";
 import { useStore } from "../../state/store";
 
@@ -44,6 +44,8 @@ export function NibiAssistant() {
   const now = useNow(1000);
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
+  const [cardDraft, setCardDraft] = useState("");
+  const [tipId, setTipId] = useState<"now" | "wave" | "tomorrow">("now");
   const [chat, setChat] = useState<ChatItem[]>([]);
   const listRef = useRef<HTMLDivElement>(null);
   const nextId = useRef(1);
@@ -53,7 +55,8 @@ export function NibiAssistant() {
     now,
     appliedActionIds: state.appliedActionIds,
   };
-  const decision = nibiDecision(ctx);
+  const tips = nibiTips(ctx);
+  const tip = tips.find((item) => item.id === tipId) ?? tips[0];
 
   useEffect(() => {
     if (!open) return;
@@ -80,45 +83,83 @@ export function NibiAssistant() {
       { id: nibiId, role: "nibi", text: reply.title, reply },
     ]);
     setDraft("");
+    setCardDraft("");
     setOpen(true);
   }
 
   return (
     <>
-      {decision && (
-        <aside
-          id="nibi-acum"
-          className="nibi-glow rounded-[24px] border border-[#ffa0d1]/50 bg-[#111] p-4 md:p-5"
-        >
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#c1a5fc]">Recomandarea lui Nibi acum</p>
-          <h2 className="mt-1 font-display text-xl font-extrabold uppercase tracking-wide md:text-2xl">{decision.headline}</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-white/70">{decision.detail}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {decision.planActionId && (
+      {tip && (
+        <aside id="nibi-acum" className="nibi-glow rounded-[24px] border border-[#ffa0d1]/50 bg-[#111] p-4 md:p-5">
+          <div className="flex items-start gap-3 md:gap-4">
+            <div
+              className="grid size-14 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#ffa0d1] to-[#c1a5fc] font-display text-sm font-extrabold text-black"
+              aria-hidden="true"
+            >
+              Nibi
+            </div>
+            <div className="min-w-0 flex-1 rounded-[24px] rounded-tl-md border border-[#c1a5fc]/40 bg-[#0a0a0a] px-4 py-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#ffa4d7]">Nibi spune:</p>
+              <p className="mt-2 text-sm leading-relaxed text-white/90 md:text-base">{tip.speech}</p>
+            </div>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2 pl-0 md:pl-[4.5rem]">
+            {tips.map((item) => (
               <button
+                key={item.id}
                 type="button"
-                className="focus-ring rounded-full bg-[#ffa0d1] px-4 py-2 text-sm font-semibold text-black disabled:opacity-60"
-                disabled={state.appliedActionIds.includes(decision.planActionId)}
-                onClick={() => toggleAction(decision.planActionId!)}
+                aria-pressed={item.id === tip.id}
+                className={`focus-ring rounded-full px-3 py-1.5 text-xs font-semibold ${
+                  item.id === tip.id ? "bg-[#ffa0d1] text-black" : "border border-[#c1a5fc]/50 text-[#c1a5fc]"
+                }`}
+                onClick={() => setTipId(item.id)}
               >
-                {state.appliedActionIds.includes(decision.planActionId) ? "În planul pentru mâine" : "Adaugă în planul pentru mâine"}
+                {item.chip}
               </button>
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-2 md:pl-[4.5rem]">
+            {tip.actions.map((action) =>
+              action.kind === "plan" ? (
+                <button
+                  key={action.actionId}
+                  type="button"
+                  disabled={state.appliedActionIds.includes(action.actionId)}
+                  className="focus-ring rounded-full bg-[#ffa0d1] px-4 py-2 text-sm font-semibold text-black disabled:opacity-60"
+                  onClick={() => toggleAction(action.actionId)}
+                >
+                  {state.appliedActionIds.includes(action.actionId) ? "În planul pentru mâine" : "Adaugă în planul pentru mâine"}
+                </button>
+              ) : (
+                <button
+                  key={action.standId}
+                  type="button"
+                  className="focus-ring rounded-full border border-[#c1a5fc]/60 px-4 py-2 text-sm font-semibold text-[#c1a5fc]"
+                  onClick={() => openCamera(action.standId)}
+                >
+                  Vezi cadre live
+                </button>
+              ),
             )}
-            <button
-              type="button"
-              className="focus-ring rounded-full border border-[#c1a5fc]/60 px-4 py-2 text-sm font-semibold text-[#c1a5fc]"
-              onClick={() => openCamera(decision.standId)}
-            >
-              Vezi cadre live
-            </button>
-            <button
-              type="button"
-              className="focus-ring rounded-full border border-[#242424] px-4 py-2 text-sm font-semibold"
-              onClick={() => setOpen(true)}
-            >
+          </div>
+          <form
+            className="mt-3 flex gap-2 md:pl-[4.5rem]"
+            onSubmit={(event) => {
+              event.preventDefault();
+              ask(cardDraft);
+            }}
+          >
+            <input
+              value={cardDraft}
+              onChange={(event) => setCardDraft(event.target.value)}
+              placeholder="Întreabă-l pe Nibi"
+              aria-label="Întreabă-l pe Nibi"
+              className="focus-ring min-w-0 flex-1 rounded-full border border-[#242424] bg-[#0a0a0a] px-4 py-2.5 text-sm outline-none"
+            />
+            <button type="submit" className="focus-ring shrink-0 rounded-full border border-[#ffa0d1]/70 px-4 py-2 text-sm font-semibold text-[#ffa4d7]">
               Întreabă-l pe Nibi
             </button>
-          </div>
+          </form>
         </aside>
       )}
 
@@ -161,7 +202,7 @@ export function NibiAssistant() {
             <div ref={listRef} className="flex-1 space-y-3 overflow-auto px-4 py-4">
               {chat.length === 0 && (
                 <p className="rounded-[20px] border border-[#242424] bg-[#111] px-3 py-3 text-sm leading-relaxed text-white/70">
-                  Întreabă-mă despre banii pierduți, valul de la scenă, vendorul lent sau ce schimbi mâine. Numerele sunt cele de pe ecran, acum.
+                  Nibi spune: întreabă-mă despre banii pierduți, valul de la scenă sau planul de mâine. Îți răspund eu, din ce văd acum pe ecran.
                 </p>
               )}
               {chat.map((item) =>
@@ -171,8 +212,8 @@ export function NibiAssistant() {
                   </p>
                 ) : (
                   <div key={item.id} className="mr-4 rounded-[20px] border border-[#c1a5fc]/30 bg-[#111] px-3 py-3 text-sm">
-                    <p className="font-semibold text-white">{item.reply?.title}</p>
-                    {item.reply?.body && <p className="mt-2 leading-relaxed text-white/75">{item.reply.body}</p>}
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#ffa4d7]">Nibi spune:</p>
+                    {item.reply?.body && <p className="mt-2 leading-relaxed text-white/90">{item.reply.body}</p>}
                     {item.reply && item.reply.bullets.length > 0 && (
                       <ul className="mt-2 grid gap-1 text-xs leading-relaxed text-white/60">
                         {item.reply.bullets.map((line) => (
