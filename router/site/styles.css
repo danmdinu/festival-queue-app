@@ -376,7 +376,7 @@ h1 .accent { color: var(--pink); }
 }
 
 .team-title {
-  margin: 28px 0 14px;
+  margin: 10px 0 12px;
   font-family: var(--display);
   font-weight: 800;
   font-size: 28px;
@@ -646,25 +646,25 @@ footer a:focus-visible {
   border-radius: 4px;
 }
 
-@media (min-width: 980px) and (max-height: 860px) {
-  body { overflow: auto; }
-
-  .page { padding: 0 0 28px; gap: 8px; }
+@media (min-width: 980px) {
+  .page { padding: 10px 0 24px; gap: 8px; }
 
   .fold {
-    min-height: 100dvh;
-    justify-content: center;
-    gap: 12px;
-    padding: 8px 0;
-    box-sizing: border-box;
+    min-height: 0;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 0;
   }
 
-  h1 { margin-top: 10px; font-size: 40px; }
-  .values { margin-top: 12px; gap: 8px; }
-  .values li { padding: 8px 12px; font-size: 12.5px; }
-  .card { padding: 16px 16px 14px; }
-  .badge { margin-bottom: 10px; }
-  .summary { margin: 8px 0 16px; }
+  h1 { margin-top: 6px; font-size: 34px; }
+  .values { margin-top: 8px; gap: 8px; }
+  .values li { padding: 7px 12px; font-size: 12.5px; }
+  .card { padding: 12px 14px 12px; }
+  .badge { margin-bottom: 6px; }
+  .summary { margin: 6px 0 10px; }
+  .cta { min-height: 36px; }
+  .team-title { margin: 4px 0 10px; font-size: 24px; }
+  #business-case { padding-top: 10px; }
 }
 
 @media (max-width: 979px) {
