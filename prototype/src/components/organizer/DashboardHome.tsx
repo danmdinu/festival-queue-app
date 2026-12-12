@@ -43,14 +43,19 @@ export function DashboardHome({
         </button>
 
         <button type="button" className="focus-ring rounded-[24px] border border-[#242424] bg-[#111] p-4 text-left" onClick={() => onOpen("incasari")}>
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#74ca3b]">Încasări live vs. pierderi</p>
+          <p className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#74ca3b]">
+            Încasări vs. pierderi
+            <span className="rounded-full border border-[#ddbb63]/50 px-2 py-0.5 text-[10px] font-semibold normal-case tracking-[0.08em] text-[#ddbb63]">
+              Scenariu simulat
+            </span>
+          </p>
           <p className="mt-2 font-display text-3xl font-extrabold tabular-nums text-[#74ca3b]" data-kpi="revenue">
             {formatRon(kpi.totalRevenue)}
           </p>
           <p className="mt-1 text-sm tabular-nums text-[#ffb4b4]" data-kpi="loss">
             {formatRon(kpi.estimatedLoss)} / oră
           </p>
-          <p className="mt-1 text-xs text-white/45">Doar Food + Bar</p>
+          <p className="mt-1 text-xs text-white/45">Doar Food + Bar · (scenariu simulat)</p>
         </button>
 
         <button type="button" className="focus-ring rounded-[24px] border border-[#242424] bg-[#111] p-4 text-left" onClick={() => onOpen("incasari")}>

@@ -24,7 +24,7 @@ export function SalesBoard({ stands }: { stands: Stand[] }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#ddbb63]">Încasări simulate</p>
-          <h2 className="mt-1 font-display text-xl font-extrabold uppercase tracking-wide">Vânzări în timp real</h2>
+          <h2 className="mt-1 font-display text-xl font-extrabold uppercase tracking-wide">Vânzări (scenariu simulat)</h2>
         </div>
         <div className="flex rounded-full border border-[#242424] bg-[#0a0a0a] p-0.5 text-sm font-semibold">
           <button

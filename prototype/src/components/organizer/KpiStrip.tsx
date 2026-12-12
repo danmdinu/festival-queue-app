@@ -29,12 +29,12 @@ export function KpiStrip({ totals }: { totals: Totals }) {
         </div>
       </article>
       <article className="rounded-[24px] border border-[#74ca3b]/40 bg-[#111] p-4">
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#74ca3b]">Venit total live</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#74ca3b]">Venit total (scenariu simulat)</p>
         <p className="mt-2 font-display text-3xl font-extrabold tabular-nums text-[#74ca3b]">{formatRon(totals.revenue)}</p>
-        <p className="mt-1 text-xs text-white/45">doar mâncare și baruri</p>
+        <p className="mt-1 text-xs text-white/45">doar mâncare și baruri · scenariu simulat</p>
       </article>
       <article className="rounded-[24px] border border-[#ff6a6a]/40 bg-[#111] p-4">
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#ffb4b4]">Pierderi estimate / oră</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#ffb4b4]">Pierderi estimate / oră (scenariu simulat)</p>
         <p className="mt-2 font-display text-3xl font-extrabold tabular-nums text-[#ff6a6a]">{formatRon(totals.balkRonPerHour)}</p>
         <p className="mt-1 text-xs text-white/45">{formatNum(totals.balkPeoplePerHour, 0)} oameni care pleacă din coadă</p>
       </article>

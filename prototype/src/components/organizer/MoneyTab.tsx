@@ -69,14 +69,20 @@ export function MoneyTab({ kpi, stands }: { kpi: DashboardKpis; stands: Stand[] 
       <div>
         <h2 className="font-display text-2xl font-extrabold uppercase tracking-wide">Încasări și comenzi</h2>
         <p className="mt-1 max-w-3xl text-sm text-white/60">
-          Încasările sunt suma preț × bucăți vândute, doar la Food și Bar. Pierderea pe oră pornește când așteptarea trece de 10 min:
-          oameni/oră = ritm × 60 × min(0,55, (W − 8) / 20), înmulțit cu prețul produsului. Intrările și utilitățile, inclusiv toaletele, adaugă 0.
+          Sumele în RON sunt un scenariu simulat. Încasările sunt preț × bucăți, doar la Food și Bar. Pierderea pe oră pornește când
+          așteptarea trece de 10 min: oameni/oră = ritm × 60 × min(0,55, (W − 8) / 20), înmulțit cu prețul produsului. Intrările și
+          utilitățile, inclusiv toaletele, adaugă 0.
         </p>
       </div>
 
       <div className="grid gap-3 lg:grid-cols-2">
         <article className="rounded-[24px] border border-[#74ca3b]/40 bg-[#111] p-4">
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#74ca3b]">Încasări live</p>
+          <p className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#74ca3b]">
+            Încasări
+            <span className="rounded-full border border-[#ddbb63]/50 px-2 py-0.5 text-[10px] font-semibold normal-case tracking-[0.08em] text-[#ddbb63]">
+              Scenariu simulat
+            </span>
+          </p>
           <p className="mt-2 font-display text-4xl font-extrabold tabular-nums">{formatRon(kpi.totalRevenue)}</p>
           <div className="mt-4">
             <Split title="Food și Bar" food={kpi.foodRevenue} bar={kpi.barRevenue} format={(value) => formatRon(value)} foodColor="#74ca3b" barColor="#c1a5fc" />
@@ -86,7 +92,12 @@ export function MoneyTab({ kpi, stands }: { kpi: DashboardKpis; stands: Stand[] 
           </p>
         </article>
         <article className="rounded-[24px] border border-[#ff6a6a]/40 bg-[#111] p-4">
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#ffb4b4]">Pierderi estimate / oră</p>
+          <p className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#ffb4b4]">
+            Pierderi estimate / oră
+            <span className="rounded-full border border-[#ddbb63]/50 px-2 py-0.5 text-[10px] font-semibold normal-case tracking-[0.08em] text-[#ddbb63]">
+              Scenariu simulat
+            </span>
+          </p>
           <p className="mt-2 font-display text-4xl font-extrabold tabular-nums">{formatRon(kpi.estimatedLoss)}</p>
           <p className="mt-1 text-sm text-white/60">{formatNum(kpi.balkPeoplePerHour, 0)} oameni care pleacă / oră</p>
           <div className="mt-4">
@@ -97,7 +108,7 @@ export function MoneyTab({ kpi, stands }: { kpi: DashboardKpis; stands: Stand[] 
 
       <div className="grid gap-3 lg:grid-cols-2">
         <article className="rounded-[24px] border border-[#242424] bg-[#111] p-4">
-          <h3 className="font-display text-lg font-extrabold uppercase tracking-wide">Cele mai mari încasări</h3>
+          <h3 className="font-display text-lg font-extrabold uppercase tracking-wide">Cele mai mari încasări (scenariu simulat)</h3>
           <ul className="mt-3 grid gap-2">
             {sellers.slice(0, 5).map((stand) => (
               <li key={stand.id} className="flex justify-between gap-3 text-sm">
@@ -108,7 +119,7 @@ export function MoneyTab({ kpi, stands }: { kpi: DashboardKpis; stands: Stand[] 
           </ul>
         </article>
         <article className="rounded-[24px] border border-[#242424] bg-[#111] p-4">
-          <h3 className="font-display text-lg font-extrabold uppercase tracking-wide">Cel mai mare risc de pierdere</h3>
+          <h3 className="font-display text-lg font-extrabold uppercase tracking-wide">Cel mai mare risc de pierdere (scenariu simulat)</h3>
           <ul className="mt-3 grid gap-2">
             {lossLeaders.length === 0 && <li className="text-sm text-white/50">Nicio coadă nu trece de 10 minute.</li>}
             {lossLeaders.map((stand) => (

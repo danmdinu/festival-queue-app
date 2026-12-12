@@ -169,7 +169,7 @@ export function NibiAssistant() {
           className="nibi-glow focus-ring fixed bottom-4 right-4 z-40 rounded-full bg-gradient-to-r from-[#ffa0d1] to-[#c1a5fc] px-4 py-3 text-sm font-semibold text-black"
           onClick={() => setOpen(true)}
         >
-          Nibi · Asistent AI
+          Nibi · Recomandări
         </button>
       )}
 
@@ -186,9 +186,9 @@ export function NibiAssistant() {
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#c1a5fc]">NIBIRU</p>
                 <h2 id="nibi-title" className="mt-1 font-display text-2xl font-extrabold uppercase tracking-wide">
-                  Nibi · Asistent AI
+                  Nibi · Recomandări
                 </h2>
-                <p className="mt-1 text-xs text-white/50">Răspunsuri din datele live ale dashboard-ului. Fără API extern.</p>
+                <p className="mt-1 text-xs text-white/50">Aici apar recomandările din scenariul de pe ecran.</p>
               </div>
               <button
                 type="button"
@@ -202,7 +202,7 @@ export function NibiAssistant() {
             <div ref={listRef} className="flex-1 space-y-3 overflow-auto px-4 py-4">
               {chat.length === 0 && (
                 <p className="rounded-[20px] border border-[#242424] bg-[#111] px-3 py-3 text-sm leading-relaxed text-white/70">
-                  Nibi spune: întreabă-mă despre banii pierduți, valul de la scenă sau planul de mâine. Îți răspund eu, din ce văd acum pe ecran.
+                  Recomandările din scenariul de pe ecran: cozi, val de la scenă sau planul de mâine.
                 </p>
               )}
               {chat.map((item) =>

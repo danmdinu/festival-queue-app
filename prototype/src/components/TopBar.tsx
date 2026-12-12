@@ -1,18 +1,11 @@
 import { Logo } from "./Logo";
-import { useNow } from "../lib/useNow";
-import { sensorStatus } from "../lib/metrics";
 import { useStore } from "../state/store";
+
+const DEMO_BANNER =
+  "Scenarii simulate la 4 momente din festival. Logica de decizie e funcțională; datele vin din camere și POS în pilot.";
 
 export function TopBar() {
   const { state, openCamera, reset } = useStore();
-  const now = useNow();
-  const sensors = sensorStatus(state.stands);
-  const warning = sensors.offline.length > 0;
-  const clock = new Date(now).toLocaleTimeString("ro-RO", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  });
   const busiest = [...state.stands].sort((a, b) => b.live.queueCount - a.live.queueCount)[0];
 
   return (
@@ -27,28 +20,6 @@ export function TopBar() {
         </div>
 
         <div className="ml-auto flex flex-wrap items-center gap-2">
-          <div
-            aria-label="Status senzori"
-            data-cameras-offline={sensors.offline.length}
-            className={`inline-flex flex-wrap items-center gap-2 rounded-full border px-3 py-1.5 ${
-              warning ? "border-[#ff6a6a] bg-[#ff6a6a]/15" : "border-[#242424] bg-[#111]"
-            }`}
-          >
-            <span className={`live-dot size-1.5 rounded-full ${warning ? "bg-[#ff6a6a]" : "bg-[#74ca3b]"}`} />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/85">
-              {sensors.online}/{sensors.total} camere active · {sensors.pos}
-            </span>
-            <span className="text-[10px] tabular-nums text-white/45">{clock}</span>
-            {warning && (
-              <span role="alert" className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#ffb4b4]">
-                Cameră offline · {sensors.offline.map((stand) => stand.name).join(", ")}
-              </span>
-            )}
-          </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#242424] bg-[#111] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70">
-            <span className="size-1.5 rounded-full bg-[#ddbb63]" />
-            Date demo simulate
-          </span>
           <button
             type="button"
             className="focus-ring rounded-full bg-[#ffa0d1] px-3 py-1.5 text-[12px] font-semibold text-black"
@@ -65,6 +36,7 @@ export function TopBar() {
           </button>
         </div>
       </div>
+      <p className="mx-auto max-w-7xl px-4 pb-3 text-xs leading-relaxed text-white/70 md:px-6">{DEMO_BANNER}</p>
     </header>
   );
 }
