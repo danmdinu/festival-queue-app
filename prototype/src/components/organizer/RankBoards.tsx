@@ -12,13 +12,13 @@ import {
 } from "../../lib/metrics";
 import type { Stand } from "../../types";
 
-export function RankBoards({ stands, limit = 4 }: { stands: Stand[]; limit?: number }) {
-  const queues = [...stands].sort((a, b) => b.live.queueCount - a.live.queueCount || displayedWait(b) - displayedWait(a)).slice(0, limit);
+export function RankBoards({ stands }: { stands: Stand[] }) {
+  const queues = [...stands].sort((a, b) => b.live.queueCount - a.live.queueCount || displayedWait(b) - displayedWait(a)).slice(0, 4);
   const maxPressure = Math.max(...queues.map((stand) => queuePressure(stand)), 1);
   const speed = stands
     .filter(isSeller)
     .sort((a, b) => ordersPerMin(b) - ordersPerMin(a) || serviceSeconds(a) - serviceSeconds(b))
-    .slice(0, limit);
+    .slice(0, 4);
 
   return (
     <div className="grid gap-4 lg:grid-cols-2">

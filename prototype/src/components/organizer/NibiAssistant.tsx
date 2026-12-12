@@ -100,7 +100,7 @@ export function NibiAssistant() {
             </div>
             <div className="min-w-0 flex-1 rounded-[24px] rounded-tl-md border border-[#c1a5fc]/40 bg-[#0a0a0a] px-4 py-3">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#ffa4d7]">Nibi spune:</p>
-              <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-white/90">{tip.speech}</p>
+              <p className="mt-2 text-sm leading-relaxed text-white/90 md:text-base">{tip.speech}</p>
             </div>
           </div>
           <div className="mt-3 flex flex-wrap gap-2 pl-0 md:pl-[4.5rem]">

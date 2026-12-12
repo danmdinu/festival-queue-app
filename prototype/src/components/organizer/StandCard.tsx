@@ -95,16 +95,6 @@ export function StandCard({ stand }: { stand: Stand }) {
           <div className="h-full rounded-full" style={{ width: `${Math.min(load, 100)}%`, background: bar }} />
         </div>
         <p className="mt-1 text-[11px] text-white/45">Încărcare {load}% din capacitatea pe 15 min</p>
-        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#242424]">
-          <div
-            className="h-full rounded-full"
-            style={{ width: `${Math.min(100, (wait / 20) * 100)}%`, background: STATUS_COLOR[status] }}
-          />
-        </div>
-        <p className="mt-1 text-[11px] text-white/45">
-          {stand.capacity.open} / {stand.capacity.max} {stand.capacity.unit} deschise · {stand.capacity.staff} oameni acum,{" "}
-          {stand.capacity.recommended} la vârf
-        </p>
       </div>
 
       {overloaded && (
