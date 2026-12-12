@@ -260,11 +260,23 @@ h1 {
 
 h1 .accent { color: var(--pink); }
 
-.lede {
-  margin: 10px 0 0;
-  max-width: 46rem;
-  color: #ffffffd0;
-  font-size: 15px;
+.values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.values li {
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: color-mix(in oklab, #111 72%, transparent);
+  color: #ffffffd9;
+  font-size: 13px;
   line-height: 1.35;
 }
 
@@ -324,53 +336,11 @@ h2 {
   line-height: 1.12;
 }
 
-.role {
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-size: 12.5px;
-  line-height: 1.3;
-}
-
 .summary {
-  margin: 10px 0 0;
+  margin: 8px 0 18px;
   color: #ffffffeb;
-  font-size: 14px;
-  line-height: 1.35;
-}
-
-.card ul {
-  margin: 10px 0 14px;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.card li {
-  position: relative;
-  padding-left: 15px;
-  color: #ffffffd4;
-  font-size: 12.5px;
-  line-height: 1.35;
-}
-
-.card li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.42em;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--pink);
-}
-
-code {
-  font-family: inherit;
-  font-size: 0.95em;
-  color: #fff;
-  white-space: nowrap;
+  font-size: 14.5px;
+  line-height: 1.4;
 }
 
 .cta {
@@ -429,11 +399,11 @@ footer a:focus-visible {
   }
 
   h1 { margin-top: 10px; font-size: 40px; }
-  .lede { margin-top: 8px; font-size: 14.5px; }
-  .card { padding: 14px 14px 12px; }
+  .values { margin-top: 12px; gap: 8px; }
+  .values li { padding: 8px 12px; font-size: 12.5px; }
+  .card { padding: 16px 16px 14px; }
   .badge { margin-bottom: 10px; }
-  .summary { margin-top: 8px; }
-  .card ul { margin: 8px 0 12px; gap: 6px; }
+  .summary { margin: 8px 0 16px; }
 }
 
 @media (max-width: 979px) {
@@ -447,6 +417,7 @@ footer a:focus-visible {
   .top { align-items: flex-start; flex-wrap: wrap; }
   .pill { white-space: normal; letter-spacing: 0.08em; }
   h1 { font-size: clamp(30px, 8.4vw, 42px); }
+  .values { grid-template-columns: 1fr; }
   .grid { grid-template-columns: 1fr; }
   footer { flex-direction: column; align-items: flex-start; }
 }
