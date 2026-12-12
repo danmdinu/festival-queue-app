@@ -100,14 +100,16 @@ function moneyReply(ctx: NibiContext): NibiReply {
   if (!top) {
     return {
       title: "Nicio coadă nu pierde bani acum",
-      body: "Abandonul e sub prag pe toate standurile. Urmărește din nou când o așteptare trece de 10 minute.",
+      body: "Am verificat abandonul: e sub prag peste tot. Te anunț eu când o așteptare trece de 10 minute.",
       bullets: [],
       actions: [],
     };
   }
+  const speed = serviceDiagnosis(top.stand);
+  const move = speed.diagnosis === "slow" ? "verifică echipa și mută un casier acolo" : "mută un casier acolo";
   return {
     title: `Cei mai mulți bani se pierd la ${top.stand.name}`,
-    body: `${formatRon(top.loss.lostRonPerHour)}/oră, din ${formatNum(top.loss.peoplePerHour, 0)} oameni care pleacă. ${waveLine(ctx)}`,
+    body: `Am analizat fluxul live: la ${top.stand.name} pierdem ~${formatRon(top.loss.lostRonPerHour)}/oră din abandon, ${formatNum(top.loss.peoplePerHour, 0)} oameni care pleacă. Sfatul meu acum: ${move}. ${waveLine(ctx)}`,
     bullets: rows.slice(0, 3).map((row) => {
       const corridor = corridorAlert(row.stand);
       return `${row.stand.name}: ${formatRon(row.loss.lostRonPerHour)}/oră · ${formatNum(row.loss.peoplePerHour, 0)} oameni/oră · ${formatMin(displayedWait(row.stand))}${corridor ? ` · blochează ${corridor}` : ""}`;
@@ -133,8 +135,8 @@ function stageReply(ctx: NibiContext): NibiReply {
   return {
     title: "Înainte de valul de la Main Stage",
     body: main
-      ? `Pune +1 POS și 2 oameni la ${main.name} înainte să se termine headliner-ul. Acum sunt ${main.live.queueCount} oameni și ${formatMin(displayedWait(main))}${loss ? `, cu ${formatRon(loss.lostRonPerHour)}/oră deja pierduți` : ""}. Berea draft e produsul care se va goli primul.`
-      : waveLine(ctx),
+      ? `Valul de la Main Stage vine. ${waveLine(ctx)} Eu aș pune +1 POS și 2 oameni la ${main.name} chiar acum: sunt deja ${main.live.queueCount} oameni și ${formatMin(displayedWait(main))}${loss && loss.lostRonPerHour > 0 ? `, iar abandonul e ${formatRon(loss.lostRonPerHour)}/oră` : ""}. Berea draft se golește prima.`
+      : `Urmăresc scenele. ${waveLine(ctx)}`,
     bullets,
     actions: main
       ? [
@@ -152,11 +154,11 @@ function slowReply(ctx: NibiContext): NibiReply {
     .sort((a, b) => b.speed.seconds - a.speed.seconds);
   const slowest = ranked[0];
   if (!slowest) {
-    return { title: "Nu am vendori de comparat", body: "Nu există standuri de mâncare sau baruri în datele live.", bullets: [], actions: [] };
+    return { title: "Nu am vendori de comparat", body: "Nu văd standuri de mâncare sau baruri în fluxul live, așa că nu pot compara servirea.", bullets: [], actions: [] };
   }
   return {
     title: `${slowest.stand.name} servește cel mai lent`,
-    body: `${formatNum(slowest.speed.seconds, 0)} sec/comandă, ${slowest.stand.live.queueCount} oameni, ${formatMin(displayedWait(slowest.stand))}. ${slowest.speed.label}.`,
+    body: `Am comparat secundele pe comandă. ${slowest.stand.name} e cel mai lent: ${formatNum(slowest.speed.seconds, 0)} sec/comandă, cu ${slowest.stand.live.queueCount} oameni și ${formatMin(displayedWait(slowest.stand))}. Sfatul meu: ${slowest.speed.diagnosis === "slow" ? "verifică echipa înainte de următorul vârf" : "ține ritmul, cererea e mare și merită un POS în plus"}.`,
     bullets: ranked.slice(0, 4).map((row) => `${row.stand.name}: ${formatNum(row.speed.seconds, 0)} sec/comandă · ${row.speed.label}`),
     actions: [
       ...(planIdFor(ctx.stands, slowest.stand.id)
@@ -174,8 +176,8 @@ function tomorrowReply(ctx: NibiContext): NibiReply {
     title: `Planul pentru ${NEXT_DAY}`,
     body:
       actions.length === 0
-        ? "Nu am o ajustare urgentă pentru mâine. Reiau după următorul vârf."
-        : `Am ${actions.length} acțiuni concrete pentru mâine, din cozile și vânzările de azi. Bifează-le ca să intre în brief.`,
+        ? "Pentru mâine nu am o mutare urgentă. Reiau eu după următorul vârf."
+        : `Pentru mâine eu aș face ${actions.length} mutări, din ce văd azi. Prima: ${actions[0].title}. ${actions[0].when}. Spune-mi și o pun în plan.`,
     bullets: actions.map((action) => {
       const mark = ctx.appliedActionIds.includes(action.id) ? "în plan" : "de aplicat";
       return `${action.title} · ${action.when} · ${mark}`;
@@ -189,12 +191,12 @@ function productReply(ctx: NibiContext): NibiReply {
   const top = products[0];
   const stock = nextDayActions(ctx.stands).find((action) => action.id.startsWith("stock-"));
   if (!top) {
-    return { title: "Nu am vânzări de produse", body: "Standurile de mâncare și baruri nu au încă linii de produs.", bullets: [], actions: [] };
+    return { title: "Nu am vânzări de produse", body: "Încă nu văd linii de produs la mâncare și baruri, așa că nu îți pot spune ce stoc să pregătești.", bullets: [], actions: [] };
   }
   const host = [...top.stands].sort((a, b) => b.units15 - a.units15)[0];
   return {
     title: `${top.name} se vinde cel mai repede`,
-    body: `${formatNum(top.units15 / 15, 1)} bucăți/min în ultimele 15 minute, ${formatRon(top.revenue15)} încasări simulate. Cel mai tare iese la ${host?.name ?? "bar"}. Pregătește stoc +30% pentru ${NEXT_DAY}.`,
+    body: `${top.name} iese cel mai repede: ${formatNum(top.units15 / 15, 1)} bucăți/min, ${formatRon(top.revenue15)} în ultimele 15 minute. Eu aș pregăti +30% stoc pentru ${NEXT_DAY}, mai ales la ${host?.name ?? "bar"}.`,
     bullets: products.slice(0, 5).map((product) => `${product.name}: ${formatNum(product.units15 / 15, 1)}/min · ${formatNum(product.unitsSold, 0)} bucăți azi · ${formatRon(product.revenue15)} / 15 min`),
     actions: [
       ...(stock ? [{ kind: "plan" as const, actionId: stock.id }] : []),
@@ -211,7 +213,7 @@ function safetyReply(ctx: NibiContext): NibiReply {
   if (risks.length === 0) {
     return {
       title: "Niciun culoar nu e blocat",
-      body: "Densitatea e sub pragul critic. Alerta de siguranță apare când o coadă trece de 24 de oameni pe un culoar de acces.",
+      body: "Am verificat culoarele: niciunul nu e blocat. Te anunț eu când o coadă trece de 24 de oameni pe un acces.",
       bullets: [],
       actions: [],
     };
@@ -219,7 +221,7 @@ function safetyReply(ctx: NibiContext): NibiReply {
   const worst = risks[0];
   return {
     title: `${worst.stand.name} blochează un culoar`,
-    body: `${worst.stand.live.queueCount} oameni pe ${worst.corridor}. Trimite Securitate / Ops să degajeze trecerea, apoi uită-te pe cadru.`,
+    body: `Văd ${worst.stand.live.queueCount} oameni la ${worst.stand.name} și coada blochează ${worst.corridor}. Sfatul meu: trimite Securitate / Ops să degajeze trecerea, apoi uită-te pe cadru.`,
     bullets: risks.map((row) => `${row.stand.name}: ${row.stand.live.queueCount} oameni · ${row.corridor}`),
     actions: [{ kind: "camera", standId: worst.stand.id }],
   };
@@ -231,8 +233,8 @@ function queueReply(ctx: NibiContext): NibiReply {
   return {
     title: top ? `Cea mai lungă coadă e la ${top.name}` : "Nu am cozi",
     body: top
-      ? `${top.live.queueCount} oameni, ${formatMin(displayedWait(top))}. Media pe festival e ${formatMin(totals(ctx.stands).avgWait)}.`
-      : "Nu am standuri în stare.",
+      ? `Cea mai lungă coadă pe care o văd e la ${top.name}: ${top.live.queueCount} oameni, ${formatMin(displayedWait(top))}. Media festivalului e ${formatMin(totals(ctx.stands).avgWait)}.`
+      : "Nu văd standuri în flux chiar acum.",
     bullets: ranked.map((stand) => `${stand.name}: ${stand.live.queueCount} oameni · ${formatMin(displayedWait(stand))}`),
     actions: top
       ? [
@@ -249,9 +251,9 @@ function standReply(stand: Stand, ctx: NibiContext): NibiReply {
   const corridor = corridorAlert(stand);
   return {
     title: stand.name,
-    body: `${stand.live.queueCount} oameni, ${formatMin(displayedWait(stand))}, ${formatNum(speed.seconds, 0)} sec/comandă. ${speed.label}.${
-      loss.peoplePerHour >= 1 ? ` Abandon ${formatNum(loss.peoplePerHour, 0)} oameni/oră, ${formatRon(loss.lostRonPerHour)}/oră.` : ""
-    }${corridor ? ` Blochează ${corridor}.` : ""}`,
+    body: `La ${stand.name} văd ${stand.live.queueCount} oameni și ${formatMin(displayedWait(stand))}, ${formatNum(speed.seconds, 0)} sec/comandă. ${speed.diagnosis === "slow" ? "Sfatul meu: verifică echipa." : speed.diagnosis === "demand" ? "Sfatul meu: mută un casier, cererea e mare." : "Ritmul e stabil, nu aș muta oameni de aici."}${
+      loss.peoplePerHour >= 1 ? ` Abandonul e ${formatNum(loss.peoplePerHour, 0)} oameni/oră, ${formatRon(loss.lostRonPerHour)}/oră.` : ""
+    }${corridor ? ` Coada blochează ${corridor}.` : ""}`,
     bullets: stand.live.products.map(
       (product) => `${product.name}: ${formatNum(product.units15 / 15, 1)}/min · ${formatRon(product.units15 * product.priceRon)} / 15 min`,
     ),
@@ -270,8 +272,8 @@ function overview(ctx: NibiContext): NibiReply {
   return {
     title: decision ? decision.headline : "Situația de acum",
     body: decision
-      ? `${decision.detail} Pot detalia banii, valul, vendorul lent sau planul de mâine.`
-      : "Spune-mi dacă vrei banii pierduți, valul de la scenă sau planul de mâine.",
+      ? `${moneyReply(ctx).body} Întreabă-mă de val, de vendorul lent sau de planul de mâine.`
+      : "Spune-mi dacă vrei banii pierduți, valul de la scenă sau planul de mâine. Eu citesc ecranul live.",
     bullets: [
       `${sensors.online}/${sensors.total} camere active · ${sensors.pos}`,
       `${formatNum(kpi.people, 0)} oameni în cozi · așteptare ${formatMin(kpi.avgWait)}`,
@@ -285,6 +287,24 @@ function overview(ctx: NibiContext): NibiReply {
         ]
       : [],
   };
+}
+
+export type NibiTip = {
+  id: "now" | "wave" | "tomorrow";
+  chip: string;
+  speech: string;
+  actions: NibiAction[];
+};
+
+export function nibiTips(ctx: NibiContext): NibiTip[] {
+  const now = moneyReply(ctx);
+  const wave = stageReply(ctx);
+  const tomorrow = tomorrowReply(ctx);
+  return [
+    { id: "now", chip: "Sfat acum", speech: now.body, actions: now.actions },
+    { id: "wave", chip: "Val Main Stage", speech: wave.body, actions: wave.actions },
+    { id: "tomorrow", chip: "Plan mâine", speech: tomorrow.body, actions: tomorrow.actions },
+  ];
 }
 
 export function askNibi(question: string, ctx: NibiContext): NibiReply {
@@ -301,7 +321,7 @@ export function askNibi(question: string, ctx: NibiContext): NibiReply {
   if (has(q, ["cine esti", "ce esti", "ajutor", "nibi"])) {
     return {
       title: "Sunt Nibi",
-      body: "Citesc starea live a dashboard-ului: cozi, așteptare, vânzări, abandon în RON/oră, secunde pe comandă, alertele de culoar și programul scenelor. Nu am nevoie de o cheie de API.",
+      body: "Sunt Nibi. Citesc cozile, banii pierduți și programul scenelor chiar acum și îți spun ce aș face eu. Nu am nevoie de o cheie de API.",
       bullets: [...NIBI_CHIPS],
       actions: [],
     };

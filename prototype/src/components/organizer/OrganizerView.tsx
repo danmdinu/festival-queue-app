@@ -40,9 +40,9 @@ export function OrganizerView() {
         </button>
       </div>
 
+      <NibiAssistant />
       <SafetyBanner stands={state.stands} />
       <KpiStrip totals={kpi} />
-      <NibiAssistant />
 
       <details className="text-xs text-white/45">
         <summary className="cursor-pointer text-[#ffa4d7]">Cum estimăm abandonul</summary>
