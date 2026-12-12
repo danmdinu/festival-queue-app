@@ -2,7 +2,7 @@ import { Logo } from "./Logo";
 
 const links = [
   { href: "#solutie", label: "Cum funcționează" },
-  { href: "#exemple", label: "Exemple" },
+  { href: "#exemple", label: "Exemple reale" },
   { href: "#cazuri", label: "Situații dificile" },
 ];
 

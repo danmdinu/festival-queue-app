@@ -22,7 +22,7 @@ const steps = [
   { n: "1", title: "Camera existentă de sus", text: "Deja montată, la 3–4 metri" },
   { n: "2", title: "Numărăm doar oamenii din coadă", text: "Trecătorii de lângă nu intră" },
   { n: "3", title: "Combinăm cu ritmul de la casă", text: "Câți oameni sunt serviți pe minut" },
-  { n: "4", title: "Afișăm minutele de așteptare", text: "Un număr simplu, live" },
+  { n: "4", title: "Afișăm minutele de așteptare", text: "Un număr simplu, chiar acum" },
 ];
 
 export function Hero() {
