@@ -34,7 +34,7 @@ export function Examples() {
     <section id="exemple" className="section-anchor mx-auto w-full max-w-6xl px-4 py-6 md:px-6">
       <Eyebrow>Exemple reale</Eyebrow>
       <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight">
-        Ce vede camera → ce arată aplicația
+        De la cameră la estimarea cozii
       </h2>
       <p className="mt-2 text-sm text-white/70">{titles[scene.id]}</p>
 
@@ -67,7 +67,6 @@ export function Examples() {
           src={sceneUrl(`det_${scene.file}`)}
           alt={`${titles[scene.id]}, ce numără sistemul, cu chenare pe oameni`}
           caption="Ce numără sistemul (cu chenare pe oameni)"
-          note="Modelul de numărare se numește YOLO11x"
         />
       </div>
       <p className="mt-2 text-xs text-white/55">
@@ -84,7 +83,7 @@ export function Examples() {
           <Metric
             label="Oameni serviți pe minut"
             value={roFixed(liveLambda, 1)}
-            hint="din casa de marcat"
+            hint="de la casă"
           />
           <Metric
             label="Timp estimat de așteptare"
@@ -112,7 +111,7 @@ export function Examples() {
             onChange={setLiveL}
           />
           <Slider
-            label="Oameni serviți pe minut (din POS)"
+            label="Oameni serviți pe minut (de la casă)"
             min={0.5}
             max={30}
             step={0.1}
@@ -122,8 +121,9 @@ export function Examples() {
           />
         </div>
 
-        <p className="mt-4 font-display text-sm font-bold">Datele trimise spre aplicație</p>
-        <p className="text-xs text-white/50">Doar cifre, fără poze.</p>
+        <p className="mt-4 font-display text-sm font-bold">
+          Ce primește aplicația (doar cifre, fără imagini)
+        </p>
         <pre className="mt-2 overflow-x-auto rounded-[16px] bg-black p-3 font-mono text-[12px] leading-relaxed text-[#bce7ff]">
           {JSON.stringify(packet, null, 2)}
         </pre>
