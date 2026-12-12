@@ -410,6 +410,14 @@ h1 .accent { color: var(--pink); }
   text-transform: uppercase;
 }
 
+.team-intro {
+  margin: 0 0 16px;
+  max-width: 62rem;
+  color: #ffffffd4;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
 .team-grid {
   display: flex;
   flex-wrap: wrap;
