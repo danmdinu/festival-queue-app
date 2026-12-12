@@ -609,7 +609,7 @@ export const lambdaPresets: LambdaPreset[] = [
 ];
 
 export const pipeline = [
-  { step: "01", title: "CCTV 3–4 m", text: "Camera deja montată" },
+  { step: "01", title: "Cameră montată sus (3–4 m)", text: "La înălțimea potrivită pentru coadă" },
   { step: "02", title: "YOLO11x Tiled + ROI", text: "Numără doar în poligon" },
   { step: "03", title: "Număr L + POS λ", text: "Coada și ritmul de servire" },
   { step: "04", title: "W = L / λ", text: "Legea lui Little" },
