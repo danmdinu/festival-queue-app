@@ -123,16 +123,12 @@ export function Examples() {
           {JSON.stringify(packet, null, 2)}
         </pre>
 
-        <p className="mt-3 rounded-[16px] border border-[#ff6a6a]/40 bg-[#ff6a6a]/10 px-3 py-2 text-sm text-white/85">
-          {scene.id === "hackstage-left" ? (
-            "Comparăm pe aceeași poză un detector specializat cu un model AI general. Modelul general a estimat 110–150 de oameni; pe imagine se văd 15."
-          ) : (
-            <>
-              <span className="font-semibold text-[#ffb4b4]">AI general (Grok), aceeași poză. </span>
-              {vlmLines[scene.id]}
-            </>
-          )}
-        </p>
+        {scene.id !== "hackstage-left" && (
+          <p className="mt-3 rounded-[16px] border border-[#ff6a6a]/40 bg-[#ff6a6a]/10 px-3 py-2 text-sm text-white/85">
+            <span className="font-semibold text-[#ffb4b4]">AI general (Grok), aceeași poză. </span>
+            {vlmLines[scene.id]}
+          </p>
+        )}
       </div>
     </section>
   );
