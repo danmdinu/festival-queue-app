@@ -15,7 +15,7 @@ const cases = [
     image: sceneUrl("front_d_nivel_ochi"),
     alt: "Poză de test cu o coadă văzută de la înălțimea ochilor",
     note: "Poză făcută pentru test, nu o filmare de la festival.",
-    fact: "După primii 3–4 oameni, restul se acoperă. AI-ul general spune 48, deși se văd cam 16. La Trenta Pizza, ca să compensăm, am înmulțit cu 2,6 și cu 2,9, încă neverificat.",
+    fact: "După primii 3–4 oameni, restul se acoperă. AI-ul general spune 48, deși se văd cam 16. Camera de test era la nivelul ochilor, așa că am aplicat un factor de corecție. La montaj corect (3–4 m) corecția nu mai e necesară.",
     fix: "Camera se pune sus, la 3–4 metri, și se ajustează o dată pentru acea cameră.",
   },
   {

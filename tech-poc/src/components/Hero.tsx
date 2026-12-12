@@ -2,19 +2,9 @@ import { Eyebrow } from "./ui";
 
 const kpis = [
   {
-    label: "Cât de aproape",
-    value: "Eroare medie ~4% (0–9%)",
+    label: "Numărare",
+    value: "Numărare cu detector specializat (YOLO11x), calibrat per cameră.",
     note: "cu o cameră montată la 3–4 m",
-  },
-  {
-    label: "Cât de repede",
-    value: "Rezultat sub 0,1 secunde",
-    note: "același rezultat exact la fiecare rulare",
-  },
-  {
-    label: "Câte camere",
-    value: "1 cameră = 3–4 standuri",
-    note: "montată sus, la 3–4 metri",
   },
 ];
 
@@ -36,7 +26,7 @@ export function Hero() {
         Luăm o cameră montată la 3–4 m și ritmul de la casă, apoi spunem câte minute se așteaptă la coadă.
       </p>
 
-      <dl className="mt-4 grid gap-2 md:grid-cols-3">
+      <dl className="mt-4 grid gap-2">
         {kpis.map((item) => (
           <div key={item.label} className="rounded-[24px] border border-[#242424] bg-[#111] px-4 py-3">
             <dt className="font-display text-[12px] font-bold uppercase tracking-[0.12em] text-[#ffa0d1]">

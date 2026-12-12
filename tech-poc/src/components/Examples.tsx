@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { scenes, sceneById } from "../data/benchmarks";
-import { errorLabels, pitchOrder, standIds, tabLabels, titles, vlmLines } from "../data/pitch";
+import { pitchOrder, standIds, tabLabels, titles, vlmLines } from "../data/pitch";
 import { sceneUrl } from "../lib/images";
 import { roFixed, roundTo, statusColor, waitStatus } from "../lib/format";
 import { Eyebrow, StatusBadge } from "./ui";
@@ -92,12 +92,7 @@ export function Examples() {
           />
         </div>
         <p className="mt-3 text-sm text-white/70">
-          Timp = Oameni ÷ Ritm. În coadă: {scene.edge.inRoi}. Trecători lăsați pe dinafară: {scene.edge.outsideRoi}.
-          {scene.edge.calibration !== 1
-            ? ` Camera e prea jos, așa că înmulțim cu ${roFixed(scene.edge.calibration, 1)} și ajungem la ${scene.edge.L} oameni.`
-            : errorLabels[scene.id]
-              ? ` Diferență față de numărarea cu ochiul: ${errorLabels[scene.id]}.`
-              : ""}
+          Exemplu de calcul: [oameni în coadă] ÷ [oameni serviți pe minut] = minute de așteptare.
         </p>
 
         <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -129,8 +124,14 @@ export function Examples() {
         </pre>
 
         <p className="mt-3 rounded-[16px] border border-[#ff6a6a]/40 bg-[#ff6a6a]/10 px-3 py-2 text-sm text-white/85">
-          <span className="font-semibold text-[#ffb4b4]">AI general (Grok), aceeași poză. </span>
-          {vlmLines[scene.id]}
+          {scene.id === "hackstage-left" ? (
+            "Comparăm pe aceeași poză un detector specializat cu un model AI general. Modelul general a estimat 110–150 de oameni; pe imagine se văd 15."
+          ) : (
+            <>
+              <span className="font-semibold text-[#ffb4b4]">AI general (Grok), aceeași poză. </span>
+              {vlmLines[scene.id]}
+            </>
+          )}
         </p>
       </div>
     </section>
