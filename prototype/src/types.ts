@@ -1,5 +1,18 @@
 export type Category = "mancare" | "baruri" | "cashless" | "intrari" | "toalete" | "apa" | "garderoba";
 
+/** The four categories every point belongs to. Toilets are never their own category. */
+export type Family = "food" | "bar" | "intrari" | "utilitati";
+
+export type Subcategory =
+  | "stand"
+  | "poarta"
+  | "toalete"
+  | "apa"
+  | "incarcare"
+  | "prim-ajutor"
+  | "cashless"
+  | "garderoba";
+
 export type CameraStatus = "green" | "yellow" | "red";
 
 export type Baseline = {
@@ -52,6 +65,8 @@ export type Stand = {
   name: string;
   zone: string;
   category: Category;
+  family: Family;
+  subcategory: Subcategory;
   blurb: string;
   item: string;
   priceRon: number;

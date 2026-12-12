@@ -1,490 +1,57 @@
-import { capacityFor } from "./pointCapacity";
-import type { Baseline, CameraMeta, Category, Product, Stand } from "../types";
+import { CATALOG, type CatalogRow } from "./catalog";
+import type { Baseline, Category, Product, Stand } from "../types";
 
-type CameraSeed = Omit<CameraMeta, "updatedAt" | "standName" | "online">;
+function legacyCategory(row: CatalogRow): Category {
+  if (row.family === "food") return "mancare";
+  if (row.family === "bar") return "baruri";
+  if (row.family === "intrari") return "intrari";
+  if (row.subcategory === "toalete") return "toalete";
+  if (row.subcategory === "apa" || row.subcategory === "incarcare" || row.subcategory === "prim-ajutor") return "apa";
+  if (row.subcategory === "garderoba") return "garderoba";
+  return "cashless";
+}
 
-type StandSeed = {
-  id: string;
-  name: string;
-  zone: string;
-  category: Category;
-  blurb: string;
-  item: string;
-  priceRon: number;
-  avgTicketRon: number;
-  x: number;
-  y: number;
-  baseline: Baseline;
-  products: Product[];
-  camera: CameraSeed;
-};
+function blurb(row: CatalogRow): string {
+  if (row.subcategory === "toalete") return "Grup sanitar. Intră la utilități, nu la porți.";
+  if (row.subcategory === "poarta") return "Poartă sau check-in. Fără toalete.";
+  if (row.subcategory === "apa") return "Apă gratuită.";
+  if (row.subcategory === "incarcare") return "Punct de încărcare telefoane.";
+  if (row.subcategory === "prim-ajutor") return "Punct medical.";
+  if (row.subcategory === "cashless") return "Încărcare brățară cashless. Nu intră în venitul de mâncare și bar.";
+  if (row.subcategory === "garderoba") return "Predare bagaje.";
+  return row.family === "food" ? "Stand de mâncare." : "Bar.";
+}
 
-const SEEDS: StandSeed[] = [
-  {
-    id: "poarta-nord",
-    name: "Poarta Nord",
-    zone: "Intrare",
-    category: "intrari",
-    blurb: "Scanare principală, spre Main Stage.",
-    item: "",
-    priceRon: 0,
-    avgTicketRon: 0,
-    x: 14,
-    y: 93,
-    baseline: {
-      queueCount: 46,
-      serviceRatePerMin: 4.2,
-      ordersPlaced15: 240,
-      ordersPicked15: 198,
-      cameraServed15: 192,
-      capacity15: 220,
-    },
-    products: [],
-    camera: {
-      cameraId: "cam-intrare-nord",
-      cameraAngle: "nivel ochi",
-      rawDetectorCount: 38,
-      calibrationFactor: 1.2,
-      status: "yellow",
-      confidenceNote: "flux live simulat",
-      detector: "demo",
-    },
-  },
-  {
-    id: "poarta-plaja",
-    name: "Poarta Plajă",
-    zone: "Intrare plajă",
-    category: "intrari",
-    blurb: "Acces de pe faleză, flux scurt.",
-    item: "",
-    priceRon: 0,
-    avgTicketRon: 0,
-    x: 32,
-    y: 30,
-    baseline: {
-      queueCount: 8,
-      serviceRatePerMin: 5.4,
-      ordersPlaced15: 70,
-      ordersPicked15: 68,
-      cameraServed15: 67,
-      capacity15: 180,
-    },
-    products: [],
-    camera: {
-      cameraId: "cam-intrare-plaja",
-      cameraAngle: "frontal",
-      rawDetectorCount: 7,
-      calibrationFactor: 1.1,
-      status: "green",
-      confidenceNote: "flux live simulat",
-      detector: "demo",
-    },
-  },
-  {
-    id: "nebula-grill",
-    name: "Nebula Grill",
-    zone: "Food Court Nord",
-    category: "mancare",
-    blurb: "Burgeri și felii. Fereastra nu ține pasul cu coada.",
-    item: "Burger clasic",
-    priceRon: 48,
-    avgTicketRon: 42,
-    x: 32,
-    y: 53,
-    baseline: {
-      queueCount: 28,
-      serviceRatePerMin: 1.55,
-      ordersPlaced15: 98,
-      ordersPicked15: 70,
-      cameraServed15: 94,
-      capacity15: 78,
-    },
-    products: [
-      { id: "burger-clasic", name: "Burger clasic", priceRon: 48, unitsSold: 310, units15: 44, baseline15: 44 },
-      { id: "pizza-slice", name: "Pizza slice", priceRon: 28, unitsSold: 140, units15: 18, baseline15: 18 },
-    ],
-    camera: {
-      cameraId: "cam-food-nord",
-      cameraAngle: "frontal",
-      rawDetectorCount: 21,
-      calibrationFactor: 1.35,
-      status: "red",
-      confidenceNote: "flux live simulat",
-      detector: "demo",
-    },
-  },
-  {
-    id: "rock-tacos",
-    name: "Rock Tacos",
-    zone: "Food Court Sud",
-    category: "mancare",
-    blurb: "Taco bar, ritm stabil la ora asta.",
-    item: "Tacos",
-    priceRon: 32,
-    avgTicketRon: 32,
-    x: 82,
-    y: 58,
-    baseline: {
-      queueCount: 12,
-      serviceRatePerMin: 1.9,
-      ordersPlaced15: 52,
-      ordersPicked15: 48,
-      cameraServed15: 50,
-      capacity15: 72,
-    },
-    products: [{ id: "tacos", name: "Tacos", priceRon: 32, unitsSold: 260, units15: 52, baseline15: 52 }],
-    camera: {
-      cameraId: "cam-food-sud",
-      cameraAngle: "frontal",
-      rawDetectorCount: 10,
-      calibrationFactor: 1.2,
-      status: "yellow",
-      confidenceNote: "flux live simulat",
-      detector: "demo",
-    },
-  },
-  {
-    id: "beach-bar",
-    name: "Beach Bar",
-    zone: "Faleză",
-    category: "baruri",
-    blurb: "Bar pe plajă, mult sub capacitate.",
-    item: "Cocktail NIBIRU",
-    priceRon: 42,
-    avgTicketRon: 36,
-    x: 84,
-    y: 30,
-    baseline: {
-      queueCount: 3,
-      serviceRatePerMin: 2.5,
-      ordersPlaced15: 18,
-      ordersPicked15: 18,
-      cameraServed15: 17,
-      capacity15: 88,
-    },
-    products: [
-      { id: "cocktail-nibiru", name: "Cocktail NIBIRU", priceRon: 42, unitsSold: 70, units15: 9, baseline15: 9 },
-      { id: "apa-plata", name: "Apă plată", priceRon: 10, unitsSold: 40, units15: 6, baseline15: 6 },
-    ],
-    camera: {
-      cameraId: "cam-beach-bar",
-      cameraAngle: "frontal",
-      rawDetectorCount: 3,
-      calibrationFactor: 1.05,
-      status: "green",
-      confidenceNote: "flux live simulat",
-      detector: "demo",
-    },
-  },
-  {
-    id: "main-stage-bar",
-    name: "Main Stage Bar",
-    zone: "Main Stage",
-    category: "baruri",
-    blurb: "Barul scenei. Coadă lungă și gap la POS.",
-    item: "Bere draft",
-    priceRon: 18,
-    avgTicketRon: 22,
-    x: 64,
-    y: 84,
-    baseline: {
-      queueCount: 34,
-      serviceRatePerMin: 2,
-      ordersPlaced15: 124,
-      ordersPicked15: 90,
-      cameraServed15: 116,
-      capacity15: 100,
-    },
-    products: [
-      { id: "bere-draft", name: "Bere draft", priceRon: 18, unitsSold: 640, units15: 96, baseline15: 96 },
-      { id: "cocktail-nibiru", name: "Cocktail NIBIRU", priceRon: 42, unitsSold: 180, units15: 28, baseline15: 28 },
-    ],
-    camera: {
-      cameraId: "cam-main-stage",
-      cameraAngle: "de sus",
-      rawDetectorCount: 24,
-      calibrationFactor: 1.4,
-      status: "red",
-      confidenceNote: "flux live simulat",
-      detector: "demo",
-    },
-  },
-  {
-    id: "garden-bar",
-    name: "Garden Bar",
-    zone: "Promenadă",
-    category: "baruri",
-    blurb: "Răcoare și loc liber lângă alee.",
-    item: "Bere draft",
-    priceRon: 18,
-    avgTicketRon: 16,
-    x: 16,
-    y: 76,
-    baseline: {
-      queueCount: 4,
-      serviceRatePerMin: 2.2,
-      ordersPlaced15: 16,
-      ordersPicked15: 15,
-      cameraServed15: 15,
-      capacity15: 70,
-    },
-    products: [
-      { id: "apa-plata", name: "Apă plată", priceRon: 10, unitsSold: 48, units15: 7, baseline15: 7 },
-      { id: "bere-draft", name: "Bere draft", priceRon: 18, unitsSold: 36, units15: 4, baseline15: 4 },
-    ],
-    camera: {
-      cameraId: "cam-garden",
-      cameraAngle: "frontal",
-      rawDetectorCount: 4,
-      calibrationFactor: 1.08,
-      status: "green",
-      confidenceNote: "flux live simulat",
-      detector: "demo",
-    },
-  },
-  {
-    id: "cashless-plaza",
-    name: "Cashless Plaza",
-    zone: "Piața centrală",
-    category: "cashless",
-    blurb: "Top-up brățară. Ușor încărcat, fără ruptură mare.",
-    item: "Top-up brățară",
-    priceRon: 100,
-    avgTicketRon: 80,
-    x: 54,
-    y: 66,
-    baseline: {
-      queueCount: 16,
-      serviceRatePerMin: 2.3,
-      ordersPlaced15: 132,
-      ordersPicked15: 121,
-      cameraServed15: 124,
-      capacity15: 150,
-    },
-    products: [],
-    camera: {
-      cameraId: "cam-cashless",
-      cameraAngle: "de sus",
-      rawDetectorCount: 13,
-      calibrationFactor: 1.25,
-      status: "yellow",
-      confidenceNote: "flux live simulat",
-      detector: "demo",
-    },
-  },
-  {
-    id: "intrare-sud",
-    name: "Intrare Principală Sud",
-    zone: "Acces / Check-in brățări",
-    category: "intrari",
-    blurb: "Poarta de sud, scanare brățări la intrarea principală.",
-    item: "",
-    priceRon: 0,
-    avgTicketRon: 0,
-    x: 48,
-    y: 92,
-    baseline: {
-      queueCount: 52,
-      serviceRatePerMin: 3.4,
-      ordersPlaced15: 210,
-      ordersPicked15: 168,
-      cameraServed15: 174,
-      capacity15: 240,
-    },
-    products: [],
-    camera: {
-      cameraId: "cam-intrare-sud",
-      cameraAngle: "nivel ochi",
-      rawDetectorCount: 44,
-      calibrationFactor: 1.18,
-      status: "red",
-      confidenceNote: "flux live simulat",
-      detector: "demo",
-    },
-  },
-  {
-    id: "acces-vip",
-    name: "Acces VIP & Presă",
-    zone: "Acces",
-    category: "intrari",
-    blurb: "Bandă scurtă pentru acreditări și invitați.",
-    item: "",
-    priceRon: 0,
-    avgTicketRon: 0,
-    x: 70,
-    y: 88,
-    baseline: {
-      queueCount: 8,
-      serviceRatePerMin: 2.8,
-      ordersPlaced15: 40,
-      ordersPicked15: 38,
-      cameraServed15: 37,
-      capacity15: 80,
-    },
-    products: [],
-    camera: {
-      cameraId: "cam-vip",
-      cameraAngle: "frontal",
-      rawDetectorCount: 7,
-      calibrationFactor: 1.1,
-      status: "green",
-      confidenceNote: "flux live simulat",
-      detector: "demo",
-    },
-  },
-  {
-    id: "toalete-main-stage",
-    name: "Toalete Zona Main Stage",
-    zone: "Toalete",
-    category: "toalete",
-    blurb: "Grupul de lângă scenă. Se umple în pauze.",
-    item: "",
-    priceRon: 0,
-    avgTicketRon: 0,
-    x: 58,
-    y: 72,
-    baseline: {
-      queueCount: 36,
-      serviceRatePerMin: 1.9,
-      ordersPlaced15: 90,
-      ordersPicked15: 70,
-      cameraServed15: 74,
-      capacity15: 80,
-    },
-    products: [],
-    camera: {
-      cameraId: "cam-toalete-main",
-      cameraAngle: "de sus",
-      rawDetectorCount: 30,
-      calibrationFactor: 1.2,
-      status: "red",
-      confidenceNote: "flux live simulat",
-      detector: "demo",
-    },
-  },
-  {
-    id: "toalete-food-court",
-    name: "Toalete Food Court",
-    zone: "Toalete",
-    category: "toalete",
-    blurb: "Grup mai liber, la două minute de mers de scenă.",
-    item: "",
-    priceRon: 0,
-    avgTicketRon: 0,
-    x: 40,
-    y: 60,
-    baseline: {
-      queueCount: 11,
-      serviceRatePerMin: 3.6,
-      ordersPlaced15: 70,
-      ordersPicked15: 66,
-      cameraServed15: 65,
-      capacity15: 90,
-    },
-    products: [],
-    camera: {
-      cameraId: "cam-toalete-food",
-      cameraAngle: "frontal",
-      rawDetectorCount: 9,
-      calibrationFactor: 1.15,
-      status: "green",
-      confidenceNote: "flux live simulat",
-      detector: "demo",
-    },
-  },
-  {
-    id: "topup-nord",
-    name: "Punct Top-Up Cashless Nord",
-    zone: "Cashless / Brățări",
-    category: "cashless",
-    blurb: "Ghișeu de încărcare în nordul esplanadei.",
-    item: "Top-up brățară",
-    priceRon: 0,
-    avgTicketRon: 0,
-    x: 22,
-    y: 40,
-    baseline: {
-      queueCount: 20,
-      serviceRatePerMin: 2.4,
-      ordersPlaced15: 80,
-      ordersPicked15: 64,
-      cameraServed15: 66,
-      capacity15: 100,
-    },
-    products: [],
-    camera: {
-      cameraId: "cam-topup-nord",
-      cameraAngle: "frontal",
-      rawDetectorCount: 16,
-      calibrationFactor: 1.25,
-      status: "yellow",
-      confidenceNote: "flux live simulat",
-      detector: "demo",
-    },
-  },
-  {
-    id: "apa-plaja",
-    name: "Stație Apă Gratuită · Plajă",
-    zone: "Apă",
-    category: "apa",
-    blurb: "Dozatoare pe faleză, fără plată.",
-    item: "",
-    priceRon: 0,
-    avgTicketRon: 0,
-    x: 88,
-    y: 22,
-    baseline: {
-      queueCount: 5,
-      serviceRatePerMin: 5,
-      ordersPlaced15: 60,
-      ordersPicked15: 58,
-      cameraServed15: 57,
-      capacity15: 120,
-    },
-    products: [],
-    camera: {
-      cameraId: "cam-apa-plaja",
-      cameraAngle: "nivel ochi",
-      rawDetectorCount: 4,
-      calibrationFactor: 1.05,
-      status: "green",
-      confidenceNote: "flux live simulat",
-      detector: "demo",
-    },
-  },
-  {
-    id: "garderoba-est",
-    name: "Garderobă & Lockers Est",
-    zone: "Garderobă",
-    category: "garderoba",
-    blurb: "Predare bagaje și lockere pe latura de est.",
-    item: "",
-    priceRon: 0,
-    avgTicketRon: 0,
-    x: 90,
-    y: 70,
-    baseline: {
-      queueCount: 17,
-      serviceRatePerMin: 1.5,
-      ordersPlaced15: 40,
-      ordersPicked15: 32,
-      cameraServed15: 33,
-      capacity15: 50,
-    },
-    products: [],
-    camera: {
-      cameraId: "cam-garderoba",
-      cameraAngle: "frontal",
-      rawDetectorCount: 14,
-      calibrationFactor: 1.2,
-      status: "yellow",
-      confidenceNote: "flux live simulat",
-      detector: "demo",
-    },
-  },
-];
+function baseline(row: CatalogRow): Baseline {
+  const seller = row.family === "food" || row.family === "bar";
+  const picked = seller ? Math.round(row.rate * 15) : 0;
+  const placed = seller ? picked + row.backlog : 0;
+  return {
+    queueCount: row.queue,
+    serviceRatePerMin: row.rate,
+    ordersPlaced15: placed,
+    ordersPicked15: picked,
+    cameraServed15: picked,
+    capacity15: Math.max(row.open, 1) * 15,
+  };
+}
 
-export const STAND_IDS = SEEDS.map((stand) => stand.id);
+function products(row: CatalogRow): Product[] {
+  if (!(row.price > 0) || !(row.sold > 0)) return [];
+  const picked = Math.round(row.rate * 15);
+  return [
+    {
+      id: `${row.id}-produs`,
+      name: row.family === "food" ? "Meniu" : "Băutură",
+      priceRon: row.price,
+      unitsSold: row.sold,
+      units15: picked,
+      baseline15: picked,
+    },
+  ];
+}
+
+export const STAND_IDS = CATALOG.map((row) => row.id);
 
 export function seedWaitTrail(stands: Stand[]): Record<string, number[]> {
   const trail: Record<string, number[]> = {};
@@ -497,29 +64,61 @@ export function seedWaitTrail(stands: Stand[]): Record<string, number[]> {
 }
 
 export function createStands(now: string): Stand[] {
-  return SEEDS.map((seed) => ({
-    id: seed.id,
-    name: seed.name,
-    zone: seed.zone,
-    category: seed.category,
-    blurb: seed.blurb,
-    item: seed.item,
-    priceRon: seed.priceRon,
-    avgTicketRon: seed.avgTicketRon,
-    x: seed.x,
-    y: seed.y,
-    baseline: seed.baseline,
-    capacity: capacityFor(seed.id),
-    live: {
-      ...seed.baseline,
-      shiftedIn: 0,
-      products: seed.products.map((product) => ({ ...product })),
-      camera: {
-        ...seed.camera,
-        standName: seed.name,
-        online: true,
-        updatedAt: now,
+  const stands = CATALOG.map((row, index): Stand => {
+    const liveBase = baseline(row);
+    return {
+      id: row.id,
+      name: row.name,
+      zone: row.zone,
+      category: legacyCategory(row),
+      family: row.family,
+      subcategory: row.subcategory,
+      blurb: blurb(row),
+      item: row.family === "food" ? "Meniu" : row.family === "bar" ? "Băutură" : "",
+      priceRon: row.price,
+      avgTicketRon: row.family === "food" || row.family === "bar" ? row.price : 0,
+      x: (index * 17) % 100,
+      y: (index * 29) % 100,
+      baseline: liveBase,
+      capacity: {
+        open: row.open,
+        max: row.max,
+        staff: row.staff,
+        recommended: row.max,
+        unit: row.unit,
       },
-    },
-  }));
+      live: {
+        ...liveBase,
+        shiftedIn: 0,
+        products: products(row),
+        camera: {
+          cameraId: `cam-${row.id}`,
+          cameraAngle: "frontal",
+          rawDetectorCount: row.queue,
+          calibrationFactor: 1.2,
+          status: row.queue / row.rate >= 12 ? "red" : row.queue / row.rate >= 5 ? "yellow" : "green",
+          confidenceNote: "flux live simulat",
+          detector: "demo",
+          standName: row.name,
+          online: true,
+          updatedAt: now,
+        },
+      },
+    };
+  });
+
+  const families = ["food", "bar", "intrari", "utilitati"] as const;
+  for (const family of families) {
+    const count = stands.filter((stand) => stand.family === family).length;
+    if (count < 12 || count > 20) throw new Error(`${family}: ${count} puncte`);
+  }
+  for (const stand of stands) {
+    if (stand.subcategory === "toalete" && stand.family !== "utilitati") {
+      throw new Error(`${stand.id} nu e în utilități`);
+    }
+    if (stand.live.ordersPicked15 > stand.live.ordersPlaced15) {
+      throw new Error(`${stand.id} are mai multe comenzi preluate decât date`);
+    }
+  }
+  return stands;
 }

@@ -1,35 +1,79 @@
 import { useState } from "react";
-import { isSeller, matchesQueueFilter, totals, type QueueFamily } from "../../lib/metrics";
+import {
+  balking,
+  dashboardKpis,
+  displayedWait,
+  standRevenue,
+  type DashboardKpis,
+} from "../../lib/metrics";
 import { useStore } from "../../state/store";
-import { KpiStrip } from "./KpiStrip";
-import { NibiAssistant } from "./NibiAssistant";
-import { LiveCameraModal } from "./LiveCameraModal";
+import type { Stand } from "../../types";
+import { DashboardHome } from "./DashboardHome";
 import { DaySummary } from "./DaySummary";
-import { OpsQueues, OpsSummary } from "./OpsQueues";
-import { RankBoards } from "./RankBoards";
-import { SafetyBanner } from "./SafetyBanner";
-import { SalesBoard } from "./SalesBoard";
-import { StageTimeline } from "./StageTimeline";
-import { StandCard } from "./StandCard";
-import { WaitBreakdown } from "./WaitBreakdown";
+import { LiveCameraModal } from "./LiveCameraModal";
+import { MoneyTab } from "./MoneyTab";
+import { RankColumns } from "./RankColumns";
+import { SecurityTab } from "./SecurityTab";
+import { WaitTab } from "./WaitTab";
+
+type Pane = "dashboard" | "alerte" | "asteptare" | "incasari" | "top" | "maine";
+
+const PANES: { id: Pane; label: string }[] = [
+  { id: "dashboard", label: "Dashboard" },
+  { id: "alerte", label: "Alerte Securitate" },
+  { id: "asteptare", label: "Timp de așteptare" },
+  { id: "incasari", label: "Încasări & Comenzi" },
+  { id: "top", label: "Top 10" },
+  { id: "maine", label: "Recomandări" },
+];
+
+function KpiLedger({ stands, kpi }: { stands: Stand[]; kpi: DashboardKpis }) {
+  return (
+    <div id="kpi-ledger" hidden>
+      <div
+        id="kpi-head"
+        data-avg={kpi.generalAvgWait}
+        data-food={kpi.families.food.avg}
+        data-bar={kpi.families.bar.avg}
+        data-intrari={kpi.families.intrari.avg}
+        data-util={kpi.families.utilitati.avg}
+        data-revenue={kpi.totalRevenue}
+        data-food-revenue={kpi.foodRevenue}
+        data-bar-revenue={kpi.barRevenue}
+        data-loss={kpi.estimatedLoss}
+        data-placed={kpi.ordersPlaced}
+        data-picked={kpi.ordersFulfilled}
+        data-progress={kpi.inProgress}
+        data-active={kpi.alerts.active}
+      />
+      <ul id="kpi-points">
+        {stands.map((stand) => (
+          <li
+            key={stand.id}
+            data-id={stand.id}
+            data-family={stand.family}
+            data-sub={stand.subcategory}
+            data-wait={displayedWait(stand)}
+            data-revenue={standRevenue(stand)}
+            data-loss={balking(stand).lostRonPerHour}
+            data-placed={stand.live.ordersPlaced15}
+            data-picked={stand.live.ordersPicked15}
+            data-name={stand.name}
+          />
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function OrganizerView() {
   const { state, toggleSim, openCamera } = useStore();
-  const kpi = totals(state.stands);
-  const busiest = [...state.stands].sort((a, b) => b.live.queueCount - a.live.queueCount)[0];
-  const [filter, setFilter] = useState<"toate" | QueueFamily>("toate");
-  const visible = state.stands.filter((stand) => matchesQueueFilter(stand, filter));
-  const commercial = visible.filter(isSeller);
-  const filters = [
-    ["toate", "Toate"],
-    ["comercial", "Food & Bar"],
-    ["intrari", "Intrări"],
-    ["toalete", "Toalete"],
-    ["utilitati", "Utilități"],
-  ] as const;
+  const kpi = dashboardKpis(state.stands);
+  const [pane, setPane] = useState<Pane>("dashboard");
 
   return (
     <main className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-6 pb-24 md:px-6">
+      <KpiLedger stands={state.stands} kpi={kpi} />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#ffa0d1]">NIBIRU</p>
@@ -37,7 +81,7 @@ export function OrganizerView() {
             Dashboard Organizator
           </h1>
           <p className="mt-2 max-w-xl text-sm text-white/60">
-            Cozi, vânzări și siguranța culoarelor, în același ecran. La final de zi rămân acțiunile pentru mâine.
+            Patru categorii: Food, Bar, Intrări și Utilități. Toaletele sunt în Utilități. Date demo simulate.
           </p>
         </div>
         <button
@@ -52,75 +96,38 @@ export function OrganizerView() {
         </button>
       </div>
 
-      <NibiAssistant />
-      <SafetyBanner stands={state.stands} />
-      <KpiStrip totals={kpi} />
-      <OpsSummary stands={state.stands} />
-
-      <details className="text-xs text-white/45">
-        <summary className="cursor-pointer text-[#ffa4d7]">Cum estimăm abandonul</summary>
-        <p className="mt-2 max-w-3xl leading-relaxed">
-          Când W trece de 10 min, o parte din ritmul de sosire pleacă fără să cumpere. Oameni/oră = λ × 60 × min(0,55, (W − 8) / 20).
-          Venitul pierdut e acei oameni × bonul mediu. Date demo simulate.
-        </p>
-      </details>
-
-      <div className="flex flex-wrap gap-2" role="toolbar" aria-label="Filtru cozi">
-        {filters.map(([id, label]) => (
+      <div
+        className="sticky top-[4.25rem] z-30 -mx-4 flex flex-wrap gap-2 bg-black/90 px-4 py-2 backdrop-blur-md md:-mx-6 md:px-6"
+        role="tablist"
+        aria-label="Secțiuni"
+      >
+        {PANES.map((item) => (
           <button
-            key={id}
+            key={item.id}
             type="button"
-            aria-pressed={filter === id}
-            className={`focus-ring rounded-full px-3 py-1.5 text-xs font-semibold ${
-              filter === id ? "bg-[#ffa0d1] text-black" : "border border-[#242424] text-white/75"
+            role="tab"
+            aria-selected={pane === item.id}
+            className={`focus-ring rounded-full px-4 py-2 text-sm font-semibold ${
+              pane === item.id ? "bg-[#ffa0d1] text-black" : "border border-[#242424] text-white/80"
             }`}
-            onClick={() => setFilter(id)}
+            onClick={() => setPane(item.id)}
           >
-            {label}
+            {item.label}
           </button>
         ))}
       </div>
 
-      <OpsQueues stands={state.stands} filter={filter} />
-
-      <StageTimeline startedAt={state.showStartedAt} />
-      <WaitBreakdown stands={visible} trail={state.waitTrail} avgWait={kpi.avgWait} />
-      <RankBoards stands={state.stands} />
-      <SalesBoard stands={state.stands} />
-
-      <section id="cadre-live" className="flex flex-wrap items-center justify-between gap-3 rounded-[24px] border border-[#242424] bg-[#111] p-4 md:p-5">
-        <div>
-          <h2 className="font-display text-xl font-extrabold uppercase tracking-wide">Cadre live</h2>
-          <p className="mt-1 max-w-xl text-sm text-white/55">
-            Deschide fluxul simulat al oricărui stand: status, zona ROI și numărul din coadă. Fără fotografii de la eveniment.
-          </p>
-        </div>
-        <button
-          type="button"
-          className="focus-ring rounded-full bg-[#ffa0d1] px-4 py-2 text-sm font-semibold text-black"
-          onClick={() => busiest && openCamera(busiest.id)}
-        >
-          Cadre live
-        </button>
-      </section>
-
-      {commercial.length > 0 && (
-        <section>
-          <div className="mb-3 flex items-end justify-between gap-3">
-            <h2 className="font-display text-xl font-extrabold uppercase tracking-wide">Standuri live · Food & Bar</h2>
-            <p className="text-xs text-white/40">
-              Actualizat {new Date(state.updatedAt).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
-            </p>
-          </div>
-          <div className="grid gap-4 xl:grid-cols-2">
-            {commercial.map((stand) => (
-              <StandCard key={stand.id} stand={stand} />
-            ))}
-          </div>
+      {pane === "dashboard" && <DashboardHome kpi={kpi} stands={state.stands} onOpen={setPane} />}
+      {pane === "alerte" && <SecurityTab kpi={kpi} stands={state.stands} />}
+      {pane === "asteptare" && <WaitTab kpi={kpi} stands={state.stands} trail={state.waitTrail} />}
+      {pane === "incasari" && <MoneyTab kpi={kpi} stands={state.stands} />}
+      {pane === "top" && (
+        <section className="grid gap-3">
+          <h2 className="font-display text-2xl font-extrabold uppercase tracking-wide">Top 10 cozi și locații libere</h2>
+          <RankColumns stands={state.stands} />
         </section>
       )}
-
-      <DaySummary />
+      {pane === "maine" && <DaySummary />}
 
       {state.cameraStandId && (
         <LiveCameraModal

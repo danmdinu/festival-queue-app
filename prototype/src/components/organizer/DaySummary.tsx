@@ -16,10 +16,7 @@ const FILTERS: { id: Group; label: string }[] = [
 ];
 
 function groupOf(stand: Stand): Exclude<Group, "toate"> {
-  if (stand.category === "intrari") return "intrari";
-  if (stand.category === "mancare") return "food";
-  if (stand.category === "baruri") return "bar";
-  return "utilitati";
+  return stand.family;
 }
 
 function pill(stand: Stand): string {
@@ -126,6 +123,7 @@ export function DaySummary() {
                   <span className="block font-semibold">{stand.name}</span>
                   <span className="mt-1 inline-flex rounded-full border border-[#c1a5fc]/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#c1a5fc]">
                     {pill(stand)}
+                    {stand.subcategory === "toalete" ? " · Toalete" : ""}
                   </span>
                 </span>
                 <span>
