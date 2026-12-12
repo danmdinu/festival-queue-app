@@ -2,13 +2,12 @@ import { createContext, useContext, useEffect, useReducer, type ReactNode } from
 import { createStands, STAND_IDS } from "../data/stands";
 import { applyPayload, findStandIndex } from "../lib/telemetry";
 import { displayedWait, statusFromWait } from "../lib/metrics";
-import type { AppState, CameraPayload, Claim, Delta, Mode, Promo, Stand } from "../types";
+import type { AppState, CameraPayload, Delta, Promo, Stand } from "../types";
 
-const STORAGE_KEY = "nibiru-queue-demo-v1";
+const STORAGE_KEY = "nibiru-queue-demo-v2";
 
 type Action =
   | { type: "tick"; now: string }
-  | { type: "set-mode"; mode: Mode }
   | { type: "set-discount"; id: string; discount: number }
   | { type: "toggle-promo"; id: string }
   | { type: "toggle-sim" }
@@ -16,7 +15,6 @@ type Action =
   | { type: "apply-poc"; readings: CameraPayload[]; now: string }
   | { type: "set-poc-message"; message: string }
   | { type: "restore-sim"; now: string }
-  | { type: "add-claim"; claim: Claim }
   | { type: "reset"; now: string };
 
 function seed(now = new Date().toISOString()): AppState {
@@ -24,7 +22,6 @@ function seed(now = new Date().toISOString()): AppState {
   const promos: Record<string, Promo> = {};
   for (const stand of stands) promos[stand.id] = { active: false, discount: 15 };
   return {
-    mode: "ops",
     stands,
     promos,
     liveSim: true,
@@ -33,7 +30,6 @@ function seed(now = new Date().toISOString()): AppState {
     pocMessage: "",
     shiftSummary: "",
     deltas: {},
-    claims: [],
     updatedAt: now,
   };
 }
@@ -103,7 +99,6 @@ function hydrate(): AppState {
     }
     return {
       ...fresh,
-      mode: saved.mode === "participant" ? "participant" : "ops",
       stands,
       promos,
       liveSim: saved.liveSim ?? true,
@@ -111,7 +106,6 @@ function hydrate(): AppState {
       telemetrySource: saved.telemetrySource === "poc" ? "poc" : "sim",
       pocMessage: typeof saved.pocMessage === "string" ? saved.pocMessage : "",
       shiftSummary: typeof saved.shiftSummary === "string" ? saved.shiftSummary : "",
-      claims: Array.isArray(saved.claims) ? saved.claims : [],
       updatedAt: typeof saved.updatedAt === "string" ? saved.updatedAt : fresh.updatedAt,
       deltas: {},
     };
@@ -122,8 +116,6 @@ function hydrate(): AppState {
 
 function reducer(state: AppState, action: Action): AppState {
   switch (action.type) {
-    case "set-mode":
-      return { ...state, mode: action.mode };
     case "set-discount": {
       const current = state.promos[action.id];
       if (!current) return state;
@@ -222,8 +214,6 @@ function reducer(state: AppState, action: Action): AppState {
         pocMessage: "Simulare demo repornită de la valorile de bază.",
       };
     }
-    case "add-claim":
-      return { ...state, claims: [...state.claims, action.claim] };
     case "reset":
       return seed(action.now);
     case "tick": {
@@ -236,6 +226,7 @@ function reducer(state: AppState, action: Action): AppState {
 
       if (state.liveSim && state.telemetrySource === "sim" && !state.redistribute) {
         for (const stand of stands) {
+          if (stand.id.startsWith("trenta-pizza-hackstage")) continue;
           const beforeQueue = stand.live.queueCount;
           const beforeOrders = stand.live.ordersPlaced15;
           const base = stand.baseline;
@@ -313,7 +304,6 @@ function reducer(state: AppState, action: Action): AppState {
 
 type StoreValue = {
   state: AppState;
-  setMode: (mode: Mode) => void;
   setDiscount: (id: string, discount: number) => void;
   togglePromo: (id: string) => void;
   toggleSim: () => void;
@@ -321,7 +311,6 @@ type StoreValue = {
   applyPoc: (readings: CameraPayload[]) => void;
   setPocMessage: (message: string) => void;
   restoreSim: () => void;
-  addClaim: (claim: Omit<Claim, "id" | "at">) => void;
   reset: () => void;
 };
 
@@ -345,7 +334,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value: StoreValue = {
     state,
-    setMode: (mode) => dispatch({ type: "set-mode", mode }),
     setDiscount: (id, discount) => dispatch({ type: "set-discount", id, discount }),
     togglePromo: (id) => dispatch({ type: "toggle-promo", id }),
     toggleSim: () => dispatch({ type: "toggle-sim" }),
@@ -353,11 +341,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     applyPoc: (readings) => dispatch({ type: "apply-poc", readings, now: new Date().toISOString() }),
     setPocMessage: (message) => dispatch({ type: "set-poc-message", message }),
     restoreSim: () => dispatch({ type: "restore-sim", now: new Date().toISOString() }),
-    addClaim: (claim) =>
-      dispatch({
-        type: "add-claim",
-        claim: { ...claim, id: crypto.randomUUID(), at: new Date().toISOString() },
-      }),
     reset: () => dispatch({ type: "reset", now: new Date().toISOString() }),
   };
 

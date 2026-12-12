@@ -1,22 +1,14 @@
 import { TopBar } from "./components/TopBar";
 import { OrganizerView } from "./components/organizer/OrganizerView";
-import { ParticipantView } from "./components/participant/ParticipantView";
-import { StoreProvider, useStore } from "./state/store";
-
-function Shell() {
-  const { state } = useStore();
-  return (
-    <div className="app-glow min-h-screen text-white">
-      <TopBar />
-      {state.mode === "ops" ? <OrganizerView /> : <ParticipantView />}
-    </div>
-  );
-}
+import { StoreProvider } from "./state/store";
 
 export default function App() {
   return (
     <StoreProvider>
-      <Shell />
+      <div className="app-glow min-h-screen text-white">
+        <TopBar />
+        <OrganizerView />
+      </div>
     </StoreProvider>
   );
 }

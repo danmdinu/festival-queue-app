@@ -56,7 +56,7 @@ export function PocPanel() {
           <h2 className="mt-1 font-display text-2xl font-extrabold uppercase tracking-wide">Cadre live și contract JSON</h2>
         </div>
         <p className="max-w-md text-xs leading-relaxed text-white/50">
-          Cadrele de mai jos sunt de azi, de la Hackstage. Numerele de coadă rămân demo până aplici payload-ul modulului de camere.
+          Ambele cadre sunt cozi la Trenta Pizza, Hackstage: stânga și dreapta. Comută Original / YOLO + ROI ca să vezi bounding box-urile și poligonul galben.
         </p>
       </div>
 

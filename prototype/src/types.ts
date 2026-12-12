@@ -1,7 +1,5 @@
 export type Category = "mancare" | "baruri" | "cashless" | "intrari";
 
-export type Mode = "ops" | "participant";
-
 export type TelemetrySource = "sim" | "poc";
 
 export type CameraStatus = "green" | "yellow" | "red";
@@ -44,7 +42,7 @@ export type Stand = {
   avgTicketRon: number;
   x: number;
   y: number;
-  cameraPreview?: "pizza" | "entry";
+  cameraPreview?: "trenta-left" | "trenta-right";
   baseline: Baseline;
   live: LiveMetrics;
 };
@@ -52,16 +50,6 @@ export type Stand = {
 export type Promo = {
   active: boolean;
   discount: number;
-};
-
-export type Claim = {
-  id: string;
-  standId: string;
-  standName: string;
-  discount: number;
-  qty: number;
-  totalRon: number;
-  at: string;
 };
 
 /** Exact payload emitted by the camera module. Input may omit fields other than stand_id. */
@@ -103,7 +91,6 @@ export type Delta = {
 };
 
 export type AppState = {
-  mode: Mode;
   stands: Stand[];
   promos: Record<string, Promo>;
   liveSim: boolean;
@@ -112,6 +99,5 @@ export type AppState = {
   pocMessage: string;
   shiftSummary: string;
   deltas: Record<string, Delta>;
-  claims: Claim[];
   updatedAt: string;
 };

@@ -13,12 +13,72 @@ type StandSeed = {
   avgTicketRon: number;
   x: number;
   y: number;
-  cameraPreview?: "pizza" | "entry";
+  cameraPreview?: "trenta-left" | "trenta-right";
   baseline: Baseline;
   camera: CameraSeed;
 };
 
 const SEEDS: StandSeed[] = [
+  {
+    id: "trenta-pizza-hackstage-left",
+    name: "Trenta Pizza — coada stânga",
+    zone: "Hackstage",
+    category: "mancare",
+    blurb: "Cadru real. YOLO11x tiled+ROI: 27 raw, calibrat ×2,6.",
+    item: "Pizza Trenta",
+    priceRon: 45,
+    avgTicketRon: 45,
+    x: 18,
+    y: 48,
+    cameraPreview: "trenta-left",
+    baseline: {
+      queueCount: 70,
+      serviceRatePerMin: 2,
+      ordersPlaced15: 48,
+      ordersPicked15: 28,
+      cameraServed15: 40,
+      capacity15: 30,
+    },
+    camera: {
+      cameraId: "trenta-pizza-hackstage-left",
+      cameraAngle: "front",
+      rawDetectorCount: 27,
+      calibrationFactor: 2.6,
+      status: "red",
+      confidenceNote: "YOLO11x tiled+ROI, benchmark Hackstage",
+      detector: "yolo11x",
+    },
+  },
+  {
+    id: "trenta-pizza-hackstage-right",
+    name: "Trenta Pizza — coada dreapta",
+    zone: "Hackstage",
+    category: "mancare",
+    blurb: "Cadru real. YOLO11x tiled+ROI: 17 raw, calibrat ×2,9.",
+    item: "Pizza Trenta",
+    priceRon: 45,
+    avgTicketRon: 45,
+    x: 78,
+    y: 48,
+    cameraPreview: "trenta-right",
+    baseline: {
+      queueCount: 49,
+      serviceRatePerMin: 2,
+      ordersPlaced15: 36,
+      ordersPicked15: 22,
+      cameraServed15: 31,
+      capacity15: 30,
+    },
+    camera: {
+      cameraId: "trenta-pizza-hackstage-right",
+      cameraAngle: "front",
+      rawDetectorCount: 17,
+      calibrationFactor: 2.9,
+      status: "red",
+      confidenceNote: "YOLO11x tiled+ROI, benchmark Hackstage",
+      detector: "yolo11x",
+    },
+  },
   {
     id: "poarta-nord",
     name: "Poarta Nord",
@@ -30,7 +90,6 @@ const SEEDS: StandSeed[] = [
     avgTicketRon: 0,
     x: 14,
     y: 93,
-    cameraPreview: "entry",
     baseline: {
       queueCount: 46,
       serviceRatePerMin: 4.2,
@@ -89,7 +148,6 @@ const SEEDS: StandSeed[] = [
     avgTicketRon: 62,
     x: 32,
     y: 53,
-    cameraPreview: "pizza",
     baseline: {
       queueCount: 28,
       serviceRatePerMin: 1.55,

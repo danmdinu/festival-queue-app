@@ -118,5 +118,35 @@
     "confidence_note": "serpentină parțial acoperită",
     "detector": "yolo11n",
     "updated_at": "2026-12-12T10:45:00.000Z"
+  },
+  {
+    "stand_id": "trenta-pizza-hackstage-left",
+    "stand_name": "Trenta Pizza — coada stânga",
+    "camera_id": "trenta-pizza-hackstage-left",
+    "camera_angle": "front",
+    "queue_count": 70,
+    "raw_detector_count": 27,
+    "calibration_factor": 2.6,
+    "lambda_per_min": 2.0,
+    "wait_minutes": 35.0,
+    "status": "red",
+    "confidence_note": "YOLO11x tiled+ROI, benchmark Hackstage",
+    "detector": "yolo11x",
+    "updated_at": "2026-12-12T15:44:00.000Z"
+  },
+  {
+    "stand_id": "trenta-pizza-hackstage-right",
+    "stand_name": "Trenta Pizza — coada dreapta",
+    "camera_id": "trenta-pizza-hackstage-right",
+    "camera_angle": "front",
+    "queue_count": 49,
+    "raw_detector_count": 17,
+    "calibration_factor": 2.9,
+    "lambda_per_min": 2.0,
+    "wait_minutes": 24.5,
+    "status": "red",
+    "confidence_note": "YOLO11x tiled+ROI, benchmark Hackstage",
+    "detector": "yolo11x",
+    "updated_at": "2026-12-12T15:44:00.000Z"
   }
 ]
