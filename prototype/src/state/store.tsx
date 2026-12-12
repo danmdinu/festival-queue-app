@@ -3,7 +3,7 @@ import { createStands, seedWaitTrail, STAND_IDS } from "../data/stands";
 import { displayedWait, statusFromWait } from "../lib/metrics";
 import type { AppState, Stand } from "../types";
 
-const STORAGE_KEY = "nibiru-queue-demo-v4";
+const STORAGE_KEY = "nibiru-queue-demo-v5";
 
 type Action =
   | { type: "tick"; now: string }
