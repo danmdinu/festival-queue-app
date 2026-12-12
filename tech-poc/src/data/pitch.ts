@@ -42,8 +42,7 @@ export const errorLabels: Record<string, string> = {
 };
 
 export const vlmLines: Record<string, string> = {
-  "hackstage-left":
-    "Pe aceeași poză a spus mai întâi ~110–130 de oameni, apoi ~130–150. Cu ochiul se văd 15, iar coada întreagă e estimată la 60–90.",
+  "hackstage-left": "",
   "hackstage-right":
     "Pe aceeași poză a spus ~18–22, apoi ~55–65. Răspunsul s-a schimbat de circa 3 ori.",
   "nibiru-1": "A spus ~200, apoi ~280–320, deși în coadă sunt 49 de oameni. De 4 până la 6 ori prea mult.",
