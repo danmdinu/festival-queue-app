@@ -488,6 +488,142 @@ h1 .accent { color: var(--pink); }
   flex: none;
 }
 
+#business-case {
+  padding-top: 18px;
+}
+
+.bc-title {
+  margin: 8px 0 6px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.bc-kicker {
+  margin: 0 0 18px;
+  color: var(--pink-text);
+  font-family: var(--tight);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#business-case > h3 {
+  margin: 22px 0 10px;
+  font-family: var(--tight);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+#business-case > p,
+.bc-tldr {
+  margin: 0;
+  color: #ffffffeb;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.bc-tldr {
+  padding: 14px 16px;
+  border: 1px solid color-mix(in oklab, var(--pink) 45%, var(--line));
+  border-radius: 24px;
+  background: color-mix(in oklab, var(--pink) 8%, var(--card));
+}
+
+.bc-criteria,
+.bc-demos,
+.bc-steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bc-criteria { grid-template-columns: 1fr; }
+
+.bc-demos,
+.bc-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.bc-criteria > li,
+.bc-demos > li,
+.bc-steps > li,
+.bc-callout {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+}
+
+.bc-criteria h3,
+.bc-demos h3,
+.bc-steps h3,
+.bc-callout h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-family: var(--tight);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.bc-weight {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--pink);
+  color: #000;
+  font-family: var(--tight);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.bc-criteria p,
+.bc-demos p,
+.bc-steps p,
+.bc-callout p {
+  margin: 0;
+  color: #ffffffd4;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+#business-case strong { color: var(--pink); font-weight: 700; }
+
+.bc-callout {
+  margin-top: 18px;
+  border-color: color-mix(in oklab, var(--purple) 55%, var(--line));
+  background:
+    radial-gradient(80% 120% at 0% 0%, color-mix(in oklab, #c1a5fc 22%, transparent), transparent 60%),
+    var(--card);
+}
+
+.bc-badge {
+  display: inline-flex;
+  margin: 0 0 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--purple);
+  color: #000;
+  font-family: var(--tight);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 footer {
   display: flex;
   align-items: center;
@@ -546,6 +682,7 @@ footer a:focus-visible {
   .grid { grid-template-columns: 1fr; }
   .fold { min-height: 0; }
   .member { max-width: none; flex-basis: 100%; }
+  .bc-demos, .bc-steps { grid-template-columns: 1fr; }
   footer { flex-direction: column; align-items: flex-start; }
 }
 
