@@ -22,7 +22,7 @@
         "featureList": [
           "Nibi FestivalApp: hartă live și oferte spre standurile libere",
           "Nibi Organizer: alerte, timpi de așteptare, încasări și recomandări",
-          "Demo tehnic YOLO11x pe camerele existente, fără poze sau video salvate"
+          "Numărare cu detector specializat (YOLO11x), calibrat per cameră. Fără poze sau video salvate și fără recunoaștere facială."
         ]
       }
     </script>
@@ -57,7 +57,7 @@
         </h1>
         <ul class="values">
           <li><strong>Mai mult timp la scene, nu la coadă</strong> — 45% dintre fani abandonează coada azi</li>
-          <li><strong>Până la +42% vânzări food&amp;beverage</strong> dacă se înjumătățește așteptarea (studiu Oracle)</li>
+          <li><strong>Până la +42% vânzări food&amp;beverage</strong> dacă se înjumătățește așteptarea (studiu Oracle, stadioane SUA)</li>
           <li><strong>Timpi reali de așteptare</strong> din CCTV existent + POS, <strong>fără hardware nou</strong></li>
         </ul>
       </header>
@@ -172,7 +172,7 @@
 
         <h3>Problema</h3>
         <p>Oamenii vin la festival pentru muzică și prieteni. Nu ca să stea 40–50 de minute la cozi la mâncare, baruri, intrări sau toalete și să rateze artiștii pe care îi așteptau.</p>
-        <p>Din studiul Oracle, 45% dintre oameni renunță și pleacă din coadă când așteptarea e prea lungă. Când reduci timpul de așteptare la jumătate, vânzările food&amp;beverage pot crește cu până la 42%. Sisteme similare, cu camere, cum e WaitTime, sunt deja folosite pe stadioane mari din SUA.</p>
+        <p>45% dintre oameni renunță și pleacă din coadă când așteptarea e prea lungă (studiu Oracle, stadioane SUA). Când reduci timpul de așteptare la jumătate, vânzările food&amp;beverage pot crește cu până la 42% (studiu Oracle, stadioane SUA). Sisteme similare, cu camere, cum e WaitTime, sunt deja folosite pe stadioane mari din SUA.</p>
 
         <h3>Ce am construit</h3>
         <p>Am construit două aplicații care lucrează împreună din prima zi. Le vindem direct organizatorului de festival, ca un singur produs.</p>
@@ -187,15 +187,15 @@
           </article>
           <article>
             <h3>SlowNib Tech POC</h3>
-            <p>Al treilea card este demo-ul pentru soluția tehnică: arată cum numără sistemul cozile din camere.</p>
+            <p>Al treilea card este demo-ul pentru soluția tehnică: arată cum numără sistemul cozile din camere. Comparăm pe aceeași poză un detector specializat cu un model AI general. Modelul general a estimat 110–150 de oameni; pe imagine se văd 15.</p>
           </article>
         </div>
 
         <h3>De ce funcționează tehnic</h3>
-        <p>Numărăm cozile cu YOLO11x, pe camerele CCTV care sunt deja montate. Eroarea medie e de 11,8%. Rulează local, nu salvează poze sau video și nu recunoaște fețe. L-am testat și pe coada reală de la Trenta Pizza, de la Hackstage. Pus lângă el, un model general greșește de 2 până la 6 ori.</p>
+        <p>Numărare cu detector specializat (YOLO11x), calibrat per cameră. Rulează local, nu salvează poze sau video și nu recunoaște fețe. Comparăm pe aceeași poză un detector specializat cu un model AI general. Modelul general a estimat 110–150 de oameni; pe imagine se văd 15.</p>
 
         <h3>Cum câștigă organizatorul bani</h3>
-        <p>Când oamenii nu mai stau blocați la coadă, cumpără mai mult. Studiul Oracle spune până la 42% în plus la vânzările food&amp;beverage, dacă așteptarea scade la jumătate. Organizatorul vede încasările și alertele în Nibi · Organizer și poate muta lumea spre zonele libere chiar în timpul festivalului, din prima zi.</p>
+        <p>Când oamenii nu mai stau blocați la coadă, cumpără mai mult. Vânzările food&amp;beverage pot crește cu până la 42% dacă așteptarea scade la jumătate (studiu Oracle, stadioane SUA). Organizatorul vede încasările și alertele în Nibi · Organizer și poate muta lumea spre zonele libere chiar în timpul festivalului, din prima zi.</p>
 
         <h3>Cum se testează în 60 de secunde</h3>
         <ol class="bc-steps">
