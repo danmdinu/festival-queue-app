@@ -210,6 +210,31 @@ body::before {
   letter-spacing: -0.04em;
 }
 
+.top-pills {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.theme-pill {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in oklab, #c1a5fc 65%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in oklab, #c1a5fc 14%, transparent);
+  color: #c1a5fc;
+  font-family: var(--tight);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 .pill {
   display: inline-flex;
   align-items: center;
@@ -659,6 +684,7 @@ footer a:focus-visible {
     gap: 16px;
     padding: 0;
   }
+  .top-pills { flex-wrap: nowrap; }
 
   h1 { margin-top: 16px; font-size: 36px; line-height: 1.15; }
   .values { margin-top: 16px; gap: 8px; }
@@ -685,6 +711,7 @@ footer a:focus-visible {
   footer { margin-top: 40px; }
   h1 { line-height: 1.15; }
   .top { align-items: flex-start; flex-wrap: wrap; }
+  .top-pills { width: 100%; justify-content: flex-start; }
   .pill { white-space: normal; letter-spacing: 0.08em; }
   h1 { font-size: clamp(30px, 8.4vw, 42px); }
   .values { grid-template-columns: 1fr; }
