@@ -264,7 +264,7 @@ export const scenes: Scene[] = [
     file: "hackstage_trenta_pizza",
     width: 1600,
     height: 900,
-    gdpr: true,
+    gdpr: false,
     angle: "Nivelul ochilor, captură reală",
     highlight:
       "Manual se văd 15 oameni, iar totalul estimat cu ocluzie este 60–90. VLM-ul spune ~110–130, apoi ~130–150.",
@@ -328,7 +328,7 @@ export const scenes: Scene[] = [
     file: "hackstage_entry_queue",
     width: 1600,
     height: 900,
-    gdpr: true,
+    gdpr: false,
     angle: "Nivelul ochilor, captură reală",
     highlight:
       "Aceeași poză, două rulări: ~18–22, apoi ~55–65. Oscilație de circa 3 ori, pe cadrul exact.",
