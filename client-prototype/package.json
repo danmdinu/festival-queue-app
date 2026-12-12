@@ -1,0 +1,7 @@
+{
+  "name": "nibiru-client",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -329,7 +329,10 @@ const BASE=[
  {id:'bar-est',n:'Bar Est',c:'bar',z:'Zona Est',x:82,y:64,r:5,w:[3,4,26]},
  {id:'bar-garden',n:'Bar Garden',c:'bar',z:'Garden',x:30,y:68,r:4,w:[12,15,3]},
  {id:'cash-c',n:'Cashless Central',c:'cashless',z:'Plaza Centrală',x:50,y:58,r:5,w:[21,25,24]},
- {id:'cash-n',n:'Cashless Nord',c:'cashless',z:'Zona Nord',x:76,y:9,r:5,w:[3,3,12]}];
+ {id:'cash-n',n:'Cashless Nord',c:'cashless',z:'Zona Nord',x:76,y:9,r:5,w:[3,3,12]},
+ {id:'toalete-main',n:'Toalete Main Stage',c:'toalete',z:'Main Stage',x:70,y:84,r:8,w:[20,22,24]},
+ {id:'toalete-food',n:'Toalete Food Court',c:'toalete',z:'Food Court',x:62,y:48,r:5,w:[12,11,14]},
+ {id:'toalete-nord',n:'Toalete Nord',c:'toalete',z:'Zona Nord',x:24,y:8,r:4,w:[2,3,2]}];
 let stands=[];
 const statusOf=w=>w<5?'green':w<=15?'yellow':'red';
 function applyTime(t){
@@ -345,7 +348,7 @@ function applyTime(t){
  });
 }
 const SM={green:'Liber',yellow:'Moderat',red:'Aglomerat'};
-const CAT={food:'Mâncare',bar:'Bar',cashless:'Cashless',entrance:'Intrare'};
+const CAT={food:'Mâncare',bar:'Bar',cashless:'Cashless',entrance:'Intrare',toalete:'Toalete'};
 const byId=id=>stands.find(s=>s.stand_id===id);
 const ago=iso=>{const s=Math.max(1,Math.round((Date.now()-new Date(iso))/1000));return s<60?'acum '+s+' s':'acum '+Math.floor(s/60)+' min'};
 const statusPill=s=>'<span class="st '+s.status+'"><i></i>'+SM[s.status]+'</span>';
@@ -440,10 +443,10 @@ function viewHome(){
  sec('Libere acum','<a class="link" data-act="filter" data-f="free" data-go="map">Vezi pe hartă</a>')+
  '<div class="hs">'+free.map(s=>'<button class="fc" data-act="open" data-id="'+s.stand_id+'"><b class="n">'+esc(s.stand_name)+'</b><span class="meta">'+esc(s.zone)+' · '+s.walk_minutes+' min mers</span><div class="num t-green">'+s.wait_minutes+'<span>min</span></div>'+pp(s)+'</button>').join('')+'</div>';
 }
-const FILTERS=[['all','Toate'],['free','Sub 5 min'],['food','Mâncare'],['bar','Baruri'],['entrance','Intrări'],['cashless','Cashless']];
+const FILTERS=[['all','Toate'],['free','Sub 5 min'],['food','Mâncare'],['bar','Baruri'],['toalete','Toalete'],['entrance','Intrări'],['cashless','Cashless']];
 function matches(s){const f=S.filter;
  if(f==='free'&&s.wait_minutes>=5)return false;
- if(['food','bar','entrance','cashless'].includes(f)&&s.category!==f)return false;
+ if(['food','bar','entrance','cashless','toalete'].includes(f)&&s.category!==f)return false;
  const q=S.q.trim().toLowerCase();if(q&&!(s.stand_name+' '+s.zone+' '+CAT[s.category]).toLowerCase().includes(q))return false;return true}
 function mapSvg(){return '<svg class="mapsvg" viewBox="0 0 360 440" preserveAspectRatio="none"><defs><radialGradient id="gS" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c1a5fc" stop-opacity=".55"/><stop offset="1" stop-color="#c1a5fc" stop-opacity="0"/></radialGradient>'+
  '<linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bce7ff" stop-opacity=".26"/><stop offset="1" stop-color="#bce7ff" stop-opacity=".02"/></linearGradient>'+
@@ -470,7 +473,7 @@ function viewMap(){
  const g=S.guide&&byId(S.guide);
  if(g)h+='<div class="guide"><span>Ghidare către '+esc(g.stand_name)+' · '+g.walk_minutes+' min mers</span><button data-act="noguide">Oprește</button></div>';
  if(S.view==='map'){
-  h+='<div class="mapwrap"><div class="mc" id="mc">'+mapSvg()+heatHtml()+guideSvg()+stands.map(s=>'<button class="pin '+s.status+(matches(s)?'':' dim')+(S.focus===s.stand_id?' focus':'')+'" style="left:'+s.x+'%;top:'+s.y+'%" data-act="open" data-id="'+s.stand_id+'" aria-label="'+esc(s.stand_name)+'"><span class="pn">'+s.wait_minutes+'</span>'+(s.promo_percent?'<em class="pb">%</em>':'')+'<span class="pl">'+esc(s.stand_name.replace('Intrarea ','Intr. ').replace('Cashless ','Cash. '))+'</span></button>').join('')+'<div class="you" style="left:'+USER.x+'%;top:'+USER.y+'%"><i></i></div></div>'+
+  h+='<div class="mapwrap"><div class="mc" id="mc">'+mapSvg()+heatHtml()+guideSvg()+stands.map(s=>'<button class="pin '+s.status+(matches(s)?'':' dim')+(S.focus===s.stand_id?' focus':'')+'" style="left:'+s.x+'%;top:'+s.y+'%" data-act="open" data-id="'+s.stand_id+'" aria-label="'+esc(s.stand_name)+'"><span class="pn">'+s.wait_minutes+'</span>'+(s.promo_percent?'<em class="pb">%</em>':'')+'<span class="pl">'+esc(s.stand_name.replace('Intrarea ','Intr. ').replace('Cashless ','Cash. ').replace('Toalete ','Toal. '))+'</span></button>').join('')+'<div class="you" style="left:'+USER.x+'%;top:'+USER.y+'%"><i></i></div></div>'+
   '<div class="mctl"><button data-act="mz" data-d="in" aria-label="Mărește">'+ic('plus',18,2.2)+'</button><button data-act="mz" data-d="out" aria-label="Micșorează">'+ic('minus',18,2.2)+'</button><button data-act="mz" data-d="reset" aria-label="Resetează harta">'+ic('reset',17,2)+'</button></div></div>'+
   '<div class="legend"><span><i class="dot green"></i>sub 5 min</span><span><i class="dot yellow"></i>5–15 min</span><span><i class="dot red"></i>peste 15 min</span></div>';
  }else h+='<div style="height:20px"></div>'+(list.length?list.map(row).join(''):'<div class="pad"><div class="card meta" style="justify-content:center">Niciun stand găsit.</div></div>');
@@ -569,6 +572,11 @@ function nibiAnswer(q){
   const f=free('food');
   if(f.length){t='Fără coadă acum: '+f.slice(0,3).map(wtx).join(', ')+'.'+(byId('food-central').status==='red'?' <b>Food Court Central</b> are '+byId('food-central').wait_minutes+' min — sari peste el.':'');ids=f.slice(0,3).map(s=>s.stand_id)}
   else{const l=low('food')[0];t='Acum toate au coadă. Cel mai scurt e '+wtx(l)+'. Revino peste ~20 min sau pune o alertă.';ids=[l.stand_id]}
+ }else if(has('toaleta','toalete','baia','baie','wc')){
+  const best=low('toalete')[0];
+  const slow=stands.filter(s=>s.category==='toalete'&&s.stand_id!==best.stand_id).sort((a,b)=>b.wait_minutes-a.wait_minutes);
+  t='Cea mai liberă toaletă e <b>'+esc(best.stand_name)+'</b>: '+best.wait_minutes+' min coadă, la '+best.walk_minutes+' min mers.'+(slow.length?' Evită '+slow.map(s=>'<b>'+esc(s.stand_name)+'</b> ('+s.wait_minutes+' min)').join(' și ')+'.':'');
+  ids=[best.stand_id];
  }else if(has('cashless','incarc','bratara','sold','bani')){
   const f=free('cashless')[0],cc=byId('cash-c');
   t='Nu sta la coadă la hub: încarci din aplicație în câteva secunde.'+(cc.wait_minutes>=10?' La <b>'+esc(cc.stand_name)+'</b> sunt '+cc.wait_minutes+' min.':'')+(f?' Dacă vrei totuși un punct fizic, <b>'+esc(f.stand_name)+'</b> e liber ('+f.wait_minutes+' min).':'');ids=f?[f.stand_id]:[];acts=[{top:100}]
