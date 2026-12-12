@@ -23,4 +23,5 @@ Constrângeri de bază: semnal mobil slab sau absent, vârfuri bruște de trafic
 
 - `docs/` – cercetare, decizii, scenarii de test
 - `prototype/` – prototipul clicabil (Etapa 2): demo NIBIRU cozi și venit (`npm install && npm run dev` în `prototype/`)
+- `tech-poc/` – prototipul tehnic SlowNib pentru juriu (HACKSTAGE.AI): YOLO11x, ROI, legea lui Little (`npm install && npm run dev` în `tech-poc/`)
 - `mobile/`, `backend/` – rezervate pentru MVP (Etapa 4)
