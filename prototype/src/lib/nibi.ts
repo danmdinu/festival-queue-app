@@ -18,7 +18,7 @@ import {
 
 export const NIBI_CHIPS = [
   "Unde pierd cei mai mulți bani acum?",
-  "Ce fac înainte de valul de la Main Stage?",
+  "Ce fac înainte de valul de la NIBIRU Central Stage?",
   "Care vendor servește cel mai lent?",
   "Ce schimbări fac pentru mâine?",
   "Ce produse se vând cel mai repede?",
@@ -71,7 +71,7 @@ function waveLine(ctx: NibiContext): string {
   if (!headliner) return "";
   const left = minutesLeft(headliner.endsInMin, ctx.showStartedAt, ctx.now);
   const when = left <= 0 ? "chiar acum" : left < 1 ? "în mai puțin de un minut" : `în ~${Math.round(left)} min`;
-  return `Headliner-ul de pe Main Stage se termină ${when}. Valul merge spre ${headliner.rush}.`;
+  return `Headliner-ul de pe ${headliner.stage} se termină ${when}. Valul merge spre ${headliner.rush}.`;
 }
 
 export function nibiDecision(ctx: NibiContext): NibiDecision | null {
@@ -127,7 +127,7 @@ function stageReply(ctx: NibiContext): NibiReply {
   const sets = [...STAGE_SETS].sort(
     (a, b) => minutesLeft(a.endsInMin, ctx.showStartedAt, ctx.now) - minutesLeft(b.endsInMin, ctx.showStartedAt, ctx.now),
   );
-  const main = ctx.stands.find((stand) => stand.id === "main-stage-bar");
+  const main = ctx.stands.find((stand) => stand.id === "bar-central");
   const loss = main ? balking(main) : null;
   const bullets = sets.map((set) => {
     const left = minutesLeft(set.endsInMin, ctx.showStartedAt, ctx.now);
@@ -135,9 +135,9 @@ function stageReply(ctx: NibiContext): NibiReply {
     return `${set.stage} · ${set.title} se termină în ${when} → val spre ${set.rush}`;
   });
   return {
-    title: "Înainte de valul de la Main Stage",
+    title: "Înainte de valul de la NIBIRU Central Stage",
     body: main
-      ? `Valul de la Main Stage vine. ${waveLine(ctx)} Eu aș pune +1 POS și 2 oameni la ${main.name} chiar acum: sunt deja ${main.live.queueCount} oameni și ${formatMin(displayedWait(main))}${loss && loss.lostRonPerHour > 0 ? `, iar abandonul estimat e ${formatRon(loss.lostRonPerHour)}/oră (scenariu simulat)` : ""}. Berea draft se golește prima.`
+      ? `Valul de la NIBIRU Central Stage vine. ${waveLine(ctx)} Eu aș pune +1 POS și 2 oameni la ${main.name} chiar acum: sunt deja ${main.live.queueCount} oameni și ${formatMin(displayedWait(main))}${loss && loss.lostRonPerHour > 0 ? `, iar abandonul estimat e ${formatRon(loss.lostRonPerHour)}/oră (scenariu simulat)` : ""}.`
       : `Urmăresc scenele. ${waveLine(ctx)}`,
     bullets,
     actions: main
@@ -304,7 +304,7 @@ export function nibiTips(ctx: NibiContext): NibiTip[] {
   const util = utilityReply(ctx);
   return [
     { id: "now", chip: "Sfat acum", speech: now.body, actions: now.actions },
-    { id: "wave", chip: "Val Main Stage", speech: wave.body, actions: wave.actions },
+    { id: "wave", chip: "Val Central Stage", speech: wave.body, actions: wave.actions },
     { id: "tomorrow", chip: "Plan mâine", speech: tomorrow.body, actions: tomorrow.actions },
     { id: "gates", chip: "Intrări", speech: gates.body, actions: gates.actions },
     { id: "util", chip: "Utilități", speech: util.body, actions: util.actions },

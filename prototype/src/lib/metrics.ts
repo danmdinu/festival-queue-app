@@ -377,11 +377,11 @@ export function securityProtocol(stand: Stand, stands: Stand[]): string {
 
 export function opsAction(stand: Stand, stands: Stand[]): string {
   const wait = displayedWait(stand);
-  const foodCourt = stands.find((item) => item.id === "toalete-food-court");
-  if (stand.id === "toalete-main-stage" && foodCourt && wait >= 8) {
-    return `Redirecționează spre Toalete Food Court — ${formatMin(displayedWait(foodCourt))}`;
+  const foodCourt = stands.find((item) => item.id === "wc-berarie");
+  if (stand.id === "wc-arena" && foodCourt && wait >= 8) {
+    return `Redirecționează spre Toalete Berăria Nibiru — ${formatMin(displayedWait(foodCourt))}`;
   }
-  if ((stand.id === "intrare-sud" || stand.id === "poarta-nord") && wait >= 8) {
+  if ((stand.id === "gate-sud" || stand.id === "gate-nord") && wait >= 8) {
     return "Deschide 2 porți suplimentare";
   }
   if (stand.id === "acces-vip") return "Ține o bandă liberă pentru presă";
