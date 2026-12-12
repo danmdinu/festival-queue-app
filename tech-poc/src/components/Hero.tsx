@@ -25,6 +25,10 @@ export function Hero() {
       <p className="mt-2 max-w-3xl text-base text-white/75">
         Luăm o cameră montată la 3–4 m și ritmul de la casă, apoi spunem câte minute se așteaptă la coadă.
       </p>
+      <p className="mt-3 max-w-3xl rounded-[20px] border border-[#242424] bg-[#111] px-4 py-3 text-sm leading-snug text-white/80">
+        Nu folosim stream video — sistemul preia câte un cadru (snapshot) la 15–30 de secunde de pe camerele
+        existente. Astfel merge pe conexiune slabă de festival, nu cere servere scumpe și nu salvează filmări.
+      </p>
 
       <dl className="mt-4 grid gap-2">
         {kpis.map((item) => (

@@ -399,7 +399,6 @@ export function sceneById(id: string): Scene {
 
 export const referenceSet = {
   sureImages: 5,
-  yoloMae: 11.8,
   yoloBias: -9.7,
   yoloMae7: 17.6,
   yoloBias7: -16.1,
@@ -409,7 +408,6 @@ export const referenceSet = {
   vlmMae7: 12.5,
   vlmBias7: 7.4,
   vlmApiS: "12–16",
-  nibiruError: "0–9%",
   yolo11nMae: 16.6,
   yolo11nCpuS: 0.2,
 };
@@ -475,7 +473,7 @@ export const angleModes: AngleMode[] = [
     id: "eye",
     label: "Nivelul ochilor, 1,7 m",
     summary:
-      "După primii 3–4 oameni, restul se acoperă. Fețele sunt frontale: cea mai slabă variantă pentru GDPR. VLM-ul spune 48, deși se văd circa 16. YOLO11x cu ROI vede 14, cam cât e vizibil.",
+      "După primii 3–4 oameni, restul se acoperă. Fețele sunt frontale: cea mai slabă variantă pentru GDPR. YOLO11x cu ROI vede 14, cam cât e vizibil.",
     scenes: [
       {
         id: "eye-level",
@@ -484,8 +482,6 @@ export const angleModes: AngleMode[] = [
         altRaw: "Coadă filmată de la 1,7 metri, cu fețe în prim-plan",
         altDet: "Aceeași coadă, cu detecțiile YOLO11x și poligonul ROI",
         facts: [
-          { label: "Manual, vizibili", value: "~16" },
-          { label: "VLM grok-4.3", value: "48" },
           { label: "YOLO ROI, conf 0,25", value: "13" },
           { label: "YOLO ROI, conf 0,15", value: "14" },
         ],

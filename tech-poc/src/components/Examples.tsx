@@ -94,6 +94,11 @@ export function Examples() {
         <p className="mt-3 text-sm text-white/70">
           Exemplu de calcul: [oameni în coadă] ÷ [oameni serviți pe minut] = minute de așteptare.
         </p>
+        <p className="mt-2 text-sm leading-snug text-white/70">
+          La festivalurile mari plățile sunt cashless (un singur sistem centralizat al organizatorului, nu 60 de
+          POS-uri separate). Formula oameni în coadă ÷ ritm de servire = minute funcționează din Ziua 1 și fără
+          integrare POS, folosind ritmul mediu măsurat per tip de stand (bar / food).
+        </p>
 
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <Slider
