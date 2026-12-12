@@ -17,21 +17,21 @@ export const standIds: Record<string, string> = {
 };
 
 export const tabLabels: Record<string, string> = {
-  "hackstage-left": "Pizza stânga",
-  "hackstage-right": "Pizza dreapta",
-  "nibiru-1": "Intrare Zi",
-  "nibiru-2": "Bilete Seară",
-  "nibiru-3": "Food Zi",
-  "nibiru-4": "Food Noapte",
+  "hackstage-left": "Trenta Pizza, stânga",
+  "hackstage-right": "Trenta Pizza, dreapta",
+  "nibiru-1": "Intrare, zi",
+  "nibiru-2": "Bilete, seară",
+  "nibiru-3": "Mâncare, zi",
+  "nibiru-4": "Mâncare, noapte",
 };
 
 export const titles: Record<string, string> = {
-  "hackstage-left": "Coada Trenta Pizza — Stânga",
-  "hackstage-right": "Coada Trenta Pizza — Dreapta",
-  "nibiru-1": "Intrare Zi",
-  "nibiru-2": "Bilete Seară",
-  "nibiru-3": "Food Zi",
-  "nibiru-4": "Food Noapte",
+  "hackstage-left": "Coada la Trenta Pizza, stânga (poză reală de la Hackstage)",
+  "hackstage-right": "Coada la Trenta Pizza, dreapta (poză reală de la Hackstage)",
+  "nibiru-1": "Intrarea, ziua, filmată de sus",
+  "nibiru-2": "Biletele, seara, filmate de sus",
+  "nibiru-3": "Mâncarea, ziua, filmată de sus",
+  "nibiru-4": "Mâncarea, noaptea, filmată de sus",
 };
 
 export const errorLabels: Record<string, string> = {
@@ -42,10 +42,12 @@ export const errorLabels: Record<string, string> = {
 };
 
 export const vlmLines: Record<string, string> = {
-  "hackstage-left": "Două rulări: ~110–130, apoi ~130–150. Manual vizibil: 15. Total estimat: 60–90.",
-  "hackstage-right": "Același cadru: ~18–22, apoi ~55–65. Oscilație de circa 3 ori.",
-  "nibiru-1": "Două rulări: ~200, apoi ~280–320, față de 49 în ROI.",
-  "nibiru-2": "Două rulări: ~40, apoi ~50, față de ~23 manual.",
-  "nibiru-3": "Două rulări: ~20, apoi ~35, față de ~21 manual.",
-  "nibiru-4": "Ambele rulări spun ~22, față de 17 în ROI.",
+  "hackstage-left":
+    "Pe aceeași poză a spus mai întâi ~110–130 de oameni, apoi ~130–150. Cu ochiul se văd 15, iar coada întreagă e estimată la 60–90.",
+  "hackstage-right":
+    "Pe aceeași poză a spus ~18–22, apoi ~55–65. Răspunsul s-a schimbat de circa 3 ori.",
+  "nibiru-1": "A spus ~200, apoi ~280–320, deși în coadă sunt 49 de oameni. De 4 până la 6 ori prea mult.",
+  "nibiru-2": "A spus ~40, apoi ~50, față de ~23 numărați de un om.",
+  "nibiru-3": "A spus ~20, apoi ~35, față de ~21 numărați de un om.",
+  "nibiru-4": "De ambele dăți a spus ~22, față de 17 oameni în coadă.",
 };

@@ -1,9 +1,9 @@
 import { Logo } from "./Logo";
 
 const links = [
-  { href: "#solutie", label: "Soluția" },
+  { href: "#solutie", label: "Cum funcționează" },
   { href: "#exemple", label: "Exemple" },
-  { href: "#cazuri", label: "Cazuri limită" },
+  { href: "#cazuri", label: "Situații dificile" },
 ];
 
 export function Header() {
