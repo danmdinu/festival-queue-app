@@ -1,40 +1,45 @@
-import { CameraThumb } from "./CameraFeeds";
 import { useStore } from "../../state/store";
 import {
+  balking,
   CATEGORY_LABEL,
-  STATUS_COLOR,
-  STATUS_LABEL,
   computedWait,
   displayedWait,
   flowLabel,
   formatMin,
   formatNum,
+  formatRon,
   isOverloaded,
   loadPct,
   posGap,
-  promoEligible,
+  serviceDiagnosis,
+  STATUS_COLOR,
+  STATUS_LABEL,
   statusOf,
 } from "../../lib/metrics";
-import type { Stand } from "../../types";
+import type { Category, Stand } from "../../types";
+
+function speedUnit(category: Category): string {
+  if (category === "intrari") return "sec/trecere";
+  if (category === "cashless") return "sec/tranzacție";
+  return "sec/comandă";
+}
 
 export function StandCard({ stand }: { stand: Stand }) {
-  const { state, setDiscount, togglePromo } = useStore();
-  const promo = state.promos[stand.id];
+  const { openCamera } = useStore();
   const status = statusOf(stand);
   const wait = displayedWait(stand);
   const formula = computedWait(stand);
   const load = loadPct(stand);
   const gap = posGap(stand);
   const overloaded = isOverloaded(stand);
-  const eligible = promoEligible(stand);
-  const delta = state.deltas[stand.id];
+  const diagnosis = serviceDiagnosis(stand);
+  const loss = balking(stand);
   const bar = load >= 90 ? "#ff6a6a" : load >= 70 ? "#ddbb63" : "#74ca3b";
-  const active = !!promo?.active;
+  const tagColor =
+    diagnosis.diagnosis === "slow" ? "border-[#ff6a6a]/50 text-[#ffb4b4]" : "border-[#ddbb63]/50 text-[#f3e2ae]";
 
   return (
-    <article
-      className={`rounded-[24px] border bg-[#111] p-4 ${active ? "border-[#ff93d9]" : "border-[#242424]"}`}
-    >
+    <article className="rounded-[24px] border border-[#242424] bg-[#111] p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#ffa4d7]">
@@ -46,13 +51,12 @@ export function StandCard({ stand }: { stand: Stand }) {
         <span
           className="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-black"
           style={{ background: STATUS_COLOR[status] }}
-          title={`status: ${status}`}
         >
           {STATUS_LABEL[status]}
         </span>
       </div>
 
-      <div className="mt-4 grid grid-cols-2 gap-3">
+      <div className="mt-4 grid grid-cols-3 gap-3">
         <div>
           <p className="text-[11px] uppercase tracking-[0.12em] text-white/40">Coadă L</p>
           <p className="font-display text-3xl font-extrabold tabular-nums">{stand.live.queueCount}</p>
@@ -61,28 +65,19 @@ export function StandCard({ stand }: { stand: Stand }) {
           <p className="text-[11px] uppercase tracking-[0.12em] text-white/40">Așteptare W</p>
           <p className="font-display text-3xl font-extrabold tabular-nums">{formatMin(wait)}</p>
         </div>
+        <div>
+          <p className="text-[11px] uppercase tracking-[0.12em] text-white/40">Servire</p>
+          <p className="font-display text-3xl font-extrabold tabular-nums">{formatNum(diagnosis.seconds, 0)}</p>
+          <p className="text-[10px] text-white/40">{speedUnit(stand.category)}</p>
+        </div>
       </div>
       <p className="mt-1 text-[11px] text-white/40">
         W = L / λ = {formatMin(formula)} · λ {formatNum(stand.live.serviceRatePerMin, 2)}/min
-        {stand.live.camera.reportedWait != null && Math.abs(wait - formula) > 0.15
-          ? " · W afișat din payload"
-          : ""}
       </p>
 
-      {state.redistribute && delta && (delta.queue !== 0 || delta.orders !== 0) && (
-        <p className="mt-2 text-xs">
-          {delta.queue !== 0 && (
-            <span className={delta.queue < 0 ? "text-[#74ca3b]" : "text-[#ddbb63]"}>
-              {delta.queue > 0 ? "+" : ""}
-              {delta.queue} coadă
-            </span>
-          )}
-          {delta.orders !== 0 && (
-            <span className="ml-2 text-[#ffa4d7]">
-              {delta.orders > 0 ? "+" : ""}
-              {delta.orders} comenzi
-            </span>
-          )}
+      {diagnosis.diagnosis !== "steady" && (
+        <p className={`mt-3 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] ${tagColor}`}>
+          {diagnosis.label}
         </p>
       )}
 
@@ -109,56 +104,23 @@ export function StandCard({ stand }: { stand: Stand }) {
       )}
       {gap.alert && (
         <p className="mt-2 rounded-2xl border border-[#ddbb63]/40 bg-[#ddbb63]/10 px-3 py-2 text-xs text-[#f3e2ae]">
-          Flux servit {stand.live.cameraServed15} vs POS {stand.live.ordersPicked15} · diferență{" "}
-          {formatNum(gap.ratio * 100, 0)}% · risc de scurgere de venit
+          Cameră {stand.live.cameraServed15} vs POS {stand.live.ordersPicked15} · diferență {formatNum(gap.ratio * 100, 0)}%
+        </p>
+      )}
+      {loss.peoplePerHour >= 1 && (
+        <p className="mt-2 rounded-2xl border border-[#ff6a6a]/30 bg-black/30 px-3 py-2 text-xs text-white/75">
+          Abandon ≈ {formatNum(loss.peoplePerHour, 0)} oameni/oră
+          {loss.lostRonPerHour > 0 ? ` · ${formatRon(loss.lostRonPerHour)}/oră pierdut` : ""}
         </p>
       )}
 
-      {state.telemetrySource === "poc" && (
-        <p className="mt-3 font-mono text-[11px] leading-relaxed text-white/45">
-          {stand.live.camera.cameraId} · {stand.live.camera.cameraAngle} · raw {stand.live.camera.rawDetectorCount} ×{" "}
-          {formatNum(stand.live.camera.calibrationFactor, 2)} · {stand.live.camera.detector}
-          {stand.live.camera.confidenceNote ? ` · ${stand.live.camera.confidenceNote}` : ""}
-        </p>
-      )}
-
-      {(eligible || active) && promo && (
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center rounded-full border border-[#ff93d9] p-1">
-            <button
-              type="button"
-              className="focus-ring grid size-8 place-items-center rounded-full text-lg text-[#ffa4d7] disabled:opacity-30"
-              aria-label="Scade discountul"
-              disabled={promo.discount <= 5}
-              onClick={() => setDiscount(stand.id, promo.discount - 5)}
-            >
-              −
-            </button>
-            <span className="min-w-12 text-center text-sm font-semibold tabular-nums">−{promo.discount}%</span>
-            <button
-              type="button"
-              className="focus-ring grid size-8 place-items-center rounded-full text-lg text-[#ffa4d7] disabled:opacity-30"
-              aria-label="Crește discountul"
-              disabled={promo.discount >= 30}
-              onClick={() => setDiscount(stand.id, promo.discount + 5)}
-            >
-              +
-            </button>
-          </div>
-          <button
-            type="button"
-            className={`focus-ring rounded-full px-4 py-2 text-sm font-semibold ${
-              active ? "border border-[#ff93d9] text-[#ffa4d7]" : "bg-[#ffa0d1] text-black"
-            }`}
-            onClick={() => togglePromo(stand.id)}
-          >
-            {active ? "Oprește promoția" : `Activează discount −${promo.discount}%`}
-          </button>
-          {active && <span className="text-xs text-[#ffa4d7]">Vizibilă în aplicație</span>}
-        </div>
-      )}
-
-      {stand.cameraPreview && <CameraThumb kind={stand.cameraPreview} />}
+      <button
+        type="button"
+        className="focus-ring mt-3 rounded-full border border-[#242424] px-4 py-2 text-sm font-semibold"
+        onClick={() => openCamera(stand.id)}
+      >
+        Cadre live
+      </button>
     </article>
   );
 }

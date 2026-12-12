@@ -1,7 +1,5 @@
 export type Category = "mancare" | "baruri" | "cashless" | "intrari";
 
-export type TelemetrySource = "sim" | "poc";
-
 export type CameraStatus = "green" | "yellow" | "red";
 
 export type Baseline = {
@@ -13,6 +11,15 @@ export type Baseline = {
   capacity15: number;
 };
 
+export type Product = {
+  id: string;
+  name: string;
+  priceRon: number;
+  unitsSold: number;
+  units15: number;
+  baseline15: number;
+};
+
 export type CameraMeta = {
   cameraId: string;
   cameraAngle: string;
@@ -22,12 +29,13 @@ export type CameraMeta = {
   confidenceNote: string;
   detector: string;
   standName: string;
-  reportedWait: number | null;
+  online: boolean;
   updatedAt: string;
 };
 
 export type LiveMetrics = Baseline & {
   shiftedIn: number;
+  products: Product[];
   camera: CameraMeta;
 };
 
@@ -42,62 +50,16 @@ export type Stand = {
   avgTicketRon: number;
   x: number;
   y: number;
-  cameraPreview?: "trenta-left" | "trenta-right";
   baseline: Baseline;
   live: LiveMetrics;
 };
 
-export type Promo = {
-  active: boolean;
-  discount: number;
-};
-
-/** Exact payload emitted by the camera module. Input may omit fields other than stand_id. */
-export type CameraPayload = {
-  stand_id: string;
-  stand_name?: string;
-  camera_id?: string;
-  camera_angle?: string;
-  queue_count?: number;
-  raw_detector_count?: number;
-  calibration_factor?: number;
-  lambda_per_min?: number;
-  wait_minutes?: number;
-  status?: CameraStatus;
-  confidence_note?: string;
-  detector?: string;
-  updated_at?: string;
-};
-
-export type CameraContract = {
-  stand_id: string;
-  stand_name: string;
-  camera_id: string;
-  camera_angle: string;
-  queue_count: number;
-  raw_detector_count: number;
-  calibration_factor: number;
-  lambda_per_min: number;
-  wait_minutes: number;
-  status: CameraStatus;
-  confidence_note: string;
-  detector: string;
-  updated_at: string;
-};
-
-export type Delta = {
-  queue: number;
-  orders: number;
-};
-
 export type AppState = {
   stands: Stand[];
-  promos: Record<string, Promo>;
   liveSim: boolean;
-  redistribute: boolean;
-  telemetrySource: TelemetrySource;
-  pocMessage: string;
-  shiftSummary: string;
-  deltas: Record<string, Delta>;
+  waitTrail: Record<string, number[]>;
+  appliedActionIds: string[];
+  cameraStandId: string | null;
+  showStartedAt: number;
   updatedAt: string;
 };

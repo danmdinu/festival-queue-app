@@ -1,35 +1,26 @@
 import { createContext, useContext, useEffect, useReducer, type ReactNode } from "react";
-import { createStands, STAND_IDS } from "../data/stands";
-import { applyPayload, findStandIndex } from "../lib/telemetry";
+import { createStands, seedWaitTrail, STAND_IDS } from "../data/stands";
 import { displayedWait, statusFromWait } from "../lib/metrics";
-import type { AppState, CameraPayload, Delta, Promo, Stand } from "../types";
+import type { AppState, Stand } from "../types";
 
-const STORAGE_KEY = "nibiru-queue-demo-v2";
+const STORAGE_KEY = "nibiru-queue-demo-v4";
 
 type Action =
   | { type: "tick"; now: string }
-  | { type: "set-discount"; id: string; discount: number }
-  | { type: "toggle-promo"; id: string }
   | { type: "toggle-sim" }
-  | { type: "toggle-redistribute" }
-  | { type: "apply-poc"; readings: CameraPayload[]; now: string }
-  | { type: "set-poc-message"; message: string }
-  | { type: "restore-sim"; now: string }
+  | { type: "toggle-action"; id: string }
+  | { type: "open-camera"; standId: string | null }
   | { type: "reset"; now: string };
 
 function seed(now = new Date().toISOString()): AppState {
   const stands = createStands(now);
-  const promos: Record<string, Promo> = {};
-  for (const stand of stands) promos[stand.id] = { active: false, discount: 15 };
   return {
     stands,
-    promos,
     liveSim: true,
-    redistribute: false,
-    telemetrySource: "sim",
-    pocMessage: "",
-    shiftSummary: "",
-    deltas: {},
+    waitTrail: seedWaitTrail(stands),
+    appliedActionIds: [],
+    cameraStandId: null,
+    showStartedAt: Date.now(),
     updatedAt: now,
   };
 }
@@ -37,7 +28,11 @@ function seed(now = new Date().toISOString()): AppState {
 function cloneStands(stands: Stand[]): Stand[] {
   return stands.map((stand) => ({
     ...stand,
-    live: { ...stand.live, camera: { ...stand.live.camera } },
+    live: {
+      ...stand.live,
+      products: stand.live.products.map((product) => ({ ...product })),
+      camera: { ...stand.live.camera },
+    },
   }));
 }
 
@@ -52,7 +47,6 @@ function jitterToward(current: number, baseline: number, amplitude: number): num
 
 function refreshCamera(stand: Stand, now: string) {
   const lambda = Math.max(0.2, stand.live.serviceRatePerMin);
-  stand.live.camera.reportedWait = null;
   stand.live.camera.status = statusFromWait(stand.live.queueCount / lambda);
   stand.live.camera.rawDetectorCount = Math.max(
     0,
@@ -61,9 +55,29 @@ function refreshCamera(stand: Stand, now: string) {
   stand.live.camera.updatedAt = now;
 }
 
+function pushWait(trail: Record<string, number[]>, stand: Stand) {
+  const wait = Math.round(displayedWait(stand) * 10) / 10;
+  const prev = trail[stand.id] ?? [];
+  trail[stand.id] = [...prev, wait].slice(-8);
+}
+
 function liveIsUsable(stand: Stand | undefined): stand is Stand {
   const status = stand?.live?.camera?.status;
   return !!stand?.live && (status === "green" || status === "yellow" || status === "red");
+}
+
+function mergeProducts(fresh: Stand, prev: Stand): Stand["live"]["products"] {
+  if (!Array.isArray(prev.live.products)) return fresh.live.products;
+  const saved = new Map(prev.live.products.map((product) => [product.id, product]));
+  return fresh.live.products.map((product) => {
+    const old = saved.get(product.id);
+    if (!old || typeof old.unitsSold !== "number" || typeof old.units15 !== "number") return product;
+    return {
+      ...product,
+      unitsSold: Math.max(0, Math.round(old.unitsSold)),
+      units15: Math.max(0, Math.round(old.units15)),
+    };
+  });
 }
 
 function hydrate(): AppState {
@@ -82,32 +96,36 @@ function hydrate(): AppState {
         live: {
           ...stand.live,
           ...prev.live,
-          camera: { ...stand.live.camera, ...prev.live.camera },
+          products: mergeProducts(stand, prev),
+          camera: {
+            ...stand.live.camera,
+            ...prev.live.camera,
+            online: prev.live.camera.online !== false,
+          },
         },
       };
     });
-    const promos = { ...fresh.promos };
-    if (saved.promos) {
+    const appliedActionIds = Array.isArray(saved.appliedActionIds)
+      ? saved.appliedActionIds.filter((id): id is string => typeof id === "string")
+      : [];
+    const waitTrail = { ...fresh.waitTrail };
+    if (saved.waitTrail && typeof saved.waitTrail === "object") {
       for (const id of STAND_IDS) {
-        const promo = saved.promos[id];
-        if (!promo || typeof promo.discount !== "number") continue;
-        promos[id] = {
-          active: !!promo.active,
-          discount: clamp(Math.round(promo.discount / 5) * 5, 5, 30),
-        };
+        const series = saved.waitTrail[id];
+        if (Array.isArray(series) && series.every((value) => typeof value === "number")) {
+          waitTrail[id] = series.slice(-8);
+        }
       }
     }
     return {
       ...fresh,
       stands,
-      promos,
+      waitTrail,
+      appliedActionIds,
+      cameraStandId: null,
       liveSim: saved.liveSim ?? true,
-      redistribute: !!saved.redistribute,
-      telemetrySource: saved.telemetrySource === "poc" ? "poc" : "sim",
-      pocMessage: typeof saved.pocMessage === "string" ? saved.pocMessage : "",
-      shiftSummary: typeof saved.shiftSummary === "string" ? saved.shiftSummary : "",
+      showStartedAt: typeof saved.showStartedAt === "number" ? saved.showStartedAt : fresh.showStartedAt,
       updatedAt: typeof saved.updatedAt === "string" ? saved.updatedAt : fresh.updatedAt,
-      deltas: {},
     };
   } catch {
     return fresh;
@@ -116,186 +134,46 @@ function hydrate(): AppState {
 
 function reducer(state: AppState, action: Action): AppState {
   switch (action.type) {
-    case "set-discount": {
-      const current = state.promos[action.id];
-      if (!current) return state;
-      return {
-        ...state,
-        promos: {
-          ...state.promos,
-          [action.id]: { ...current, discount: clamp(action.discount, 5, 30) },
-        },
-      };
-    }
-    case "toggle-promo": {
-      const current = state.promos[action.id];
-      if (!current) return state;
-      return {
-        ...state,
-        promos: { ...state.promos, [action.id]: { ...current, active: !current.active } },
-      };
-    }
     case "toggle-sim":
+      return { ...state, liveSim: !state.liveSim };
+    case "toggle-action": {
+      const has = state.appliedActionIds.includes(action.id);
       return {
         ...state,
-        liveSim: !state.liveSim,
-        pocMessage:
-          state.telemetrySource === "poc"
-            ? "Simularea de zgomot stă oprită cât timp cozile vin din POC. Redistribuirea încă poate rula."
-            : state.pocMessage,
-      };
-    case "toggle-redistribute": {
-      const on = !state.redistribute;
-      const anyPromo = Object.values(state.promos).some((promo) => promo.active);
-      return {
-        ...state,
-        redistribute: on,
-        deltas: {},
-        shiftSummary: !on
-          ? ""
-          : anyPromo
-            ? "Redistribuire pornită. Oamenii și comenzile se mută spre standul cu discount."
-            : "Activează un discount pe un stand liber, apoi redistribuirea mută coada către el.",
+        appliedActionIds: has
+          ? state.appliedActionIds.filter((id) => id !== action.id)
+          : [...state.appliedActionIds, action.id],
       };
     }
-    case "set-poc-message":
-      return { ...state, pocMessage: action.message };
-    case "apply-poc": {
-      const stands = cloneStands(state.stands);
-      const unknown: string[] = [];
-      const used = new Set<string>();
-      let matched = 0;
-      let clockFallback = false;
-      for (const reading of action.readings) {
-        const index = findStandIndex(stands, reading);
-        if (index < 0) {
-          unknown.push(reading.stand_id);
-          continue;
-        }
-        if (used.has(stands[index].id)) continue;
-        used.add(stands[index].id);
-        const applied = applyPayload(stands[index], reading, action.now);
-        stands[index] = applied.stand;
-        clockFallback = clockFallback || applied.clockFallback;
-        matched += 1;
-      }
-      if (matched === 0) {
-        return {
-          ...state,
-          pocMessage: `Niciun stand potrivit. Necunoscute: ${unknown.join(", ") || "—"}. Id-uri: ${STAND_IDS.join(", ")}.`,
-        };
-      }
-      const noun = matched === 1 ? "stand" : "standuri";
-      const ignored = unknown.length ? ` Ignorate: ${unknown.join(", ")}.` : "";
-      const clock = clockFallback ? " Unele citiri nu aveau updated_at ISO — am pus timpul local." : "";
-      return {
-        ...state,
-        stands,
-        telemetrySource: "poc",
-        liveSim: false,
-        redistribute: false,
-        shiftSummary: "",
-        deltas: {},
-        updatedAt: action.now,
-        pocMessage: `Aplicat pe ${matched} ${noun}. Simularea live e oprită.${ignored}${clock}`,
-      };
-    }
-    case "restore-sim": {
-      const fresh = createStands(action.now);
-      return {
-        ...state,
-        stands: fresh,
-        telemetrySource: "sim",
-        liveSim: true,
-        redistribute: false,
-        shiftSummary: "",
-        deltas: {},
-        updatedAt: action.now,
-        pocMessage: "Simulare demo repornită de la valorile de bază.",
-      };
-    }
+    case "open-camera":
+      return { ...state, cameraStandId: action.standId };
     case "reset":
       return seed(action.now);
     case "tick": {
+      if (!state.liveSim) return state;
       const stands = cloneStands(state.stands);
-      const deltas: Record<string, Delta> = {};
-      const addDelta = (id: string, queue: number, orders: number) => {
-        const prev = deltas[id] ?? { queue: 0, orders: 0 };
-        deltas[id] = { queue: prev.queue + queue, orders: prev.orders + orders };
-      };
-
-      if (state.liveSim && state.telemetrySource === "sim" && !state.redistribute) {
-        for (const stand of stands) {
-          if (stand.id.startsWith("trenta-pizza-hackstage")) continue;
-          const beforeQueue = stand.live.queueCount;
-          const beforeOrders = stand.live.ordersPlaced15;
-          const base = stand.baseline;
-          stand.live.queueCount = clamp(jitterToward(beforeQueue, base.queueCount, beforeQueue > 18 ? 3 : 2), 0, 80);
-          stand.live.ordersPlaced15 = clamp(jitterToward(beforeOrders, base.ordersPlaced15, 4), 0, 400);
-          stand.live.ordersPicked15 = Math.min(
-            stand.live.ordersPlaced15,
-            clamp(jitterToward(stand.live.ordersPicked15, base.ordersPicked15, 3), 0, 400),
-          );
-          stand.live.cameraServed15 = clamp(jitterToward(stand.live.cameraServed15, base.cameraServed15, 3), 0, 400);
-          refreshCamera(stand, action.now);
-          addDelta(stand.id, stand.live.queueCount - beforeQueue, stand.live.ordersPlaced15 - beforeOrders);
+      const waitTrail = { ...state.waitTrail };
+      for (const stand of stands) {
+        const base = stand.baseline;
+        stand.live.queueCount = clamp(
+          jitterToward(stand.live.queueCount, base.queueCount, stand.live.queueCount > 18 ? 3 : 2),
+          0,
+          80,
+        );
+        stand.live.ordersPlaced15 = clamp(jitterToward(stand.live.ordersPlaced15, base.ordersPlaced15, 4), 0, 400);
+        stand.live.ordersPicked15 = Math.min(
+          stand.live.ordersPlaced15,
+          clamp(jitterToward(stand.live.ordersPicked15, base.ordersPicked15, 3), 0, 400),
+        );
+        stand.live.cameraServed15 = clamp(jitterToward(stand.live.cameraServed15, base.cameraServed15, 3), 0, 400);
+        for (const product of stand.live.products) {
+          product.units15 = clamp(jitterToward(product.units15, product.baseline15, 3), 0, 400);
+          if (Math.random() < 0.4) product.unitsSold += 1;
         }
-        return { ...state, stands, deltas: {}, shiftSummary: "", updatedAt: action.now };
+        refreshCamera(stand, action.now);
+        pushWait(waitTrail, stand);
       }
-
-      if (!state.redistribute) return state;
-
-      const active = stands.filter((stand) => state.promos[stand.id]?.active);
-      if (active.length === 0) {
-        return {
-          ...state,
-          shiftSummary: "Activează un discount pe un stand liber, apoi redistribuirea mută coada către el.",
-          deltas: {},
-          updatedAt: action.now,
-        };
-      }
-
-      const donors = stands
-        .filter((stand) => !state.promos[stand.id]?.active && displayedWait(stand) >= 10 && stand.live.queueCount > 12)
-        .sort((a, b) => displayedWait(b) - displayedWait(a))
-        .slice(0, 2);
-
-      let moved = 0;
-      const donorNames: string[] = [];
-      for (const donor of donors) {
-        const take = Math.min(2, donor.live.queueCount - 12);
-        if (take <= 0) continue;
-        donor.live.queueCount -= take;
-        donor.live.ordersPlaced15 = Math.max(donor.live.ordersPicked15, donor.live.ordersPlaced15 - 1);
-        refreshCamera(donor, action.now);
-        addDelta(donor.id, -take, -1);
-        moved += take;
-        donorNames.push(donor.name);
-      }
-
-      const share = Math.max(1, Math.round(moved / active.length));
-      for (const target of active) {
-        const room = Math.max(0, 48 - target.live.shiftedIn);
-        const gain = Math.min(moved === 0 ? 0 : share, room, 5);
-        const queueAdd = target.live.queueCount < 6 ? 1 : 0;
-        if (gain > 0) {
-          target.live.ordersPlaced15 += gain;
-          target.live.ordersPicked15 += Math.max(0, gain - 1);
-          target.live.cameraServed15 += Math.max(0, gain - 1);
-          target.live.shiftedIn += gain;
-        }
-        target.live.queueCount += queueAdd;
-        refreshCamera(target, action.now);
-        addDelta(target.id, queueAdd, gain);
-      }
-
-      const targets = active.map((stand) => stand.name).join(" și ");
-      const summary =
-        moved > 0
-          ? `${moved} persoane pleacă de la ${donorNames.join(" și ")} spre ${targets}. Comenzile urmează promoția.`
-          : `Coada s-a așezat. ${targets} rămâne standul recomandat.`;
-
-      return { ...state, stands, deltas, shiftSummary: summary, updatedAt: action.now };
+      return { ...state, stands, waitTrail, updatedAt: action.now };
     }
     default:
       return state;
@@ -304,13 +182,9 @@ function reducer(state: AppState, action: Action): AppState {
 
 type StoreValue = {
   state: AppState;
-  setDiscount: (id: string, discount: number) => void;
-  togglePromo: (id: string) => void;
   toggleSim: () => void;
-  toggleRedistribute: () => void;
-  applyPoc: (readings: CameraPayload[]) => void;
-  setPocMessage: (message: string) => void;
-  restoreSim: () => void;
+  toggleAction: (id: string) => void;
+  openCamera: (standId: string | null) => void;
   reset: () => void;
 };
 
@@ -320,27 +194,23 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, undefined, hydrate);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const persisted = { ...state, cameraStandId: null };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(persisted));
   }, [state]);
 
   useEffect(() => {
-    const sim = state.liveSim && state.telemetrySource === "sim";
-    if (!sim && !state.redistribute) return;
+    if (!state.liveSim) return;
     const id = window.setInterval(() => {
       dispatch({ type: "tick", now: new Date().toISOString() });
     }, 1800);
     return () => window.clearInterval(id);
-  }, [state.liveSim, state.redistribute, state.telemetrySource]);
+  }, [state.liveSim]);
 
   const value: StoreValue = {
     state,
-    setDiscount: (id, discount) => dispatch({ type: "set-discount", id, discount }),
-    togglePromo: (id) => dispatch({ type: "toggle-promo", id }),
     toggleSim: () => dispatch({ type: "toggle-sim" }),
-    toggleRedistribute: () => dispatch({ type: "toggle-redistribute" }),
-    applyPoc: (readings) => dispatch({ type: "apply-poc", readings, now: new Date().toISOString() }),
-    setPocMessage: (message) => dispatch({ type: "set-poc-message", message }),
-    restoreSim: () => dispatch({ type: "restore-sim", now: new Date().toISOString() }),
+    toggleAction: (id) => dispatch({ type: "toggle-action", id }),
+    openCamera: (standId) => dispatch({ type: "open-camera", standId }),
     reset: () => dispatch({ type: "reset", now: new Date().toISOString() }),
   };
 
