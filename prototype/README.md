@@ -1,6 +1,6 @@
 # Dashboard Organizator NIBIRU
 
-Prototipul de hackathon pentru operațiunile de coadă: standuri live, promoții și contractul camerelor, în același ecran.
+Prototipul de operațiuni pentru o zi de festival: cozi, vânzări, siguranța culoarelor și planul pentru ziua următoare.
 
 ```bash
 cd prototype
@@ -10,14 +10,12 @@ npm run dev
 
 Build: `npm run build`.
 
-Numerele de comenzi și de venit sunt **Date demo simulate**. Cozile Trenta Pizza (stânga și dreapta) pornesc din benchmark-ul YOLO11x tiled+ROI de la Hackstage. `Resetează` readuce datele de bază.
+Numerele sunt **Date demo simulate**. `Resetează` readuce datele de bază.
 
-Pe fiecare cadru real: **Original** / **YOLO + ROI**.
+În header: statusul senzorilor (`8/8 camere active · POS sincronizat`), cu ora live. Dacă o cameră pică, pill-ul trece imediat pe avertizare.
 
-## Contract camere
+**Cadre live** deschide un flux simulat (status, zonă ROI, număr în coadă). Nu sunt fotografii reale.
 
-Panoul **Conectare POC Camere** afișează și acceptă payload-ul stabil, ca obiect sau listă:
+La final de zi: **Decizii final de zi · Acțiuni pentru ziua următoare**, cu bifă „Aplică pentru mâine” și brief descărcabil pentru Ziua 2.
 
-`stand_id`, `stand_name`, `camera_id`, `camera_angle`, `queue_count`, `raw_detector_count`, `calibration_factor`, `lambda_per_min`, `wait_minutes`, `status` (`green` | `yellow` | `red`), `confidence_note`, `detector`, `updated_at` (ISO-8601).
-
-Exemplu local: `public/sample-telemetry.json`, inclusiv `trenta-pizza-hackstage-left` (raw 27 → 70, ×2,6, 35 min, red) și `trenta-pizza-hackstage-right` (raw 17 → 49, ×2,9, 24,5 min, red).
+**Nibi · Asistent AI** citește starea live a dashboard-ului și răspunde în română, fără API extern. Butonul plutitor deschide sertarul; pe ecran rămâne „Recomandarea lui Nibi acum”.

@@ -71,9 +71,29 @@ body {
   animation: blink 1.4s ease-in-out infinite;
 }
 
+@keyframes scan {
+  0% {
+    transform: translateY(-20%);
+  }
+  100% {
+    transform: translateY(420%);
+  }
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 18%;
+  background: linear-gradient(transparent, rgba(255, 160, 209, 0.2), transparent);
+  animation: scan 3.4s linear infinite;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pin-ring,
-  .live-dot {
+  .live-dot,
+  .scan-line {
     animation: none;
   }
 
@@ -85,4 +105,10 @@ body {
 .focus-ring:focus-visible {
   outline: 2px solid #ffa0d1;
   outline-offset: 2px;
+}
+
+.nibi-glow {
+  box-shadow:
+    0 0 0 1px rgba(193, 165, 252, 0.35),
+    0 10px 36px rgba(255, 160, 209, 0.28);
 }
