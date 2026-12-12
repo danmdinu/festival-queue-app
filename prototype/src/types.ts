@@ -1,4 +1,4 @@
-export type Category = "mancare" | "baruri" | "cashless" | "intrari";
+export type Category = "mancare" | "baruri" | "cashless" | "intrari" | "toalete" | "apa" | "garderoba";
 
 export type CameraStatus = "green" | "yellow" | "red";
 
