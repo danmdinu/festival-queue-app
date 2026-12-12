@@ -7,7 +7,6 @@ import { Eyebrow, StatusBadge } from "./ui";
 export function Examples() {
   const [sceneId, setSceneId] = useState<string>(pitchOrder[0]);
   const [showDet, setShowDet] = useState(false);
-  const [blur, setBlur] = useState(true);
   const [liveL, setLiveL] = useState(scenes.find((item) => item.id === pitchOrder[0])?.edge.L ?? 49);
   const [liveLambda, setLiveLambda] = useState(scenes.find((item) => item.id === pitchOrder[0])?.edge.lambda ?? 2);
 
@@ -27,14 +26,8 @@ export function Examples() {
     const next = sceneById(id);
     setSceneId(id);
     setShowDet(false);
-    setBlur(next.gdpr);
     setLiveL(next.edge.L);
     setLiveLambda(next.edge.lambda);
-  }
-
-  function revealBoxes() {
-    setShowDet(true);
-    setBlur(false);
   }
 
   const src = `/scenes/${showDet ? `det_${scene.file}` : scene.file}.jpg`;
@@ -77,20 +70,11 @@ export function Examples() {
           <div className="relative aspect-video overflow-hidden rounded-[20px] bg-black">
             <img
               src={src}
-              alt={
-                blur
-                  ? `${titles[scene.id]}, cadru anonimizat și încețoșat`
-                  : `${titles[scene.id]}, ${showDet ? "detecție YOLO11x cu ROI" : "cadru anonimizat"}`
-              }
+              alt={`${titles[scene.id]}, ${showDet ? "detecție YOLO11x cu ROI" : "cadru original"}`}
               width={scene.width}
               height={scene.height}
-              className={`h-full w-full object-cover ${blur ? "scale-110 blur-2xl" : ""}`}
+              className="h-full w-full object-cover"
             />
-            {blur && (
-              <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-[#ffa0d1] bg-black/80 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#ffa0d1]">
-                Privacy Blur · GDPR
-              </span>
-            )}
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             <button
@@ -111,27 +95,12 @@ export function Examples() {
             >
               Detecție YOLO11x + ROI
             </button>
-            {scene.gdpr && (
-              <button
-                type="button"
-                className="focus-ring rounded-full border border-[#ff93d9] px-3 py-1.5 text-sm font-semibold text-[#ffa4d7]"
-                onClick={() => (blur ? revealBoxes() : setBlur(true))}
-              >
-                {blur ? "Arată detecția" : "Blur GDPR"}
-              </button>
-            )}
           </div>
           <div className="mt-3 flex flex-wrap gap-2 text-xs text-white/70">
             <Tag text={scene.angle} />
             <Tag text={`ROI: ${scene.edge.inRoi} înăuntru · ${scene.edge.outsideRoi} excluși`} />
             <Tag text={`λ ${roFixed(scene.edge.lambda, scene.edge.lambda % 1 === 0 ? 0 : 1)}/min · ${scene.edge.lambdaNote}`} />
           </div>
-          {scene.gdpr && (
-            <p className="mt-2 px-1 text-xs text-white/45">
-              Fișierul este deja încețoșat. Butonul arată doar cutiile de detecție. În sistemul real pleacă doar
-              numărul.
-            </p>
-          )}
         </div>
 
         <div className="rounded-[24px] border border-[#ff93d9] bg-[#111] p-4">

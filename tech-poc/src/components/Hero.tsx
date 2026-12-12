@@ -9,17 +9,12 @@ const kpis = [
   {
     label: "Latență",
     value: "<0,1 s GPU / ~2,8 s CPU",
-    note: "Determinist 100%: aceeași cifră la fiecare rulare",
+    note: "100% determinist: aceeași cifră la fiecare rulare",
   },
   {
-    label: "Cost",
-    value: "0 €/cadru",
-    note: "Offline pe edge, fără API în cloud",
-  },
-  {
-    label: "GDPR",
-    value: "GDPR-by-design",
-    note: "0 video stocat, 0 biometrie. Ies doar cifre JSON",
+    label: "Acoperire",
+    value: "1 cameră 4K = 3–4 standuri",
+    note: "~12–18 camere din cele 150+ deja montate",
   },
 ];
 
@@ -42,13 +37,8 @@ const rows = [
   },
   {
     name: "Latență",
-    edge: "<0,1 s GPU · ~2,8 s CPU",
+    edge: "<0,1 s GPU · ~2,8 s CPU · 100% determinist",
     vlm: "7,9–12 s în cloud",
-  },
-  {
-    name: "Cost și GDPR",
-    edge: "0 €, offline, doar JSON",
-    vlm: "API cloud, imaginea pleacă",
   },
 ];
 
@@ -63,7 +53,7 @@ export function Hero() {
         Camera de la 3–4 metri numără coada. Casa dă ritmul. Pleacă un JSON, nu imaginea.
       </p>
 
-      <dl className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+      <dl className="mt-4 grid gap-2 md:grid-cols-3">
         {kpis.map((item) => (
           <div key={item.label} className="rounded-[24px] border border-[#242424] bg-[#111] px-4 py-3">
             <dt className="font-display text-[12px] font-bold uppercase tracking-[0.12em] text-[#ffa0d1]">
