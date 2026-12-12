@@ -126,10 +126,18 @@ function handler(req, res) {
   }
 
   const rawPath = (req.url ?? "/").split("?")[0];
-  if (rawPath === "/tech-poc") {
-    res.writeHead(308, { Location: "/tech-poc/" });
-    res.end();
-    return;
+  if (rawPath === "/tech-poc" || rawPath.startsWith("/tech-poc/")) {
+    const destination = cardHref(TECH_POC_URL);
+    if (destination.startsWith("http://") || destination.startsWith("https://")) {
+      res.writeHead(302, { Location: destination });
+      res.end();
+      return;
+    }
+    if (rawPath === "/tech-poc") {
+      res.writeHead(308, { Location: "/tech-poc/" });
+      res.end();
+      return;
+    }
   }
 
   if (rawPath === "/" || rawPath === "/index.html") {
