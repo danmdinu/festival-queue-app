@@ -1,62 +1,65 @@
+import { sceneUrl } from "../lib/images";
 import { Eyebrow } from "./ui";
 
 const cases = [
   {
-    title: "Trecători în jur",
-    image: "/scenes/e_food_truck.jpg",
-    alt: "Food truck de sus, coadă scurtă",
-    fact: "Fără ROI: 20. Cu ROI: 6, exact cât manualul. La NIBIRU Food Zi, 29 de oameni stau în afara poligonului.",
-    fix: "Poligon desenat o dată, la montarea camerei.",
+    title: "Trecători prin fața cozii",
+    image: sceneUrl("e_food_truck"),
+    alt: "Food truck văzut de sus, cu o coadă scurtă",
+    fact: "Fără zona cozii, sistemul numără 20 de oameni în loc de 6. La mâncare, ziua, mai lasă pe dinafară 29 de trecători.",
+    fix: "Desenăm o dată zona cozii, la fiecare stand.",
   },
   {
-    title: "Nivelul ochilor",
-    image: "/scenes/front_d_nivel_ochi.jpg",
-    alt: "Coadă filmată de la 1,7 metri",
-    fact: "După 3–4 oameni nu se mai vede coada. VLM spune 48, vizibili sunt ~16. La Trenta Pizza, factorii de ocluzie au fost 2,6× și 2,9×, nevalidați.",
-    fix: "CCTV la 3–4 m, de sus, plus un factor de calibrare per cameră.",
+    title: "Cameră pusă prea jos (la nivelul ochilor)",
+    image: sceneUrl("front_d_nivel_ochi"),
+    alt: "Coadă filmată de la înălțimea ochilor",
+    fact: "După primii 3–4 oameni, restul se acoperă. AI-ul general spune 48, deși se văd cam 16. La Trenta Pizza, ca să compensăm, am înmulțit cu 2,6 și cu 2,9, încă neverificat.",
+    fix: "Camera se pune sus, la 3–4 metri, și se ajustează o dată pentru acea cameră.",
   },
   {
-    title: "Noapte și seară",
-    image: "/scenes/nibiru_4_food_noapte.jpg",
-    alt: "Coadă de mâncare noaptea, de sus",
-    fact: "Food Noapte: 17 din 17, eroare 0,0%. Bilete Seară: 21 față de ~23, eroare −8,7%.",
-    fix: "Același detector, fără un model separat de noapte.",
+    title: "Noaptea și la lumină slabă",
+    image: sceneUrl("nibiru_4_food_noapte"),
+    alt: "Coadă la mâncare, noaptea, văzută de sus",
+    fact: "Noaptea la mâncare: 17 din 17, diferență 0%. Seara la bilete: 21 față de ~23, diferență −8,7%.",
+    fix: "Același sistem, și seara, și noaptea.",
   },
   {
-    title: "Coadă în mulțime",
-    image: "/scenes/front_a_bar_markere.jpg",
-    alt: "Bar de sus, culoar și public în fundal",
-    fact: "VLM numără tot publicul: 115, față de ~20 pe culoar.",
-    fix: "ROI ține doar culoarul: 18 detectați.",
+    title: "Coadă lipită de mulțime",
+    image: sceneUrl("front_a_bar_markere"),
+    alt: "Bar văzut de sus, cu culoar și mulțime în jur",
+    fact: "AI-ul general numără toată mulțimea: 115, față de ~20 pe culoar.",
+    fix: "Zona cozii ține doar culoarul: 18 oameni.",
   },
   {
-    title: "Aglomerație extremă",
+    title: "Aglomerație foarte mare",
     image: "",
     alt: "",
-    fact: "Ploaie, noapte, ~250–350 de oameni. YOLO găsește 30–58. VLM spune 380, fără verificare.",
-    fix: "Semnal de densitate mare. Harta de densitate nu e măsurată aici, deci nu dăm o cifră.",
+    fact: "Ploaie, noapte, cam 250–350 de oameni. Sistemul nostru găsește 30–58. AI-ul general spune 380, și nimeni nu poate verifica.",
+    fix: "Aici spunem doar că e foarte aglomerat. Nu dăm un număr pe care nu l-am măsurat.",
   },
   {
-    title: "λ se schimbă",
-    image: "/scenes/nibiru_3_food_zi.jpg",
-    alt: "Coadă la mâncare, zi, de sus",
-    fact: "20 de oameni la food (λ 1,8) înseamnă 11,1 min. Aceiași 20 la intrare (λ 25) înseamnă 0,8 min.",
-    fix: "λ vine live din POS sau din scanere, nu din poză.",
+    title: "Standuri cu viteze diferite de servire",
+    image: sceneUrl("nibiru_3_food_zi"),
+    alt: "Coadă la mâncare, ziua, văzută de sus",
+    fact: "20 de oameni la mâncare înseamnă 11,1 minute. Aceiași 20 la intrare înseamnă 0,8 minute.",
+    fix: "Ritmul vine de la casă, nu îl ghicim din poză.",
   },
 ];
 
 export function CornerCases() {
   return (
-    <section id="cazuri" className="section-anchor mx-auto w-full max-w-6xl px-4 pt-4 pb-10 md:px-6">
-      <Eyebrow>Cazuri limită</Eyebrow>
-      <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight">Ce am testat deja</h2>
+    <section id="cazuri" className="section-anchor mx-auto w-full max-w-6xl px-4 pt-2 pb-10 md:px-6">
+      <Eyebrow>Deja verificate</Eyebrow>
+      <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight">
+        Situații dificile pe care le-am testat deja
+      </h2>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {cases.map((item) => (
           <article key={item.title} className="overflow-hidden rounded-[24px] border border-[#242424] bg-[#111]">
             {item.image ? (
-              <img src={item.image} alt={item.alt} className="aspect-video w-full object-cover" />
+              <img src={item.image} alt={item.alt} width={1280} height={720} className="block h-auto w-full" />
             ) : (
-              <div className="grid aspect-video place-items-center bg-[#0a0a0a] px-4 text-center font-mono text-sm text-[#ddbb63]">
+              <div className="grid aspect-video place-items-center bg-[#0a0a0a] px-4 text-center text-sm text-[#ddbb63]">
                 30–58 din ~250–350
               </div>
             )}

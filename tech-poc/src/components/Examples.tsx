@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { scenes, sceneById } from "../data/benchmarks";
 import { errorLabels, pitchOrder, standIds, tabLabels, titles, vlmLines } from "../data/pitch";
+import { sceneUrl } from "../lib/images";
 import { roFixed, roundTo, statusColor, waitStatus } from "../lib/format";
 import { Eyebrow, StatusBadge } from "./ui";
 
 export function Examples() {
+  const first = scenes.find((item) => item.id === pitchOrder[0]);
   const [sceneId, setSceneId] = useState<string>(pitchOrder[0]);
-  const [showDet, setShowDet] = useState(false);
-  const [liveL, setLiveL] = useState(scenes.find((item) => item.id === pitchOrder[0])?.edge.L ?? 49);
-  const [liveLambda, setLiveLambda] = useState(scenes.find((item) => item.id === pitchOrder[0])?.edge.lambda ?? 2);
+  const [liveL, setLiveL] = useState(first?.edge.L ?? 49);
+  const [liveLambda, setLiveLambda] = useState(first?.edge.lambda ?? 2);
 
   const scene = sceneById(sceneId);
   const atMeasured = liveL === scene.edge.L && liveLambda === scene.edge.lambda;
@@ -25,19 +26,19 @@ export function Examples() {
   function select(id: string) {
     const next = sceneById(id);
     setSceneId(id);
-    setShowDet(false);
     setLiveL(next.edge.L);
     setLiveLambda(next.edge.lambda);
   }
 
-  const src = `/scenes/${showDet ? `det_${scene.file}` : scene.file}.jpg`;
-
   return (
-    <section id="exemple" className="section-anchor mx-auto w-full max-w-6xl px-4 py-8 md:px-6">
-      <Eyebrow>Exemple input → output</Eyebrow>
-      <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight">De la cadru la JSON</h2>
+    <section id="exemple" className="section-anchor mx-auto w-full max-w-6xl px-4 py-6 md:px-6">
+      <Eyebrow>Exemple reale</Eyebrow>
+      <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight">
+        Ce vede camera → ce arată aplicația
+      </h2>
+      <p className="mt-2 text-sm text-white/70">{titles[scene.id]}</p>
 
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap gap-2">
         {pitchOrder.map((id) => {
           const active = id === scene.id;
           return (
@@ -56,117 +57,115 @@ export function Examples() {
         })}
       </div>
 
-      <p className="mt-3 text-sm text-white/60">
-        {scene.group === "hackstage" ? "Hackstage Live · " : "NIBIRU, de sus · "}
-        {titles[scene.id]}
-        {errorLabels[scene.id] ? ` · eroare ${errorLabels[scene.id]}` : ""}
+      <div className="mt-4 grid gap-3 md:grid-cols-2">
+        <Photo
+          src={sceneUrl(scene.file)}
+          alt={`${titles[scene.id]}, poza originală`}
+          caption="Poza originală"
+        />
+        <Photo
+          src={sceneUrl(`det_${scene.file}`)}
+          alt={`${titles[scene.id]}, ce numără sistemul, cu chenare pe oameni`}
+          caption="Ce numără sistemul (cu chenare pe oameni)"
+          note="Modelul de numărare se numește YOLO11x"
+        />
+      </div>
+      <p className="mt-2 text-xs text-white/55">
+        Verde: om din coadă. Roșu: trecător, nu intră la numărătoare. Galben: zona cozii, fără trecători.
       </p>
 
-      <div className="mt-4 grid items-start gap-4 lg:grid-cols-2">
-        <div className="rounded-[24px] border border-[#242424] bg-[#111] p-3">
-          <p className="px-1 pb-2 font-display text-[12px] font-bold uppercase tracking-[0.12em] text-[#bce7ff]">
-            Input
-          </p>
-          <div className="relative aspect-video overflow-hidden rounded-[20px] bg-black">
-            <img
-              src={src}
-              alt={`${titles[scene.id]}, ${showDet ? "detecție YOLO11x cu ROI" : "cadru original"}`}
-              width={scene.width}
-              height={scene.height}
-              className="h-full w-full object-cover"
-            />
-          </div>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <button
-              type="button"
-              className={`focus-ring rounded-full px-3 py-1.5 text-sm font-semibold ${
-                !showDet ? "bg-[#ffa0d1] text-black" : "border border-[#242424]"
-              }`}
-              onClick={() => setShowDet(false)}
-            >
-              Cadru original
-            </button>
-            <button
-              type="button"
-              className={`focus-ring rounded-full px-3 py-1.5 text-sm font-semibold ${
-                showDet ? "bg-[#ffa0d1] text-black" : "border border-[#242424]"
-              }`}
-              onClick={() => setShowDet(true)}
-            >
-              Detecție YOLO11x + ROI
-            </button>
-          </div>
-          <div className="mt-3 flex flex-wrap gap-2 text-xs text-white/70">
-            <Tag text={scene.angle} />
-            <Tag text={`ROI: ${scene.edge.inRoi} înăuntru · ${scene.edge.outsideRoi} excluși`} />
-            <Tag text={`λ ${roFixed(scene.edge.lambda, scene.edge.lambda % 1 === 0 ? 0 : 1)}/min · ${scene.edge.lambdaNote}`} />
-          </div>
+      <div className="mt-4 rounded-[24px] border border-[#ff93d9] bg-[#111] p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="font-display text-lg font-extrabold">Ce arată aplicația</p>
+          <StatusBadge status={status} />
+        </div>
+        <div className="mt-3 grid gap-4 sm:grid-cols-3">
+          <Metric label="Oameni la coadă" value={String(liveL)} />
+          <Metric
+            label="Oameni serviți pe minut"
+            value={roFixed(liveLambda, 1)}
+            hint="din casa de marcat"
+          />
+          <Metric
+            label="Timp estimat de așteptare"
+            value={`${roFixed(wait, wait >= 10 ? 1 : 2)} min`}
+            color={statusColor[status]}
+          />
+        </div>
+        <p className="mt-3 text-sm text-white/70">
+          Timp = Oameni ÷ Ritm. În coadă: {scene.edge.inRoi}. Trecători lăsați pe dinafară: {scene.edge.outsideRoi}.
+          {scene.edge.calibration !== 1
+            ? ` Camera e prea jos, așa că înmulțim cu ${roFixed(scene.edge.calibration, 1)} și ajungem la ${scene.edge.L} oameni.`
+            : errorLabels[scene.id]
+              ? ` Diferență față de numărarea cu ochiul: ${errorLabels[scene.id]}.`
+              : ""}
+        </p>
+
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <Slider
+            label="Oameni la coadă"
+            min={0}
+            max={90}
+            step={1}
+            value={liveL}
+            display={String(liveL)}
+            onChange={setLiveL}
+          />
+          <Slider
+            label="Oameni serviți pe minut (din POS)"
+            min={0.5}
+            max={30}
+            step={0.1}
+            value={liveLambda}
+            display={roFixed(liveLambda, 1)}
+            onChange={setLiveLambda}
+          />
         </div>
 
-        <div className="rounded-[24px] border border-[#ff93d9] bg-[#111] p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="font-display text-[12px] font-bold uppercase tracking-[0.12em] text-[#ffa0d1]">Output</p>
-            <StatusBadge status={status} />
-          </div>
-          <div className="mt-3 grid grid-cols-2 gap-3">
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.12em] text-white/45">L persoane în coadă</p>
-              <p className="font-mono text-5xl">{liveL}</p>
-            </div>
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.12em] text-white/45">W minute</p>
-              <p className="font-mono text-5xl" style={{ color: statusColor[status] }}>
-                {roFixed(wait, wait >= 10 ? 1 : 2)}
-              </p>
-            </div>
-          </div>
-          <p className="mt-2 text-sm text-white/65">
-            În ROI {scene.edge.inRoi}. Excluși în afara poligonului: {scene.edge.outsideRoi}.
-            {scene.edge.calibration !== 1
-              ? ` Calibrare ${roFixed(scene.edge.calibration, 1)}× → L ${scene.edge.L}.`
-              : ` Eroare față de manual: ${errorLabels[scene.id] ?? "—"}.`}
-          </p>
+        <p className="mt-4 font-display text-sm font-bold">Datele trimise spre aplicație</p>
+        <p className="text-xs text-white/50">Doar cifre, fără poze.</p>
+        <pre className="mt-2 overflow-x-auto rounded-[16px] bg-black p-3 font-mono text-[12px] leading-relaxed text-[#bce7ff]">
+          {JSON.stringify(packet, null, 2)}
+        </pre>
 
-          <div className="mt-4 space-y-3">
-            <Slider
-              label="L"
-              min={0}
-              max={90}
-              step={1}
-              value={liveL}
-              display={String(liveL)}
-              onChange={setLiveL}
-            />
-            <Slider
-              label="λ / min"
-              min={0.5}
-              max={30}
-              step={0.1}
-              value={liveLambda}
-              display={roFixed(liveLambda, 1)}
-              onChange={setLiveLambda}
-            />
-          </div>
-          <p className="mt-2 font-mono text-xs text-[#c1a5fc]">
-            W = {liveL} / {roFixed(liveLambda, 1)} = {roFixed(wait, 2)} min
-          </p>
-
-          <pre className="mt-3 overflow-x-auto rounded-[16px] bg-black p-3 font-mono text-[12px] leading-relaxed text-[#bce7ff]">
-            {JSON.stringify(packet, null, 2)}
-          </pre>
-
-          <p className="mt-3 rounded-[16px] border border-[#ff6a6a]/40 bg-[#ff6a6a]/10 px-3 py-2 text-sm text-white/85">
-            <span className="font-semibold text-[#ffb4b4]">Grok 4.3, același cadru. </span>
-            {vlmLines[scene.id]}
-          </p>
-        </div>
+        <p className="mt-3 rounded-[16px] border border-[#ff6a6a]/40 bg-[#ff6a6a]/10 px-3 py-2 text-sm text-white/85">
+          <span className="font-semibold text-[#ffb4b4]">AI general (Grok), aceeași poză. </span>
+          {vlmLines[scene.id]}
+        </p>
       </div>
     </section>
   );
 }
 
-function Tag({ text }: { text: string }) {
-  return <span className="rounded-full border border-[#242424] bg-[#0a0a0a] px-3 py-1">{text}</span>;
+function Photo({ src, alt, caption, note }: { src: string; alt: string; caption: string; note?: string }) {
+  return (
+    <figure className="overflow-hidden rounded-[24px] border border-[#242424] bg-[#111]">
+      <img
+        src={src}
+        alt={alt}
+        width={1600}
+        height={900}
+        decoding="sync"
+        className="block h-auto w-full bg-[#111]"
+      />
+      <figcaption className="px-3 py-2 text-sm font-semibold">
+        {caption}
+        {note ? <span className="mt-0.5 block text-xs font-normal text-white/45">{note}</span> : null}
+      </figcaption>
+    </figure>
+  );
+}
+
+function Metric({ label, value, hint, color }: { label: string; value: string; hint?: string; color?: string }) {
+  return (
+    <div>
+      <p className="text-[12px] text-white/50">{label}</p>
+      <p className="font-mono text-4xl" style={color ? { color } : undefined}>
+        {value}
+      </p>
+      {hint ? <p className="text-xs text-white/40">{hint}</p> : null}
+    </div>
+  );
 }
 
 function Slider({

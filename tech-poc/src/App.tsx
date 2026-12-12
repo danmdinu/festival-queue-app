@@ -13,7 +13,7 @@ export default function App() {
         <CornerCases />
       </main>
       <footer className="mx-auto max-w-6xl px-4 pb-8 text-xs text-white/40 md:px-6">
-        Măsurat pe 12 decembrie 2026. YOLO11x felii + ROI, conf 0,15. VLM: xai:grok-4.3, două rulări pe cadru.
+        Măsurat pe 12 decembrie 2026. Sistemul numără oamenii din coadă. AI-ul general este Grok, întrebat de două ori pe aceeași poză.
       </footer>
     </div>
   );
