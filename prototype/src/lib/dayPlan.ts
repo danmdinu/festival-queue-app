@@ -7,7 +7,6 @@ import {
   formatNum,
   formatRon,
   isSeller,
-  loadPct,
   rollupProducts,
   serviceDiagnosis,
 } from "./metrics";
@@ -25,11 +24,8 @@ export function nextDayActions(stands: Stand[]): DayAction[] {
   const demand = sellers
     .filter((stand) => serviceDiagnosis(stand).diagnosis === "demand")
     .sort((a, b) => displayedWait(b) - displayedWait(a));
-  const slow = sellers
-    .filter((stand) => serviceDiagnosis(stand).diagnosis === "slow")
-    .sort((a, b) => serviceDiagnosis(b).seconds - serviceDiagnosis(a).seconds);
 
-  const staffing: DayAction[] = demand.slice(0, 2).map((stand) => {
+  const staffing: DayAction[] = demand.slice(0, 1).map((stand) => {
     const peak = peakFor(stand.id);
     const speed = serviceDiagnosis(stand);
     return {
@@ -38,18 +34,6 @@ export function nextDayActions(stands: Stand[]): DayAction[] {
       title: `+1 POS și 2 oameni la ${stand.name}`,
       detail: `Azi coada a avut ${stand.live.queueCount} oameni și ${formatMin(displayedWait(stand))} așteptare, la ${formatNum(speed.seconds, 0)} sec/comandă. Cererea e mare: mâine adaugă terminalul doar în fereastra de vârf.`,
       when: `${NEXT_DAY} · ${peak.window} · ${peak.reason}`,
-    };
-  });
-
-  const coaching: DayAction[] = slow.slice(0, 1).map((stand) => {
-    const peak = peakFor(stand.id);
-    const speed = serviceDiagnosis(stand);
-    return {
-      id: `crew-${stand.id}`,
-      eyebrow: "Echipă vendor",
-      title: `Verifică echipa la ${stand.name}`,
-      detail: `Servirea e lentă: ${formatNum(speed.seconds, 0)} sec/comandă, cu ${stand.live.queueCount} oameni în coadă. Mâine treci pe la stand înainte de vârf și confirmă că fereastra și POS-ul țin ritmul.`,
-      when: `${NEXT_DAY} · înainte de ${peak.window}`,
     };
   });
 
@@ -68,24 +52,39 @@ export function nextDayActions(stands: Stand[]): DayAction[] {
       };
     });
 
-  const quiet = sellers
-    .filter((stand) => loadPct(stand) < 45 && displayedWait(stand) < 6)
-    .sort((a, b) => loadPct(a) - loadPct(b))[0];
-
-  const signage: DayAction[] = [];
-  if (quiet) {
-    const peak = peakFor(quiet.id);
-    const source = demand[0] ?? slow[0];
-    signage.push({
-      id: `signage-${quiet.id}`,
-      eyebrow: "Semnalizare",
-      title: `Săgeți spre ${quiet.zone} · ${quiet.name}`,
-      detail: `Zona e la ${loadPct(quiet)}% din capacitate, cu ${formatMin(displayedWait(quiet))} așteptare. Mâine dirijează fluxul${source ? ` dinspre ${source.name}` : ""} înainte să se înghesuie culoarele.`,
-      when: `${NEXT_DAY} · panouri puse până la ${peak.window}`,
+  const extraUnits = stands
+    .filter((stand) => stand.capacity.open < stand.capacity.max && displayedWait(stand) >= 10)
+    .sort((a, b) => displayedWait(b) - displayedWait(a))
+    .slice(0, 2)
+    .map((stand) => {
+      const peak = peakFor(stand.id);
+      const extra = stand.capacity.max - stand.capacity.open;
+      return {
+        id: `open-${stand.id}`,
+        eyebrow: "Capacitate existentă",
+        title: `Deschide ${extra} ${stand.capacity.unit} la ${stand.name}`,
+        detail: `Azi au fost ${stand.capacity.open} / ${stand.capacity.max} ${stand.capacity.unit}, cu ${formatMin(displayedWait(stand))} așteptare. Unitățile există deja. Mâine le deschizi doar în fereastra de vârf.`,
+        when: `${NEXT_DAY} · ${peak.window} · ${peak.reason}`,
+      };
     });
-  }
 
-  return [...staffing, ...coaching, ...stock, ...signage];
+  const shifts = stands
+    .filter((stand) => stand.capacity.staff < stand.capacity.recommended && displayedWait(stand) >= 8)
+    .sort((a, b) => b.capacity.recommended - b.capacity.staff - (a.capacity.recommended - a.capacity.staff))
+    .slice(0, 2)
+    .map((stand) => {
+      const peak = peakFor(stand.id);
+      const gap = stand.capacity.recommended - stand.capacity.staff;
+      return {
+        id: `shift-${stand.id}`,
+        eyebrow: "Ture",
+        title: `Pre-poziționează ${gap} oameni la ${stand.name}`,
+        detail: `Acum sunt ${stand.capacity.staff} oameni, iar la vârf ar trebui ${stand.capacity.recommended}. Mută tura pe intervalul de vârf.`,
+        when: `${NEXT_DAY} · ${peak.window} · ${peak.reason}`,
+      };
+    });
+
+  return [...extraUnits, ...shifts, ...stock, ...staffing];
 }
 
 export function nextDayBrief(input: {

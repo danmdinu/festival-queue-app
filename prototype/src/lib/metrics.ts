@@ -84,11 +84,19 @@ export function isOperational(stand: Stand): boolean {
 }
 
 export function queuePill(stand: Stand): string {
-  const family = queueFamily(stand);
-  if (family === "comercial") return "Food & Bar";
-  if (family === "intrari") return "Intrare";
-  if (family === "toalete") return "Toalete";
+  if (stand.category === "mancare") return "Food";
+  if (stand.category === "baruri") return "Bar";
+  if (stand.category === "intrari") return "Intrări";
   return "Utilități";
+}
+
+export type DetailPane = "intrari" | "food" | "bar" | "utilitati";
+
+export function detailPane(stand: Stand): DetailPane {
+  if (stand.category === "intrari") return "intrari";
+  if (stand.category === "mancare") return "food";
+  if (stand.category === "baruri") return "bar";
+  return "utilitati";
 }
 
 export function matchesQueueFilter(stand: Stand, filter: "toate" | QueueFamily): boolean {
