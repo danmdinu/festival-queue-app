@@ -246,14 +246,14 @@ body::before {
 }
 
 h1 {
-  margin: 14px 0 0;
+  margin: 16px 0 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 8px;
   font-family: var(--display);
   font-weight: 800;
   font-size: clamp(32px, 3.5vw, 46px);
-  line-height: 0.92;
+  line-height: 1.15;
   letter-spacing: -0.035em;
   text-transform: uppercase;
 }
@@ -648,26 +648,26 @@ footer a:focus-visible {
 }
 
 @media (min-width: 980px) {
-  .page { padding: 10px 0 24px; gap: 0; }
-  .team { margin-top: 64px; }
-  #business-case { margin-top: 64px; padding-top: 0; }
-  footer { margin-top: 32px; }
+  .page { padding: 56px 0 64px; gap: 0; }
+  .team { margin-top: 72px; }
+  #business-case { margin-top: 80px; padding-top: 0; }
+  footer { margin-top: 48px; }
 
   .fold {
     min-height: 0;
     justify-content: flex-start;
-    gap: 8px;
+    gap: 16px;
     padding: 0;
   }
 
-  h1 { margin-top: 6px; font-size: 34px; }
-  .values { margin-top: 8px; gap: 8px; }
-  .values li { padding: 7px 12px; font-size: 12.5px; }
-  .card { padding: 12px 14px 12px; }
-  .badge { margin-bottom: 6px; }
-  .summary { margin: 6px 0 10px; }
-  .cta { min-height: 36px; }
-  .team-title { margin: 0 0 12px; font-size: 24px; }
+  h1 { margin-top: 16px; font-size: 36px; line-height: 1.15; }
+  .values { margin-top: 16px; gap: 8px; }
+  .values li { padding: 8px 12px; font-size: 12.5px; }
+  .card { padding: 16px 16px 14px; }
+  .badge { margin-bottom: 8px; }
+  .summary { margin: 8px 0 12px; }
+  .cta { min-height: 40px; }
+  .team-title { margin: 0 0 16px; font-size: 24px; }
 }
 
 @media (max-width: 979px) {
@@ -675,13 +675,15 @@ footer a:focus-visible {
   .page {
     width: auto;
     margin: 0;
-    padding: 20px 16px 28px;
+    padding: 36px 16px 48px;
     gap: 0;
   }
-  .team { margin-top: 44px; }
+  .fold { gap: 16px; }
+  .team { margin-top: 48px; }
   .team-title { margin-top: 0; }
-  #business-case { margin-top: 44px; padding-top: 0; }
-  footer { margin-top: 28px; }
+  #business-case { margin-top: 56px; padding-top: 0; }
+  footer { margin-top: 40px; }
+  h1 { line-height: 1.15; }
   .top { align-items: flex-start; flex-wrap: wrap; }
   .pill { white-space: normal; letter-spacing: 0.08em; }
   h1 { font-size: clamp(30px, 8.4vw, 42px); }
