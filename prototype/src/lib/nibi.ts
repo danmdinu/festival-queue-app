@@ -293,7 +293,7 @@ function overview(ctx: NibiContext): NibiReply {
 }
 
 export type NibiTip = {
-  id: "now" | "wave" | "tomorrow" | "ops";
+  id: "now" | "wave" | "tomorrow" | "gates" | "util";
   chip: string;
   speech: string;
   actions: NibiAction[];
@@ -303,40 +303,48 @@ export function nibiTips(ctx: NibiContext): NibiTip[] {
   const now = moneyReply(ctx);
   const wave = stageReply(ctx);
   const tomorrow = tomorrowReply(ctx);
-  const ops = opsReply(ctx);
+  const gates = gatesReply(ctx);
+  const util = utilityReply(ctx);
   return [
     { id: "now", chip: "Sfat acum", speech: now.body, actions: now.actions },
     { id: "wave", chip: "Val Main Stage", speech: wave.body, actions: wave.actions },
     { id: "tomorrow", chip: "Plan mâine", speech: tomorrow.body, actions: tomorrow.actions },
-    { id: "ops", chip: "Intrări & toalete", speech: ops.body, actions: ops.actions },
+    { id: "gates", chip: "Intrări", speech: gates.body, actions: gates.actions },
+    { id: "util", chip: "Utilități", speech: util.body, actions: util.actions },
   ];
 }
 
-function opsReply(ctx: NibiContext): NibiReply {
-  const toilets = ctx.stands
-    .filter((stand) => stand.category === "toalete")
-    .sort((a, b) => displayedWait(b) - displayedWait(a));
+function gatesReply(ctx: NibiContext): NibiReply {
   const gates = ctx.stands
     .filter((stand) => stand.category === "intrari")
     .sort((a, b) => b.live.queueCount - a.live.queueCount);
-  const worstToilet = toilets[0];
-  const calmToilet = toilets.find((stand) => stand.id === "toalete-food-court");
-  const worstGate = gates[0];
-  const redirect =
-    worstToilet && calmToilet
-      ? `Sfatul meu: redirecționează de la ${worstToilet.name} (${formatMin(displayedWait(worstToilet))}, ${worstToilet.live.queueCount} oameni) spre ${calmToilet.name}, unde sunt ${formatMin(displayedWait(calmToilet))}.`
-      : "Nu văd încă un grup de toalete mai liber.";
-  const gateLine = worstGate
-    ? `La intrări, ${worstGate.name} are ${worstGate.live.queueCount} oameni. ${worstGate.live.queueCount >= 30 ? "Eu aș deschide 2 porți suplimentare." : "Fluxul de intrare încă ține."}`
-    : "";
+  const worst = gates[0];
+  if (!worst) {
+    return { title: "Intrări", body: "Nu văd porți în fluxul live.", bullets: [], actions: [] };
+  }
   return {
-    title: "Cozi operaționale",
-    body: `Am uitat de baruri o secundă. ${redirect} ${gateLine}`,
-    bullets: [...toilets, ...gates].slice(0, 4).map((stand) => `${stand.name}: ${stand.live.queueCount} oameni · ${formatMin(displayedWait(stand))}`),
-    actions: [
-      ...(worstToilet ? [{ kind: "camera" as const, standId: worstToilet.id }] : []),
-      ...(worstGate ? [{ kind: "camera" as const, standId: worstGate.id }] : []),
-    ],
+    title: "Intrări",
+    body: `La porți, ${worst.name} are ${worst.live.queueCount} oameni și ${formatMin(displayedWait(worst))}. ${worst.live.queueCount >= 30 ? "Sfatul meu: deschide 2 porți suplimentare." : "Fluxul de intrare încă ține."}`,
+    bullets: gates.map((stand) => `${stand.name}: ${stand.live.queueCount} oameni · ${formatMin(displayedWait(stand))}`),
+    actions: [{ kind: "camera", standId: worst.id }],
+  };
+}
+
+function utilityReply(ctx: NibiContext): NibiReply {
+  const utilities = ctx.stands
+    .filter((stand) => stand.category === "toalete" || stand.category === "cashless" || stand.category === "apa" || stand.category === "garderoba")
+    .sort((a, b) => displayedWait(b) - displayedWait(a));
+  const worstToilet = utilities.find((stand) => stand.category === "toalete");
+  const calmToilet = utilities.find((stand) => stand.id === "toalete-food-court");
+  const redirect =
+    worstToilet && calmToilet && worstToilet.id !== calmToilet.id
+      ? `La toalete, ${worstToilet.name} are ${worstToilet.live.queueCount} oameni și ${formatMin(displayedWait(worstToilet))}. Sfatul meu: redirecționează spre ${calmToilet.name}, unde sunt ${formatMin(displayedWait(calmToilet))}.`
+      : "Toaletele sunt în Utilități, lângă top-up, apă și garderobă.";
+  return {
+    title: "Utilități",
+    body: redirect,
+    bullets: utilities.slice(0, 4).map((stand) => `${stand.name}: ${stand.live.queueCount} oameni · ${formatMin(displayedWait(stand))}`),
+    actions: worstToilet ? [{ kind: "camera", standId: worstToilet.id }] : [],
   };
 }
 
@@ -345,7 +353,8 @@ export function askNibi(question: string, ctx: NibiContext): NibiReply {
   if (!q) return overview(ctx);
   const stand = ctx.stands.find((item) => q.includes(norm(item.name)));
   if (has(q, ["ban", "pierd", "abandon", "venit", "ron"])) return moneyReply(ctx);
-  if (has(q, ["toalet", "wc", "baie", "intrar", "check-in", "checkin", "poarta", "brat", "utilit", "cashless", "top-up", "topup", "garderob", "locker", "dozator", "apa"])) return opsReply(ctx);
+  if (has(q, ["toalet", "wc", "baie", "utilit", "cashless", "top-up", "topup", "garderob", "locker", "dozator", "apa"])) return utilityReply(ctx);
+  if (has(q, ["intrar", "check-in", "checkin", "poarta", "brat"])) return gatesReply(ctx);
   if (has(q, ["val", "headliner", "scena", "scen", "main stage", "inainte"])) return stageReply(ctx);
   if (has(q, ["lent", "serv", "sec", "echipa", "echip", "vendor"])) return slowReply(ctx);
   if (has(q, ["maine", "ziua", "plan", "schimb", "brief"])) return tomorrowReply(ctx);

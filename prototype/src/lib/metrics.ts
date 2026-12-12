@@ -70,25 +70,21 @@ export function flowLabel(category: Category): string {
   return "Comenzi date vs. preluate";
 }
 
-export type QueueFamily = "comercial" | "intrari" | "toalete" | "utilitati";
+export type QueueFamily = "food" | "bar" | "intrari" | "utilitati";
 
 export function queueFamily(stand: Stand): QueueFamily {
-  if (stand.category === "mancare" || stand.category === "baruri") return "comercial";
+  if (stand.category === "mancare") return "food";
+  if (stand.category === "baruri") return "bar";
   if (stand.category === "intrari") return "intrari";
-  if (stand.category === "toalete") return "toalete";
   return "utilitati";
 }
 
 export function isOperational(stand: Stand): boolean {
-  return queueFamily(stand) !== "comercial";
+  return queueFamily(stand) === "intrari" || queueFamily(stand) === "utilitati";
 }
 
 export function queuePill(stand: Stand): string {
-  const family = queueFamily(stand);
-  if (family === "comercial") return "Food & Bar";
-  if (family === "intrari") return "Intrare";
-  if (family === "toalete") return "Toalete";
-  return "Utilități";
+  return { food: "Food", bar: "Bar", intrari: "Intrări", utilitati: "Utilități" }[queueFamily(stand)];
 }
 
 export function matchesQueueFilter(stand: Stand, filter: "toate" | QueueFamily): boolean {
@@ -183,13 +179,13 @@ export function standRevenue(stand: Stand): number {
   return stand.live.ordersPicked15 * stand.avgTicketRon;
 }
 
-export function opsAverages(stands: Stand[]): Record<"intrari" | "toalete" | "utilitati", number> {
-  const avg = (family: "intrari" | "toalete" | "utilitati") => {
+export function opsAverages(stands: Stand[]): Record<QueueFamily, number> {
+  const avg = (family: QueueFamily) => {
     const rows = stands.filter((stand) => queueFamily(stand) === family);
     if (rows.length === 0) return 0;
     return rows.reduce((sum, stand) => sum + displayedWait(stand), 0) / rows.length;
   };
-  return { intrari: avg("intrari"), toalete: avg("toalete"), utilitati: avg("utilitati") };
+  return { intrari: avg("intrari"), food: avg("food"), bar: avg("bar"), utilitati: avg("utilitati") };
 }
 
 export function opsAction(stand: Stand, stands: Stand[]): string {
