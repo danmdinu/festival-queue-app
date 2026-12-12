@@ -78,8 +78,8 @@
     ],
     "camping": "Camping (nord)",
     "entrances": [
-      "ACCES RAPID Nord (lângă trecerea de la Calea Ferată)",
-      "ACCES RAPID Sud-Est (Str. Henri Coandă / Emil Costinescu)"
+      "Acces Nord (ACCES RAPID nord-vest)",
+      "Acces Sud (ACCES RAPID sud-est)"
     ]
   },
   "zones": [
@@ -360,7 +360,7 @@
   "stands": [
     {
       "stand_id": "gate-sud",
-      "stand_name": "Acces Sud · Str. Emil Costinescu",
+      "stand_name": "Acces Sud",
       "short_name": "Acces Sud",
       "category": "intrari",
       "subcategory": null,
@@ -376,7 +376,7 @@
     },
     {
       "stand_id": "gate-nord",
-      "stand_name": "Acces Nord · Calea Ferată / Gară",
+      "stand_name": "Acces Nord",
       "short_name": "Acces Nord",
       "category": "intrari",
       "subcategory": null,
