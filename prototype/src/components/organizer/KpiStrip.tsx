@@ -5,7 +5,7 @@ export function KpiStrip({ totals }: { totals: Totals }) {
   const pickedShare = totals.placed > 0 ? Math.round((totals.picked / totals.placed) * 100) : 0;
 
   return (
-    <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
       <article className="rounded-[24px] border border-[#242424] bg-[#111] p-4">
         <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/50">Oameni în cozi</p>
         <p className="mt-2 font-display text-4xl font-extrabold tabular-nums">{formatNum(totals.people, 0)}</p>
@@ -28,14 +28,15 @@ export function KpiStrip({ totals }: { totals: Totals }) {
           <div className="h-full rounded-full bg-[#ffa0d1]" style={{ width: `${pickedShare}%` }} />
         </div>
       </article>
-      <article className="rounded-[24px] border border-[#242424] bg-[#111] p-4">
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/50">Abandon coadă</p>
-        <p className="mt-2 font-display text-3xl font-extrabold tabular-nums text-[#ff6a6a]">
-          {formatNum(totals.balkPeoplePerHour, 0)}
-          <span className="text-base text-white/50"> /oră</span>
-        </p>
-        <p className="mt-1 font-display text-lg font-extrabold tabular-nums">{formatRon(totals.balkRonPerHour)}/oră</p>
-        <p className="mt-1 text-xs text-white/45">oameni care pleacă · venit pierdut</p>
+      <article className="rounded-[24px] border border-[#74ca3b]/40 bg-[#111] p-4">
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#74ca3b]">Venit total live</p>
+        <p className="mt-2 font-display text-3xl font-extrabold tabular-nums text-[#74ca3b]">{formatRon(totals.revenue)}</p>
+        <p className="mt-1 text-xs text-white/45">suma pe toate locațiile</p>
+      </article>
+      <article className="rounded-[24px] border border-[#ff6a6a]/40 bg-[#111] p-4">
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#ffb4b4]">Pierderi estimate / oră</p>
+        <p className="mt-2 font-display text-3xl font-extrabold tabular-nums text-[#ff6a6a]">{formatRon(totals.balkRonPerHour)}</p>
+        <p className="mt-1 text-xs text-white/45">{formatNum(totals.balkPeoplePerHour, 0)} oameni care pleacă din coadă</p>
       </article>
     </section>
   );
