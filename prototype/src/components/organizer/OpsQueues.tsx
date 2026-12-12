@@ -17,12 +17,13 @@ export function OpsSummary({ stands }: { stands: Stand[] }) {
   const avg = opsAverages(stands);
   const rows = [
     { label: "Intrări", value: avg.intrari },
-    { label: "Toalete", value: avg.toalete },
-    { label: "Top-up și utilități", value: avg.utilitati },
+    { label: "Food", value: avg.food },
+    { label: "Bar", value: avg.bar },
+    { label: "Utilități", value: avg.utilitati },
   ];
 
   return (
-    <section aria-label="Rezumat cozi operaționale" className="grid gap-2 sm:grid-cols-3">
+    <section aria-label="Rezumat pe categorii" className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
       {rows.map((row) => (
         <p key={row.label} className="rounded-full border border-[#242424] bg-[#111] px-4 py-2 text-sm">
           <span className="text-white/50">{row.label}</span>

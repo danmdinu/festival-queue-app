@@ -308,7 +308,7 @@ export function nibiTips(ctx: NibiContext): NibiTip[] {
     { id: "now", chip: "Sfat acum", speech: now.body, actions: now.actions },
     { id: "wave", chip: "Val Main Stage", speech: wave.body, actions: wave.actions },
     { id: "tomorrow", chip: "Plan mâine", speech: tomorrow.body, actions: tomorrow.actions },
-    { id: "ops", chip: "Intrări & toalete", speech: ops.body, actions: ops.actions },
+    { id: "ops", chip: "Intrări & utilități", speech: ops.body, actions: ops.actions },
   ];
 }
 

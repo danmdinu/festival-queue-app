@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { isSeller, matchesQueueFilter, totals, type QueueFamily } from "../../lib/metrics";
+import { formatMin, isSeller, queueFamily, queuePill, totals } from "../../lib/metrics";
+import { hourlyWait } from "../../lib/hours";
 import { useStore } from "../../state/store";
 import { KpiStrip } from "./KpiStrip";
 import { NibiAssistant } from "./NibiAssistant";
@@ -13,20 +14,27 @@ import { StageTimeline } from "./StageTimeline";
 import { StandCard } from "./StandCard";
 import { WaitBreakdown } from "./WaitBreakdown";
 
+type Pane = "toate" | "val" | "intrari" | "food" | "bar" | "utilitati";
+
+const PANES: { id: Pane; label: string }[] = [
+  { id: "toate", label: "Toate" },
+  { id: "val", label: "Predicții val" },
+  { id: "intrari", label: "Intrări" },
+  { id: "food", label: "Food" },
+  { id: "bar", label: "Bar" },
+  { id: "utilitati", label: "Utilități" },
+];
+
 export function OrganizerView() {
   const { state, toggleSim, openCamera } = useStore();
   const kpi = totals(state.stands);
   const busiest = [...state.stands].sort((a, b) => b.live.queueCount - a.live.queueCount)[0];
-  const [filter, setFilter] = useState<"toate" | QueueFamily>("toate");
-  const visible = state.stands.filter((stand) => matchesQueueFilter(stand, filter));
-  const commercial = visible.filter(isSeller);
-  const filters = [
-    ["toate", "Toate"],
-    ["comercial", "Food & Bar"],
-    ["intrari", "Intrări"],
-    ["toalete", "Toalete"],
-    ["utilitati", "Utilități"],
-  ] as const;
+  const [pane, setPane] = useState<Pane>("toate");
+  const inPane = (stand: (typeof state.stands)[number]) => pane === "toate" || pane === "val" || queueFamily(stand) === pane;
+  const visible = state.stands.filter(inPane);
+  const food = state.stands.filter((stand) => stand.category === "mancare");
+  const bars = state.stands.filter((stand) => stand.category === "baruri");
+  const shownCommercial = pane === "food" ? food : pane === "bar" ? bars : pane === "toate" ? state.stands.filter(isSeller) : [];
 
   return (
     <main className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-6 pb-24 md:px-6">
@@ -65,28 +73,81 @@ export function OrganizerView() {
         </p>
       </details>
 
-      <div className="flex flex-wrap gap-2" role="toolbar" aria-label="Filtru cozi">
-        {filters.map(([id, label]) => (
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Categorii">
+        {PANES.map((item) => (
           <button
-            key={id}
+            key={item.id}
             type="button"
-            aria-pressed={filter === id}
-            className={`focus-ring rounded-full px-3 py-1.5 text-xs font-semibold ${
-              filter === id ? "bg-[#ffa0d1] text-black" : "border border-[#242424] text-white/75"
+            role="tab"
+            aria-selected={pane === item.id}
+            className={`focus-ring rounded-full px-4 py-2 text-sm font-semibold ${
+              pane === item.id ? "bg-[#ffa0d1] text-black" : "border border-[#242424] text-white/80"
             }`}
-            onClick={() => setFilter(id)}
+            onClick={() => setPane(item.id)}
           >
-            {label}
+            {item.label}
           </button>
         ))}
       </div>
 
-      <OpsQueues stands={state.stands} filter={filter} />
-
-      <StageTimeline startedAt={state.showStartedAt} />
-      <WaitBreakdown stands={visible} trail={state.waitTrail} avgWait={kpi.avgWait} />
-      <RankBoards stands={state.stands} />
-      <SalesBoard stands={state.stands} />
+      {pane === "val" ? (
+        <>
+          <StageTimeline startedAt={state.showStartedAt} />
+          <article className="rounded-[24px] border border-[#242424] bg-[#111] p-4 md:p-5">
+            <h2 className="font-display text-xl font-extrabold uppercase tracking-wide">Unde lovește valul</h2>
+            <ul className="mt-4 grid gap-3">
+              {(["intrari", "food", "bar", "utilitati"] as const).map((family) => {
+                const hottest = state.stands
+                  .filter((stand) => queueFamily(stand) === family)
+                  .map((stand) => {
+                    const slots = hourlyWait(stand);
+                    const slot = slots.reduce((best, item) => (item.max > best.max ? item : best), slots[0]);
+                    return { stand, slot };
+                  })
+                  .sort((a, b) => b.slot.avg - a.slot.avg)[0];
+                if (!hottest) return null;
+                return (
+                  <li key={family}>
+                    <div className="mb-1 flex items-center justify-between gap-3 text-sm">
+                      <span>
+                        <span className="mr-2 rounded-full border border-[#c1a5fc]/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#c1a5fc]">
+                          {queuePill(hottest.stand)}
+                        </span>
+                        {hottest.stand.name}
+                      </span>
+                      <span className="tabular-nums text-white/70">
+                        vârf {hottest.slot.hour} · {formatMin(hottest.slot.max)}
+                      </span>
+                    </div>
+                    <div className="flex h-2 gap-0.5">
+                      {hourlyWait(hottest.stand).map((slot) => (
+                        <span
+                          key={slot.hour}
+                          title={`${slot.hour}: ${formatMin(slot.max)}`}
+                          className="h-full flex-1 rounded-sm"
+                          style={{ background: slot.max >= 12 ? "#ff6a6a" : slot.max >= 6 ? "#ddbb63" : "#74ca3b" }}
+                        />
+                      ))}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-4 text-sm text-white/60">
+              Deschide porțile și casele care există deja și mută staff-ul înainte de set, nu după ce coada s-a format.
+            </p>
+          </article>
+        </>
+      ) : (
+        <>
+          {(pane === "toate" || pane === "intrari" || pane === "utilitati") && (
+            <OpsQueues stands={state.stands} filter={pane === "toate" ? "toate" : pane} />
+          )}
+          <WaitBreakdown stands={visible} trail={state.waitTrail} avgWait={kpi.avgWait} />
+          {pane === "toate" && <RankBoards stands={state.stands} />}
+          {(pane === "toate" || pane === "food" || pane === "bar") && <SalesBoard stands={shownCommercial} />}
+        </>
+      )}
 
       <section id="cadre-live" className="flex flex-wrap items-center justify-between gap-3 rounded-[24px] border border-[#242424] bg-[#111] p-4 md:p-5">
         <div>
@@ -104,16 +165,18 @@ export function OrganizerView() {
         </button>
       </section>
 
-      {commercial.length > 0 && (
+      {pane !== "val" && shownCommercial.length > 0 && (
         <section>
           <div className="mb-3 flex items-end justify-between gap-3">
-            <h2 className="font-display text-xl font-extrabold uppercase tracking-wide">Standuri live · Food & Bar</h2>
+            <h2 className="font-display text-xl font-extrabold uppercase tracking-wide">
+              {pane === "food" ? "Standuri live · Food" : pane === "bar" ? "Standuri live · Bar" : "Standuri live · Food și Bar"}
+            </h2>
             <p className="text-xs text-white/40">
               Actualizat {new Date(state.updatedAt).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
             </p>
           </div>
           <div className="grid gap-4 xl:grid-cols-2">
-            {commercial.map((stand) => (
+            {shownCommercial.map((stand) => (
               <StandCard key={stand.id} stand={stand} />
             ))}
           </div>
