@@ -79,8 +79,8 @@ export function SceneExplorer() {
                 {privacyBlur ? "Arată cadrul anonim" : "Reactivează blur GDPR"}
               </button>
               <p className="basis-full text-sm text-white/55">
-                Captură reală de la Hackstage, păstrată anonimă: se vede coada, nu fețele. Blurul pornește implicit.
-                În sistemul real cadrul nu se salvează și nu are URL: pe edge rămâne doar numărul.
+                Captură reală de la Hackstage. Fișierul din prototip este deja încețoșat, fără fețe. Blurul de pe ecran pornește implicit, peste imagine.
+                În sistemul real, de pe edge pleacă doar numărul.
               </p>
             </div>
           )}
