@@ -21,9 +21,16 @@ svg{display:block}
 .disp{font-family:'Inter Tight','Archivo',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
 .eyebrow{font-family:'Inter Tight','Archivo',sans-serif;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--pinkText)}
 .stage{height:100%;display:flex;flex-direction:column;align-items:center;background:radial-gradient(60% 50% at 50% 0%,rgba(193,165,252,.2),transparent 70%),radial-gradient(60% 50% at 50% 100%,rgba(255,160,209,.18),transparent 70%),#050505}
-.ctl{display:flex;justify-content:center;gap:12px;padding:14px 16px 4px;flex:none}
+.ctl{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;padding:16px 16px 12px;flex:none}
+.simtop{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 16px;width:100%;max-width:920px}
+.simlab{display:flex;align-items:center;gap:8px;font-family:'Inter Tight','Archivo',sans-serif;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--pinkText)}
+.simdot{width:8px;height:8px;border-radius:50%;background:#ffa0d1;box-shadow:0 0 0 4px rgba(255,160,209,.22),0 0 12px #ffa0d1;animation:simpulse 1.8s ease-in-out infinite}
+@keyframes simpulse{0%,100%{box-shadow:0 0 0 3px rgba(255,160,209,.2),0 0 10px #ffa0d1}50%{box-shadow:0 0 0 6px rgba(255,160,209,.08),0 0 16px #ffa0d1}}
+.simpills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;max-width:920px}
+.simpills button{flex:0 0 auto;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,147,217,.72);background:transparent;color:#ff93d9;font-size:13.5px;font-weight:700;white-space:nowrap}
+.simpills button.on{background:#ffa0d1;color:#000;font-weight:800;border-color:#ffa0d1;box-shadow:0 0 0 1px rgba(255,160,209,.35),0 0 22px rgba(255,160,209,.5)}
 .seg{display:inline-flex;background:#0f0f0f;border:1px solid #242424;border-radius:999px;padding:3px;gap:2px}
-.seg button{padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.62);white-space:nowrap}
+.seg button{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;color:rgba(255,255,255,.62);white-space:nowrap}
 .seg button.on{background:var(--pink);color:#000}
 .stagebody{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .scaler{transform-origin:center center}
@@ -244,7 +251,12 @@ svg{display:block}
 @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
 @media (max-width:520px){
  body{background:var(--bg)}
- .ctl{display:none}.stage{display:block;background:none}.stagebody{display:block;height:100%}
+ .stage{background:none}
+ .ctl{padding:max(10px,env(safe-area-inset-top)) 12px 10px}
+ .simpills button{padding:9px 12px;font-size:12.5px}
+ [data-theme=light] .simpills button{color:#bd2a83;border-color:#ff93d9;background:rgba(255,160,209,.16)}
+ [data-theme=light] .simpills button.on{background:#ffa0d1;color:#000;border-color:#ffa0d1}
+ .stagebody{display:block;flex:1;min-height:0;height:auto}
  .scaler{transform:none!important;width:100%;height:100%}
  .frame{width:100%;height:100%;padding:0;border-radius:0;background:none;box-shadow:none}
  .app{width:100%;height:100%;border-radius:0}.isl{display:none}
@@ -278,8 +290,11 @@ svg{display:block}
 </style></head>
 <body class="framed">
 <div class="stage">
- <div class="ctl"><div class="seg"><button data-act="time" data-t="19:30" data-timebtn="19:30" class="on">19:30</button><button data-act="time" data-t="21:30" data-timebtn="21:30">21:30</button><button data-act="time" data-t="23:30" data-timebtn="23:30">23:30</button></div>
- <div class="seg"><button data-act="theme" data-t="dark" data-themebtn="dark" class="on">Dark</button><button data-act="theme" data-t="light" data-themebtn="light">Light</button></div></div>
+ <div class="ctl">
+  <div class="simtop"><div class="simlab"><i class="simdot"></i>Simulare oră festival</div>
+  <div class="seg"><button data-act="theme" data-t="dark" data-themebtn="dark" class="on">Dark</button><button data-act="theme" data-t="light" data-themebtn="light">Light</button></div></div>
+  <div class="simpills"><button data-act="time" data-t="19:30" data-timebtn="19:30" class="on">19:30 · Sosire</button><button data-act="time" data-t="21:30" data-timebtn="21:30">21:30 · Înainte de Smiley</button><button data-act="time" data-t="23:30" data-timebtn="23:30">23:30 · Vârf Baruri</button></div>
+ </div>
  <div class="stagebody"><div class="scaler"><div class="frame"><div class="app" id="app">
   <div class="aura"></div><div class="isl"></div>
   <div class="sb"><span>9:41</span><span class="r"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.500" width="3" height="9.500" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.500" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg></span></div>

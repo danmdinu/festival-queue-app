@@ -36,8 +36,17 @@ const server = http.createServer((req, res) => {
 
   let pathname;
   try {
-    pathname = decodeURIComponent(new URL(req.url || '/', 'http://127.0.0.1').pathname);
+    pathname = new URL(req.url || '/', 'http://127.0.0.1').pathname;
+    if (/%00/i.test(pathname)) {
+      send(res, 400, 'Bad request');
+      return;
+    }
+    pathname = decodeURIComponent(pathname);
   } catch {
+    send(res, 400, 'Bad request');
+    return;
+  }
+  if (pathname.includes('\0')) {
     send(res, 400, 'Bad request');
     return;
   }
@@ -56,23 +65,32 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  fs.stat(file, (err, stat) => {
-    if (err || !stat.isFile()) {
+  let stat;
+  try {
+    stat = fs.statSync(file);
+  } catch (err) {
+    if (err && err.code === 'ENOENT') {
       send(res, 404, 'Not found');
       return;
     }
-    const type = types[path.extname(file).toLowerCase()] || 'application/octet-stream';
-    res.writeHead(200, {
-      'Content-Type': type,
-      'Content-Length': stat.size,
-      'X-Content-Type-Options': 'nosniff',
-    });
-    if (req.method === 'HEAD') {
-      res.end();
-      return;
-    }
-    fs.createReadStream(file).pipe(res);
+    send(res, 400, 'Bad request');
+    return;
+  }
+  if (!stat.isFile()) {
+    send(res, 404, 'Not found');
+    return;
+  }
+  const type = types[path.extname(file).toLowerCase()] || 'application/octet-stream';
+  res.writeHead(200, {
+    'Content-Type': type,
+    'Content-Length': stat.size,
+    'X-Content-Type-Options': 'nosniff',
   });
+  if (req.method === 'HEAD') {
+    res.end();
+    return;
+  }
+  fs.createReadStream(file).pipe(res);
 });
 
 server.listen(port, '0.0.0.0');
