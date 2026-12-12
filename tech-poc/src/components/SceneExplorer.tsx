@@ -76,10 +76,10 @@ export function SceneExplorer() {
                 aria-pressed={!privacyBlur}
                 onClick={() => setPrivacyBlur((value) => !value)}
               >
-                {privacyBlur ? "Arată cadrul clar" : "Reactivează blur GDPR"}
+                {privacyBlur ? "Arată cadrul anonim" : "Reactivează blur GDPR"}
               </button>
               <p className="basis-full text-sm text-white/55">
-                Captură reală de la Hackstage. Blurul e pornit implicit, ca fețele să nu fie inspectabile din greșeală.
+                Captură reală de la Hackstage, păstrată anonimă: se vede coada, nu fețele. Blurul pornește implicit.
                 În sistemul real cadrul nu se salvează și nu are URL: pe edge rămâne doar numărul.
               </p>
             </div>
