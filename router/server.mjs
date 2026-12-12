@@ -7,6 +7,7 @@ import { TECH_POC_URL } from "./config.js";
 const root = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(root, "public");
 const siteDir = path.join(root, "site");
+const teamDir = path.join(root, "team");
 const host = "127.0.0.1";
 const port = Number.parseInt(process.env.PORT ?? "8787", 10);
 
@@ -100,7 +101,7 @@ function sendFile(req, res, filePath) {
   fs.createReadStream(filePath).pipe(res);
 }
 
-function resolvePublic(urlPath) {
+function resolveInside(baseDir, urlPath) {
   let decoded;
   try {
     decoded = decodeURIComponent(urlPath);
@@ -111,8 +112,8 @@ function resolvePublic(urlPath) {
   const normalized = path.posix.normalize(decoded);
   if (!normalized.startsWith("/") || normalized.includes("\0")) return null;
   const relative = normalized.replace(/^\/+/, "");
-  const full = path.resolve(publicDir, relative);
-  const base = path.resolve(publicDir);
+  const full = path.resolve(baseDir, relative);
+  const base = path.resolve(baseDir);
   if (full !== base && !full.startsWith(base + path.sep)) return null;
   return full;
 }
@@ -143,8 +144,18 @@ function handler(req, res) {
     sendFile(req, res, path.join(siteDir, "favicon.svg"));
     return;
   }
+  if (rawPath === "/team" || rawPath.startsWith("/team/")) {
+    const teamPath = rawPath === "/team" ? "/" : rawPath.slice("/team".length);
+    const photo = resolveInside(teamDir, teamPath.startsWith("/") ? teamPath : `/${teamPath}`);
+    if (!photo || photo === path.resolve(teamDir)) {
+      send(req, res, 404, "Nu am găsit pagina.", "text/plain; charset=utf-8");
+      return;
+    }
+    sendFile(req, res, photo);
+    return;
+  }
 
-  const filePath = resolvePublic(rawPath);
+  const filePath = resolveInside(publicDir, rawPath);
   if (!filePath) {
     send(req, res, 400, "Cerere invalidă.", "text/plain; charset=utf-8");
     return;
