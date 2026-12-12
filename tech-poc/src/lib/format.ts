@@ -15,9 +15,9 @@ export const statusLabel: Record<StatusName, string> = {
 };
 
 export const statusHint: Record<StatusName, string> = {
-  verde: "sub 5 min",
+  verde: "<5 min",
   galben: "5–10 min",
-  rosu: "10 min sau mai mult",
+  rosu: "≥10 min",
 };
 
 export const statusColor: Record<StatusName, string> = {
