@@ -17,7 +17,7 @@ export const standIds: Record<string, string> = {
 };
 
 export const tabLabels: Record<string, string> = {
-  "hackstage-left": "Trenta Pizza, stânga",
+  "hackstage-left": "Test cu poza de la Trenta Pizza — Nibiru Hackstage",
   "hackstage-right": "Trenta Pizza, dreapta",
   "nibiru-1": "Intrare, zi",
   "nibiru-2": "Bilete, seară",
@@ -26,7 +26,7 @@ export const tabLabels: Record<string, string> = {
 };
 
 export const titles: Record<string, string> = {
-  "hackstage-left": "Coada la Trenta Pizza, stânga (poză reală de la Hackstage)",
+  "hackstage-left": "Test cu poza de la Trenta Pizza — Nibiru Hackstage",
   "hackstage-right": "Coada la Trenta Pizza, dreapta (poză reală de la Hackstage)",
   "nibiru-1": "Intrarea, ziua, filmată de sus",
   "nibiru-2": "Biletele, seara, filmate de sus",
