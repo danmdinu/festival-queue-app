@@ -1,0 +1,828 @@
+{
+  "name": "NIBIRU Costinești — hartă comună (Client Cozi Live + Organizer Dashboard)",
+  "version": "1.0",
+  "updated": "2026-12-12",
+  "svg_file": "nibiru-map.svg",
+  "viewBox": [
+    0,
+    0,
+    360,
+    440
+  ],
+  "coordinate_system": "x,y = procente din viewBox (0–100), stânga-sus = 0,0; ux,uy = unități SVG (360×440). Nordul e în sus, marea la est.",
+  "categories": [
+    {
+      "id": "intrari",
+      "label": "Intrări"
+    },
+    {
+      "id": "food",
+      "label": "Food"
+    },
+    {
+      "id": "bar",
+      "label": "Bar"
+    },
+    {
+      "id": "utilitati",
+      "label": "Utilități",
+      "subcategories": [
+        {
+          "id": "toalete",
+          "label": "Toalete"
+        }
+      ]
+    }
+  ],
+  "promo_rules": {
+    "eligible_categories": [
+      "food",
+      "bar"
+    ],
+    "never": [
+      "intrari",
+      "utilitati"
+    ],
+    "redirect": "stand verde (<5 min) când altul din categorie e roșu: −10% / −15%, 20–30 min",
+    "happy_hour": "ore fără cozi (01:30): −15% / −20%, 15–30 min",
+    "auto_stop": "oferta se oprește când coada trece de 7–8 min"
+  },
+  "streets": [
+    {
+      "id": "dn39",
+      "name": "DN39 (Constanța ↔ Mangalia)",
+      "type": "national_road",
+      "side": "vest"
+    },
+    {
+      "id": "parcare-dn39",
+      "name": "Parcare DN39",
+      "type": "parking",
+      "x": 18.1,
+      "y": 72.3
+    },
+    {
+      "id": "emil-costinescu",
+      "name": "Str. Emil Costinescu",
+      "type": "street",
+      "note": "acces pietonal principal dinspre Costinești"
+    },
+    {
+      "id": "cale-ferata",
+      "name": "Calea Ferată",
+      "type": "railway"
+    },
+    {
+      "id": "gara",
+      "name": "Gara Costinești (3 min)",
+      "type": "station",
+      "x": 17.5,
+      "y": 8
+    },
+    {
+      "id": "aleea-solara",
+      "name": "Aleea Sistemului Solar",
+      "type": "pedestrian_boulevard"
+    },
+    {
+      "id": "promenada",
+      "name": "Promenada NIBIRU (The Walk)",
+      "type": "promenade"
+    },
+    {
+      "id": "plaja",
+      "name": "Plaja Costinești · Marea Neagră",
+      "type": "coast",
+      "side": "est"
+    }
+  ],
+  "zones": [
+    {
+      "id": "arena",
+      "name": "NIBIRU Arena",
+      "note": "Main Stage, 30k",
+      "x": 61.7,
+      "y": 26.8
+    },
+    {
+      "id": "center-stage",
+      "name": "Center Stage",
+      "note": "pe Promenadă",
+      "x": 77.8,
+      "y": 54.8
+    },
+    {
+      "id": "beer-garden",
+      "name": "Beer Garden",
+      "note": "URSUS, 1k locuri",
+      "x": 35,
+      "y": 59.3
+    },
+    {
+      "id": "the-fool",
+      "name": "The Fool Comedy",
+      "x": 33.9,
+      "y": 44.3
+    },
+    {
+      "id": "food-court-promenada",
+      "name": "Food Court Promenada",
+      "x": 69.2,
+      "y": 72.7
+    },
+    {
+      "id": "food-nord",
+      "name": "Food Nord",
+      "x": 33.3,
+      "y": 21.6
+    },
+    {
+      "id": "hype-play",
+      "name": "Hype Play",
+      "x": 61.1,
+      "y": 87.3
+    },
+    {
+      "id": "roata",
+      "name": "Roata Panoramică 40m",
+      "x": 32.8,
+      "y": 76.8
+    }
+  ],
+  "user_demo_position": {
+    "x": 56.9,
+    "y": 69.3
+  },
+  "stands": [
+    {
+      "stand_id": "gate-emil",
+      "stand_name": "Intrare Str. Emil Costinescu",
+      "short_name": "Intr. Emil Costinescu",
+      "category": "intrari",
+      "subcategory": null,
+      "zone": "Intrare Principală",
+      "x": 30.6,
+      "y": 89.1,
+      "ux": 110,
+      "uy": 392
+    },
+    {
+      "stand_id": "gate-gara",
+      "stand_name": "Intrare Gara Costinești",
+      "short_name": "Intr. Gară",
+      "category": "intrari",
+      "subcategory": null,
+      "zone": "Intrare Nord · Gară",
+      "x": 41.7,
+      "y": 8.2,
+      "ux": 150,
+      "uy": 36
+    },
+    {
+      "stand_id": "food-promenada",
+      "stand_name": "Food Court Promenada",
+      "short_name": "Food Court",
+      "category": "food",
+      "subcategory": null,
+      "zone": "Food Court Promenada",
+      "x": 69.4,
+      "y": 72.7,
+      "ux": 250,
+      "uy": 320
+    },
+    {
+      "stand_id": "food-taco",
+      "stand_name": "Taco Libre · Nord",
+      "short_name": "Taco Libre",
+      "category": "food",
+      "subcategory": null,
+      "zone": "Food Nord",
+      "x": 32.8,
+      "y": 21.8,
+      "ux": 118,
+      "uy": 96
+    },
+    {
+      "stand_id": "food-green",
+      "stand_name": "Green Bowl · Promenada",
+      "short_name": "Green Bowl",
+      "category": "food",
+      "subcategory": null,
+      "zone": "Promenada NIBIRU",
+      "x": 71.7,
+      "y": 45.5,
+      "ux": 258,
+      "uy": 200
+    },
+    {
+      "stand_id": "food-burger",
+      "stand_name": "Street Burger · Arena",
+      "short_name": "Street Burger",
+      "category": "food",
+      "subcategory": null,
+      "zone": "NIBIRU Arena",
+      "x": 44.4,
+      "y": 37.5,
+      "ux": 160,
+      "uy": 165
+    },
+    {
+      "stand_id": "bar-arena",
+      "stand_name": "Bar NIBIRU Arena",
+      "short_name": "Bar Arena",
+      "category": "bar",
+      "subcategory": null,
+      "zone": "NIBIRU Arena",
+      "x": 64.4,
+      "y": 38.6,
+      "ux": 232,
+      "uy": 170
+    },
+    {
+      "stand_id": "bar-beer",
+      "stand_name": "Bar Beer Garden",
+      "short_name": "Bar Beer Garden",
+      "category": "bar",
+      "subcategory": null,
+      "zone": "Beer Garden",
+      "x": 32.8,
+      "y": 59.5,
+      "ux": 118,
+      "uy": 262
+    },
+    {
+      "stand_id": "bar-plaja",
+      "stand_name": "Bar Plajă Est",
+      "short_name": "Bar Plajă",
+      "category": "bar",
+      "subcategory": null,
+      "zone": "Plaja Costinești",
+      "x": 83.3,
+      "y": 31.8,
+      "ux": 300,
+      "uy": 140
+    },
+    {
+      "stand_id": "bar-solar",
+      "stand_name": "Bar Aleea Solară",
+      "short_name": "Bar Solar",
+      "category": "bar",
+      "subcategory": null,
+      "zone": "Aleea Sistemului Solar",
+      "x": 51.7,
+      "y": 59.5,
+      "ux": 186,
+      "uy": 262
+    },
+    {
+      "stand_id": "wc-arena",
+      "stand_name": "Toalete NIBIRU Arena",
+      "short_name": "WC Arena",
+      "category": "utilitati",
+      "subcategory": "toalete",
+      "zone": "NIBIRU Arena",
+      "x": 72.8,
+      "y": 25.5,
+      "ux": 262,
+      "uy": 112
+    },
+    {
+      "stand_id": "wc-promenada",
+      "stand_name": "Toalete Promenada",
+      "short_name": "WC Promenada",
+      "category": "utilitati",
+      "subcategory": "toalete",
+      "zone": "Promenada NIBIRU",
+      "x": 76.7,
+      "y": 84.5,
+      "ux": 276,
+      "uy": 372
+    },
+    {
+      "stand_id": "wc-nord",
+      "stand_name": "Toalete Nord · Gară",
+      "short_name": "WC Nord",
+      "category": "utilitati",
+      "subcategory": "toalete",
+      "zone": "Intrare Nord · Gară",
+      "x": 54.4,
+      "y": 13.2,
+      "ux": 196,
+      "uy": 58
+    }
+  ],
+  "schema": [
+    "stand_id",
+    "stand_name",
+    "category",
+    "subcategory",
+    "zone",
+    "x",
+    "y",
+    "walk_minutes",
+    "queue_count",
+    "wait_minutes",
+    "status",
+    "wait_in_30m",
+    "status_in_30m",
+    "promo_percent",
+    "promo_type",
+    "promo_expires_min",
+    "updated_at"
+  ],
+  "status_thresholds": {
+    "green": "< 5 min",
+    "yellow": "5–15 min",
+    "red": "> 15 min"
+  },
+  "scenarios": {
+    "19:30": {
+      "label": "Sosire",
+      "stands": {
+        "gate-emil": {
+          "wait_minutes": 26,
+          "queue_count": 364,
+          "status": "red",
+          "wait_in_30m": 29,
+          "status_in_30m": "red",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "gate-gara": {
+          "wait_minutes": 4,
+          "queue_count": 56,
+          "status": "green",
+          "wait_in_30m": 5,
+          "status_in_30m": "yellow",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "food-promenada": {
+          "wait_minutes": 22,
+          "queue_count": 88,
+          "status": "red",
+          "wait_in_30m": 25,
+          "status_in_30m": "red",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "food-taco": {
+          "wait_minutes": 3,
+          "queue_count": 9,
+          "status": "green",
+          "wait_in_30m": 4,
+          "status_in_30m": "green",
+          "promo_percent": 15,
+          "promo_type": "redirect"
+        },
+        "food-green": {
+          "wait_minutes": 3,
+          "queue_count": 9,
+          "status": "green",
+          "wait_in_30m": 3,
+          "status_in_30m": "green",
+          "promo_percent": 15,
+          "promo_type": "redirect"
+        },
+        "food-burger": {
+          "wait_minutes": 14,
+          "queue_count": 42,
+          "status": "yellow",
+          "wait_in_30m": 16,
+          "status_in_30m": "red",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "bar-arena": {
+          "wait_minutes": 18,
+          "queue_count": 108,
+          "status": "red",
+          "wait_in_30m": 22,
+          "status_in_30m": "red",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "bar-beer": {
+          "wait_minutes": 9,
+          "queue_count": 45,
+          "status": "yellow",
+          "wait_in_30m": 12,
+          "status_in_30m": "yellow",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "bar-plaja": {
+          "wait_minutes": 3,
+          "queue_count": 15,
+          "status": "green",
+          "wait_in_30m": 3,
+          "status_in_30m": "green",
+          "promo_percent": 15,
+          "promo_type": "redirect"
+        },
+        "bar-solar": {
+          "wait_minutes": 6,
+          "queue_count": 24,
+          "status": "yellow",
+          "wait_in_30m": 5,
+          "status_in_30m": "yellow",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "wc-arena": {
+          "wait_minutes": 8,
+          "queue_count": 32,
+          "status": "yellow",
+          "wait_in_30m": 12,
+          "status_in_30m": "yellow",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "wc-promenada": {
+          "wait_minutes": 6,
+          "queue_count": 24,
+          "status": "yellow",
+          "wait_in_30m": 8,
+          "status_in_30m": "yellow",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "wc-nord": {
+          "wait_minutes": 2,
+          "queue_count": 8,
+          "status": "green",
+          "wait_in_30m": 2,
+          "status_in_30m": "green",
+          "promo_percent": 0,
+          "promo_type": null
+        }
+      }
+    },
+    "21:30": {
+      "label": "Înainte de Smiley",
+      "stands": {
+        "gate-emil": {
+          "wait_minutes": 5,
+          "queue_count": 70,
+          "status": "yellow",
+          "wait_in_30m": 4,
+          "status_in_30m": "green",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "gate-gara": {
+          "wait_minutes": 2,
+          "queue_count": 28,
+          "status": "green",
+          "wait_in_30m": 2,
+          "status_in_30m": "green",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "food-promenada": {
+          "wait_minutes": 25,
+          "queue_count": 100,
+          "status": "red",
+          "wait_in_30m": 28,
+          "status_in_30m": "red",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "food-taco": {
+          "wait_minutes": 2,
+          "queue_count": 6,
+          "status": "green",
+          "wait_in_30m": 3,
+          "status_in_30m": "green",
+          "promo_percent": 15,
+          "promo_type": "redirect"
+        },
+        "food-green": {
+          "wait_minutes": 3,
+          "queue_count": 9,
+          "status": "green",
+          "wait_in_30m": 4,
+          "status_in_30m": "green",
+          "promo_percent": 15,
+          "promo_type": "redirect"
+        },
+        "food-burger": {
+          "wait_minutes": 16,
+          "queue_count": 48,
+          "status": "red",
+          "wait_in_30m": 18,
+          "status_in_30m": "red",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "bar-arena": {
+          "wait_minutes": 29,
+          "queue_count": 174,
+          "status": "red",
+          "wait_in_30m": 31,
+          "status_in_30m": "red",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "bar-beer": {
+          "wait_minutes": 12,
+          "queue_count": 60,
+          "status": "yellow",
+          "wait_in_30m": 14,
+          "status_in_30m": "yellow",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "bar-plaja": {
+          "wait_minutes": 4,
+          "queue_count": 20,
+          "status": "green",
+          "wait_in_30m": 5,
+          "status_in_30m": "yellow",
+          "promo_percent": 10,
+          "promo_type": "redirect"
+        },
+        "bar-solar": {
+          "wait_minutes": 4,
+          "queue_count": 16,
+          "status": "green",
+          "wait_in_30m": 6,
+          "status_in_30m": "yellow",
+          "promo_percent": 10,
+          "promo_type": "redirect"
+        },
+        "wc-arena": {
+          "wait_minutes": 22,
+          "queue_count": 88,
+          "status": "red",
+          "wait_in_30m": 24,
+          "status_in_30m": "red",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "wc-promenada": {
+          "wait_minutes": 12,
+          "queue_count": 48,
+          "status": "yellow",
+          "wait_in_30m": 13,
+          "status_in_30m": "yellow",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "wc-nord": {
+          "wait_minutes": 2,
+          "queue_count": 8,
+          "status": "green",
+          "wait_in_30m": 3,
+          "status_in_30m": "green",
+          "promo_percent": 0,
+          "promo_type": null
+        }
+      }
+    },
+    "23:30": {
+      "label": "Vârf Baruri",
+      "stands": {
+        "gate-emil": {
+          "wait_minutes": 12,
+          "queue_count": 168,
+          "status": "yellow",
+          "wait_in_30m": 8,
+          "status_in_30m": "yellow",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "gate-gara": {
+          "wait_minutes": 3,
+          "queue_count": 42,
+          "status": "green",
+          "wait_in_30m": 2,
+          "status_in_30m": "green",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "food-promenada": {
+          "wait_minutes": 18,
+          "queue_count": 72,
+          "status": "red",
+          "wait_in_30m": 12,
+          "status_in_30m": "yellow",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "food-taco": {
+          "wait_minutes": 6,
+          "queue_count": 18,
+          "status": "yellow",
+          "wait_in_30m": 9,
+          "status_in_30m": "yellow",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "food-green": {
+          "wait_minutes": 4,
+          "queue_count": 12,
+          "status": "green",
+          "wait_in_30m": 3,
+          "status_in_30m": "green",
+          "promo_percent": 10,
+          "promo_type": "redirect"
+        },
+        "food-burger": {
+          "wait_minutes": 9,
+          "queue_count": 27,
+          "status": "yellow",
+          "wait_in_30m": 6,
+          "status_in_30m": "yellow",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "bar-arena": {
+          "wait_minutes": 32,
+          "queue_count": 192,
+          "status": "red",
+          "wait_in_30m": 26,
+          "status_in_30m": "red",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "bar-beer": {
+          "wait_minutes": 14,
+          "queue_count": 70,
+          "status": "yellow",
+          "wait_in_30m": 8,
+          "status_in_30m": "yellow",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "bar-plaja": {
+          "wait_minutes": 3,
+          "queue_count": 15,
+          "status": "green",
+          "wait_in_30m": 3,
+          "status_in_30m": "green",
+          "promo_percent": 15,
+          "promo_type": "redirect"
+        },
+        "bar-solar": {
+          "wait_minutes": 7,
+          "queue_count": 28,
+          "status": "yellow",
+          "wait_in_30m": 9,
+          "status_in_30m": "yellow",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "wc-arena": {
+          "wait_minutes": 23,
+          "queue_count": 92,
+          "status": "red",
+          "wait_in_30m": 18,
+          "status_in_30m": "red",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "wc-promenada": {
+          "wait_minutes": 11,
+          "queue_count": 44,
+          "status": "yellow",
+          "wait_in_30m": 8,
+          "status_in_30m": "yellow",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "wc-nord": {
+          "wait_minutes": 2,
+          "queue_count": 8,
+          "status": "green",
+          "wait_in_30m": 2,
+          "status_in_30m": "green",
+          "promo_percent": 0,
+          "promo_type": null
+        }
+      }
+    },
+    "01:30": {
+      "label": "Happy Hour",
+      "stands": {
+        "gate-emil": {
+          "wait_minutes": 3,
+          "queue_count": 42,
+          "status": "green",
+          "wait_in_30m": 2,
+          "status_in_30m": "green",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "gate-gara": {
+          "wait_minutes": 1,
+          "queue_count": 14,
+          "status": "green",
+          "wait_in_30m": 1,
+          "status_in_30m": "green",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "food-promenada": {
+          "wait_minutes": 3,
+          "queue_count": 12,
+          "status": "green",
+          "wait_in_30m": 2,
+          "status_in_30m": "green",
+          "promo_percent": 15,
+          "promo_type": "happy_hour"
+        },
+        "food-taco": {
+          "wait_minutes": 1,
+          "queue_count": 3,
+          "status": "green",
+          "wait_in_30m": 1,
+          "status_in_30m": "green",
+          "promo_percent": 20,
+          "promo_type": "happy_hour"
+        },
+        "food-green": {
+          "wait_minutes": 2,
+          "queue_count": 6,
+          "status": "green",
+          "wait_in_30m": 1,
+          "status_in_30m": "green",
+          "promo_percent": 15,
+          "promo_type": "happy_hour"
+        },
+        "food-burger": {
+          "wait_minutes": 2,
+          "queue_count": 6,
+          "status": "green",
+          "wait_in_30m": 1,
+          "status_in_30m": "green",
+          "promo_percent": 15,
+          "promo_type": "happy_hour"
+        },
+        "bar-arena": {
+          "wait_minutes": 3,
+          "queue_count": 18,
+          "status": "green",
+          "wait_in_30m": 2,
+          "status_in_30m": "green",
+          "promo_percent": 15,
+          "promo_type": "happy_hour"
+        },
+        "bar-beer": {
+          "wait_minutes": 2,
+          "queue_count": 10,
+          "status": "green",
+          "wait_in_30m": 1,
+          "status_in_30m": "green",
+          "promo_percent": 15,
+          "promo_type": "happy_hour"
+        },
+        "bar-plaja": {
+          "wait_minutes": 1,
+          "queue_count": 5,
+          "status": "green",
+          "wait_in_30m": 1,
+          "status_in_30m": "green",
+          "promo_percent": 20,
+          "promo_type": "happy_hour"
+        },
+        "bar-solar": {
+          "wait_minutes": 2,
+          "queue_count": 8,
+          "status": "green",
+          "wait_in_30m": 1,
+          "status_in_30m": "green",
+          "promo_percent": 15,
+          "promo_type": "happy_hour"
+        },
+        "wc-arena": {
+          "wait_minutes": 2,
+          "queue_count": 8,
+          "status": "green",
+          "wait_in_30m": 1,
+          "status_in_30m": "green",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "wc-promenada": {
+          "wait_minutes": 2,
+          "queue_count": 8,
+          "status": "green",
+          "wait_in_30m": 1,
+          "status_in_30m": "green",
+          "promo_percent": 0,
+          "promo_type": null
+        },
+        "wc-nord": {
+          "wait_minutes": 1,
+          "queue_count": 4,
+          "status": "green",
+          "wait_in_30m": 1,
+          "status_in_30m": "green",
+          "promo_percent": 0,
+          "promo_type": null
+        }
+      }
+    }
+  }
+}

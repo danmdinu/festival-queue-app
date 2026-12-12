@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" preserveAspectRatio="none" class="nibmap" font-family="'Space Grotesk',Arial,sans-serif">
+<style>
+.nm-bg{fill:var(--nm-bg,#08080a)}.nm-fest{fill:var(--nm-fest,#0f0f13);stroke:var(--nm-festline,rgba(255,160,209,.4))}
+.nm-sea{fill:var(--nm-sea,#0a2231)}.nm-sand{fill:var(--nm-sand,#29231a)}
+.nm-road{stroke:var(--nm-road,#34343b)}.nm-roadc{stroke:var(--nm-roadc,#77777f)}.nm-street{stroke:var(--nm-street,#26262d)}
+.nm-rail{stroke:var(--nm-rail,#62626b)}.nm-zone{fill:var(--nm-zone,rgba(255,255,255,.035));stroke:var(--nm-zonel,rgba(255,255,255,.18))}
+.nm-lbl{fill:var(--nm-lbl,rgba(255,255,255,.66));font-family:'Inter Tight',Arial,sans-serif;font-weight:800;letter-spacing:.8px}
+.nm-st{fill:var(--nm-st,rgba(255,255,255,.52));font-weight:600}
+.nm-seal{fill:var(--nm-seal,rgba(188,231,255,.6))}.nm-wave{stroke:var(--nm-seal,rgba(188,231,255,.35))}
+</style>
+<rect class="nm-bg" width="360" height="440"/>
+<path class="nm-sand" d="M300 0H330C326 60 334 120 328 180S334 300 326 360 332 420 330 440H300Z"/>
+<path class="nm-sea" d="M330 0H360V440H330C332 420 326 360 334 300S328 180 334 120 326 60 330 0Z"/>
+<g fill="none" stroke-width="1" stroke-linecap="round" class="nm-wave" opacity=".6"><path d="M338 70q4-3 8 0t8 0"/><path d="M340 150q4-3 8 0t8 0"/><path d="M337 300q4-3 8 0t8 0"/><path d="M340 380q4-3 8 0t8 0"/></g>
+<text class="nm-seal" transform="translate(346 220) rotate(90)" text-anchor="middle" font-size="7.5" font-weight="800" letter-spacing="2">MAREA NEAGRĂ</text>
+<text class="nm-st" transform="translate(316 290) rotate(90)" text-anchor="middle" font-size="6.2">Plaja Costinești</text>
+<text class="nm-seal" x="346" y="16" text-anchor="middle" font-size="8" font-weight="800">N ↑</text>
+<line class="nm-road" x1="14" y1="0" x2="14" y2="440" stroke-width="12"/>
+<line class="nm-roadc" x1="14" y1="0" x2="14" y2="440" stroke-width=".8" stroke-dasharray="6 6"/>
+<text class="nm-lbl" transform="translate(16.3 150) rotate(-90)" text-anchor="middle" font-size="6.2">DN39 · Constanța ↔ Mangalia</text>
+<text class="nm-st" x="22" y="10" font-size="5.6">↑ Constanța</text><text class="nm-st" x="22" y="436" font-size="5.6">↓ Mangalia</text>
+<line class="nm-rail" x1="40" y1="0" x2="40" y2="440" stroke-width="1.4"/>
+<line class="nm-rail" x1="40" y1="0" x2="40" y2="440" stroke-width="6" stroke-dasharray="1 5"/>
+<text class="nm-st" transform="translate(35 250) rotate(-90)" text-anchor="middle" font-size="5.8">Calea Ferată</text>
+<path class="nm-street" d="M80 35H150" stroke-width="6" fill="none"/>
+<rect class="nm-zone" x="46" y="26" width="34" height="18" rx="4"/>
+<text class="nm-lbl" x="63" y="37.5" text-anchor="middle" font-size="5.6">GARA</text>
+<text class="nm-st" x="63" y="54" text-anchor="middle" font-size="5.8">Gara Costinești</text><text class="nm-st" x="63" y="62" text-anchor="middle" font-size="5.2">3 min pe jos</text>
+<path class="nm-street" d="M14 318H48" stroke-width="5" fill="none"/>
+<rect class="nm-zone" x="48" y="296" width="34" height="44" rx="6"/>
+<text class="nm-lbl" x="65" y="324" text-anchor="middle" font-size="14">P</text>
+<text class="nm-st" x="65" y="352" text-anchor="middle" font-size="5.8">Parcare DN39</text>
+<path class="nm-street" d="M14 404H110" stroke-width="8" fill="none"/>
+<text class="nm-st" x="58" y="419" text-anchor="middle" font-size="6.2">Str. Emil Costinescu</text>
+<text class="nm-st" x="58" y="428" text-anchor="middle" font-size="5" opacity=".7">dinspre Costinești</text>
+<rect class="nm-fest" x="88" y="22" width="212" height="404" rx="28" stroke-width="1.2" stroke-dasharray="4 4"/>
+<g fill="none" class="nm-street" stroke-linecap="round"><path d="M150 44C200 50 250 44 282 44" stroke-width="5"/><path d="M110 404C180 412 240 410 282 410" stroke-width="5"/><path d="M192 250H282" stroke-width="6"/></g>
+<ellipse cx="222" cy="118" rx="54" ry="44" fill="rgba(193,165,252,.08)" stroke="rgba(193,165,252,.5)" stroke-width="1"/>
+<path d="M190 84Q222 70 254 84" stroke="#c1a5fc" stroke-width="5" fill="none" stroke-linecap="round"/>
+<text x="222" y="121" text-anchor="middle" font-size="8" fill="#c1a5fc" font-family="'Inter Tight',Arial,sans-serif" font-weight="800" letter-spacing="1">NIBIRU ARENA</text>
+<text class="nm-st" x="222" y="131" text-anchor="middle" font-size="5.4">Main Stage · 30k</text>
+<rect x="258" y="228" width="44" height="26" rx="8" fill="rgba(255,160,209,.1)" stroke="rgba(255,160,209,.55)"/>
+<text x="280" y="243.5" text-anchor="middle" font-size="5.4" fill="#ffa0d1" font-family="'Inter Tight',Arial,sans-serif" font-weight="800">CENTER STAGE</text>
+<rect x="96" y="238" width="60" height="46" rx="10" fill="rgba(221,187,99,.08)" stroke="rgba(221,187,99,.45)"/>
+<text x="126" y="231" text-anchor="middle" font-size="6.2" fill="#ddbb63" font-family="'Inter Tight',Arial,sans-serif" font-weight="800">BEER GARDEN · URSUS</text>
+<rect class="nm-zone" x="96" y="180" width="52" height="30" rx="8"/>
+<text class="nm-lbl" x="122" y="194" text-anchor="middle" font-size="5.8">THE FOOL</text><text class="nm-st" x="122" y="202" text-anchor="middle" font-size="5">Comedy</text>
+<rect class="nm-zone" x="224" y="300" width="50" height="40" rx="10"/>
+<text class="nm-lbl" x="249" y="295" text-anchor="middle" font-size="5.8">FOOD COURT</text>
+<rect class="nm-zone" x="96" y="74" width="48" height="42" rx="10"/>
+<rect class="nm-zone" x="196" y="372" width="48" height="24" rx="8"/>
+<text class="nm-lbl" x="220" y="386.5" text-anchor="middle" font-size="5.6">HYPE PLAY</text>
+<g class="nm-zone" fill="none" stroke-width="1"><circle cx="118" cy="338" r="14"/><path d="M104 338H132M118 324V352M108 328 128 348M128 328 108 348"/></g>
+<text class="nm-st" x="118" y="362" text-anchor="middle" font-size="5.2">Roata 40m</text>
+<path id="nm-aleea" d="M110 398C150 360 196 318 192 250S170 100 150 30" fill="none" stroke="#c1a5fc" stroke-width="11" opacity=".13" stroke-linecap="round"/>
+<path d="M110 398C150 360 196 318 192 250S170 100 150 30" fill="none" stroke="#c1a5fc" stroke-width="3.2" opacity=".9" stroke-linecap="round"/>
+<g><circle cx="134" cy="377" r="2.6" fill="#ffa0d1"/><circle cx="166" cy="346" r="3.2" fill="#bce7ff"/><circle cx="188" cy="302" r="2.4" fill="#ddbb63"/><circle cx="189" cy="206" r="5" fill="#ddbb63"/><circle cx="179" cy="150" r="3.6" fill="#c1a5fc"/><ellipse cx="179" cy="150" rx="7" ry="2" fill="none" stroke="#c1a5fc" stroke-width=".8"/><circle cx="163" cy="88" r="3" fill="#74ca3b"/></g>
+<text font-size="6.2" fill="#c1a5fc" font-weight="700" dy="-6"><textPath href="#nm-aleea" startOffset="40%">Aleea Sistemului Solar</textPath></text>
+<path id="nm-prom" d="M282 44C286 120 278 200 282 260S286 360 282 410" fill="none" stroke="#ffa0d1" stroke-width="9" opacity=".12"/>
+<path d="M282 44C286 120 278 200 282 260S286 360 282 410" fill="none" stroke="#ffa0d1" stroke-width="3" stroke-dasharray=".1 6" stroke-linecap="round"/>
+<text font-size="6" fill="#ffa0d1" font-weight="700" dy="-5"><textPath href="#nm-prom" startOffset="62%">Promenada NIBIRU · The Walk</textPath></text>
+<g fill="#ffa0d1"><rect x="100" y="400" width="20" height="4" rx="2"/><rect x="140" y="24" width="20" height="4" rx="2"/></g>
+</svg>
