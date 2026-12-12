@@ -22,7 +22,9 @@ export function WaitTab({ kpi, stands, trail }: { kpi: DashboardKpis; stands: St
         <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/50">Timp mediu general</p>
         <p className="mt-2 font-display text-5xl font-extrabold tabular-nums">{formatMin(kpi.generalAvgWait)}</p>
         <p className="mt-2 max-w-2xl text-sm text-white/60">
-          Media aritmetică a celor {stands.length} puncte. Timpul unui punct = oameni în coadă ÷ ritm de servire.
+          Media aritmetică a celor {stands.length} puncte. Timpul unui punct = oameni în coadă ÷ ritm de servire. Estimarea merge din
+          prima zi și fără POS, din ritmul de servire măsurat pe tip de stand. Festivalurile mari folosesc un singur sistem cashless
+          al organizatorului, nu integrări separate per vendor.
         </p>
         <dl className="mt-4 grid gap-3 sm:grid-cols-3">
           <div>

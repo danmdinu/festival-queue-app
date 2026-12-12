@@ -26,12 +26,13 @@ export const PEAKS: Record<string, Peak> = {
 
 /** Corridors a long queue can block. */
 export const CORRIDORS: Record<string, string> = {
-  "poarta-nord": "culoarul de intrare spre Main Stage",
-  "main-stage-bar": "culoarul de acces la scenă",
-  "nebula-grill": "aleea din Food Court Nord",
-  "cashless-plaza": "trecerea prin piața centrală",
-  "intrare-sud": "culoarul de check-in sud",
-  "toalete-main-stage": "accesul la toaletele de lângă Main Stage",
+  "gate-nord": "culoarul Acces Rapid Nord",
+  "gate-sud": "culoarul Acces Rapid Sud",
+  "bar-arena": "culoarul de la NIBIRU Arena",
+  "bar-central": "culoarul de la NIBIRU Central Stage",
+  "food-pizzamafia": "aleea Music Spot",
+  "food-lamici": "aleea Food Corner Nord",
+  "wc-arena": "accesul la Toalete NIBIRU Arena",
 };
 
 export type StageSet = {
@@ -45,24 +46,24 @@ export type StageSet = {
 export const STAGE_SETS: StageSet[] = [
   {
     id: "beach-set",
-    stage: "Beach Stage",
-    title: "Set de apus",
+    stage: "NIBIRU Arena",
+    title: "Set de seară",
     endsInMin: 7,
-    rush: "Beach Bar și Poarta Plajă",
+    rush: "Bar NIBIRU Arena și Acces Sud",
   },
   {
     id: "main-headliner",
-    stage: "Main Stage",
+    stage: "NIBIRU Central Stage",
     title: "Headliner",
     endsInMin: 18,
-    rush: "barurile din jur și food court-ul",
+    rush: "Bar Central Stage și Pizza Mafia · Music Spot",
   },
   {
     id: "nebula-tent",
-    stage: "Nebula Tent",
+    stage: "Piațeta Nibiru",
     title: "Actul de seară",
     endsInMin: 41,
-    rush: "Food Court Nord și Garden Bar",
+    rush: "La Mici · Food Corner Nord și Bar The Fool",
   },
 ];
 

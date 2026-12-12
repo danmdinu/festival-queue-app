@@ -71,7 +71,8 @@ export function MoneyTab({ kpi, stands }: { kpi: DashboardKpis; stands: Stand[] 
         <p className="mt-1 max-w-3xl text-sm text-white/60">
           Sumele în RON sunt un scenariu simulat. Încasările sunt preț × bucăți, doar la Food și Bar. Pierderea pe oră pornește când
           așteptarea trece de 10 min: oameni/oră = ritm × 60 × min(0,55, (W − 8) / 20), înmulțit cu prețul produsului. Intrările și
-          utilitățile, inclusiv toaletele, adaugă 0.
+          utilitățile, inclusiv toaletele, adaugă 0. Cashless-ul e un singur sistem al organizatorului, nu câte o integrare per vendor.
+          Fără POS, așteptarea se estimează din prima zi după ritmul de servire al tipului de stand.
         </p>
       </div>
 
