@@ -67,6 +67,7 @@ export type Totals = {
   picked: number;
   balkPeoplePerHour: number;
   balkRonPerHour: number;
+  revenue: number;
 };
 
 export function totals(stands: Stand[]): Totals {
@@ -80,7 +81,8 @@ export function totals(stands: Stand[]): Totals {
   const balk = stands.map(balking);
   const balkPeoplePerHour = balk.reduce((sum, row) => sum + row.peoplePerHour, 0);
   const balkRonPerHour = balk.reduce((sum, row) => sum + row.lostRonPerHour, 0);
-  return { people, avgWait, placed, picked, balkPeoplePerHour, balkRonPerHour };
+  const revenue = stands.reduce((sum, stand) => sum + standRevenue(stand), 0);
+  return { people, avgWait, placed, picked, balkPeoplePerHour, balkRonPerHour, revenue };
 }
 
 export function formatNum(value: number, max = 1): string {
@@ -136,6 +138,12 @@ export function standRevenue15(stand: Stand): number {
 
 export function standRevenueToday(stand: Stand): number {
   return stand.live.products.reduce((sum, product) => sum + productRevenue(product, "unitsSold"), 0);
+}
+
+/** Running takings for one location: products sold so far, or POS ticket when the stand has no menu. */
+export function standRevenue(stand: Stand): number {
+  if (stand.live.products.length > 0) return standRevenueToday(stand);
+  return stand.live.ordersPicked15 * stand.avgTicketRon;
 }
 
 export type ProductRollup = {
