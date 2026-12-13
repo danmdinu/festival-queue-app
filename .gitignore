@@ -4,3 +4,14 @@ prototype/node_modules/
 prototype/dist/
 tech-poc/node_modules/
 tech-poc/dist/
+
+# Local secrets. Placeholders belong in .env.example only.
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+id_rsa
+id_ed25519
+credentials.json
