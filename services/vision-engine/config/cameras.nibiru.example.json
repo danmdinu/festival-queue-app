@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "festival": "NIBIRU 2026",
+  "note": "Placeholder geometry for the five points below, drawn as if the snapshot were 1280×720. These polygons are not a surveyed camera mount. At install, draw the queue corridor on a real snapshot and replace polygon_points. perspective_scale is meters per pixel on the ground plane, from a known distance in that same frame; 0.02 is a placeholder, not a measurement. URLs use the documentation network 192.0.2.0/24 and must be replaced with each camera's snapshot or RTSP address. point_id values match the NIBIRU 2026 catalog ids.",
+  "points": {
+    "cam-food-pizzamafia": "Pizza Mafia · Music Spot",
+    "cam-food-lamici": "La Mici · Food Corner Nord",
+    "cam-bar-arena": "Bar NIBIRU Arena",
+    "cam-gate-sud": "Acces Sud",
+    "cam-gate-nord": "Acces Nord"
+  },
+  "cameras": [
+    {
+      "camera_id": "cam-food-pizzamafia",
+      "point_id": "food-pizzamafia",
+      "rtsp_or_snapshot_url": "http://192.0.2.11/snapshot.jpg",
+      "polygon_points": [[420, 680], [760, 680], [700, 260], [500, 260]],
+      "perspective_scale": 0.02
+    },
+    {
+      "camera_id": "cam-food-lamici",
+      "point_id": "food-lamici",
+      "rtsp_or_snapshot_url": "http://192.0.2.12/snapshot.jpg",
+      "polygon_points": [[180, 700], [520, 700], [480, 300], [240, 320]],
+      "perspective_scale": 0.02
+    },
+    {
+      "camera_id": "cam-bar-arena",
+      "point_id": "bar-arena",
+      "rtsp_or_snapshot_url": "rtsp://192.0.2.13/bar",
+      "polygon_points": [[300, 700], [980, 700], [860, 220], [420, 220]],
+      "perspective_scale": 0.02
+    },
+    {
+      "camera_id": "cam-gate-sud",
+      "point_id": "gate-sud",
+      "rtsp_or_snapshot_url": "http://192.0.2.14/snapshot.jpg",
+      "polygon_points": [[460, 710], [820, 710], [760, 80], [520, 80]],
+      "perspective_scale": 0.02
+    },
+    {
+      "camera_id": "cam-gate-nord",
+      "point_id": "gate-nord",
+      "rtsp_or_snapshot_url": "http://192.0.2.15/snapshot.jpg",
+      "polygon_points": [[400, 700], [900, 700], [820, 120], [500, 140]],
+      "perspective_scale": 0.02
+    }
+  ]
+}
