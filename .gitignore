@@ -4,6 +4,10 @@ prototype/node_modules/
 prototype/dist/
 tech-poc/node_modules/
 tech-poc/dist/
+node_modules/
+dist/
+*.tsbuildinfo
+.netlify
 
 # Local secrets. Placeholders belong in .env.example only.
 .env

@@ -1,0 +1,169 @@
+// Client schema for SlowNib. Apply packages/db/migrations/0001_init.sql to PostgreSQL.
+// Keep this file and that migration in lockstep. Do not store images, frames, or guest PII.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PointCategory {
+  food
+  bar
+  entry
+  utilities
+
+  @@map("point_category")
+}
+
+enum CameraStatus {
+  online
+  degraded
+  offline
+
+  @@map("camera_status")
+}
+
+enum EstimationSource {
+  service_rate_day1
+  cashless_calibrated
+
+  @@map("estimation_source")
+}
+
+enum AlertSeverity {
+  info
+  warning
+  critical
+
+  @@map("alert_severity")
+}
+
+enum AlertStatus {
+  open
+  acknowledged
+  resolved
+
+  @@map("alert_status")
+}
+
+enum AlertKind {
+  wait_threshold
+  crowd_surge
+
+  @@map("alert_kind")
+}
+
+/// One of the 60 official NIBIRU 2026 points.
+model FestivalPoint {
+  id                String        @id
+  name              String
+  category          PointCategory
+  subcategory       String
+  zone              String
+  walkZone          String        @map("walk_zone")
+  latitude          Float
+  longitude         Float
+  /// Day-1 measured throughput of the stand (people per minute), not per lane.
+  serviceRatePerMin Float         @map("service_rate_per_min")
+  openLanes         Int           @map("open_lanes")
+  maxLanes          Int           @map("max_lanes")
+  staffCount        Int           @map("staff_count")
+  capacityUnit      String        @map("capacity_unit")
+  waitWarningMin    Float         @default(12) @map("wait_warning_min")
+  waitCriticalMin   Float         @default(20) @map("wait_critical_min")
+  createdAt         DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  cameras   CameraNode[]
+  snapshots QueueSnapshot[]
+  cashless  CashlessTransactionBatch[]
+  alerts    OperationalAlert[]
+
+  @@index([category, zone])
+  @@index([walkZone])
+  @@map("festival_points")
+}
+
+model CameraNode {
+  id                  String       @id @db.Uuid
+  cameraId            String       @unique @map("camera_id")
+  pointId             String       @map("point_id")
+  snapshotIntervalSec Int          @map("snapshot_interval_sec")
+  roiPolygonJson      Json         @map("roi_polygon_json")
+  status              CameraStatus @default(offline)
+  lastSeenAt          DateTime?    @map("last_seen_at") @db.Timestamptz(3)
+  createdAt           DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  point     FestivalPoint   @relation(fields: [pointId], references: [id], onDelete: Cascade)
+  snapshots QueueSnapshot[]
+
+  @@index([pointId])
+  @@map("camera_nodes")
+}
+
+model QueueSnapshot {
+  id                         String           @id @db.Uuid
+  cameraId                   String           @map("camera_id")
+  pointId                    String           @map("point_id")
+  capturedAt                 DateTime         @map("captured_at") @db.Timestamptz(3)
+  headCount                  Int              @map("head_count")
+  densityScore               Float            @map("density_score")
+  confidence                 Float
+  estimatedWaitMin           Float            @map("estimated_wait_min")
+  estimationSource           EstimationSource @map("estimation_source")
+  effectiveServiceRatePerMin Float            @map("effective_service_rate_per_min")
+  ingestedAt                 DateTime         @default(now()) @map("ingested_at") @db.Timestamptz(3)
+
+  camera CameraNode    @relation(fields: [cameraId], references: [cameraId], onDelete: Restrict)
+  point  FestivalPoint @relation(fields: [pointId], references: [id], onDelete: Cascade)
+
+  @@index([pointId, capturedAt])
+  @@index([cameraId, capturedAt])
+  @@map("queue_snapshots")
+}
+
+/// Stand-level throughput from the single organizer cashless system.
+model CashlessTransactionBatch {
+  id                       String   @id @db.Uuid
+  sourceSystem             String   @default("nibiru-organizer-cashless") @map("source_system")
+  pointId                  String   @map("point_id")
+  windowStart              DateTime @map("window_start") @db.Timestamptz(3)
+  windowEnd                DateTime @map("window_end") @db.Timestamptz(3)
+  transactionCount         Int      @map("transaction_count")
+  servedCount              Int      @map("served_count")
+  grossAmountRon           Decimal? @map("gross_amount_ron") @db.Decimal(12, 2)
+  derivedServiceRatePerMin Float    @map("derived_service_rate_per_min")
+  externalBatchId          String?  @unique @map("external_batch_id")
+  receivedAt               DateTime @default(now()) @map("received_at") @db.Timestamptz(3)
+
+  point FestivalPoint @relation(fields: [pointId], references: [id], onDelete: Cascade)
+
+  @@index([pointId, windowEnd])
+  @@map("cashless_transaction_batches")
+}
+
+model OperationalAlert {
+  id                String        @id @db.Uuid
+  pointId           String        @map("point_id")
+  kind              AlertKind
+  severity          AlertSeverity
+  status            AlertStatus   @default(open)
+  title             String
+  message           String
+  recommendedAction String        @map("recommended_action")
+  headCount         Int           @map("head_count")
+  estimatedWaitMin  Float         @map("estimated_wait_min")
+  createdAt         DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  acknowledgedAt    DateTime?     @map("acknowledged_at") @db.Timestamptz(3)
+  resolvedAt        DateTime?     @map("resolved_at") @db.Timestamptz(3)
+
+  point FestivalPoint @relation(fields: [pointId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([pointId, kind])
+  @@map("operational_alerts")
+}

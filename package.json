@@ -1,0 +1,21 @@
+{
+  "name": "slownib",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/db",
+    "services/api"
+  ],
+  "scripts": {
+    "generate": "npm run generate -w @slownib/db",
+    "build": "npm run build -w @slownib/db && npm run build -w @slownib/api",
+    "typecheck": "npm run typecheck -w @slownib/db && npm run build -w @slownib/db && npm run typecheck -w @slownib/api",
+    "test": "npm run build -w @slownib/db && npm run test -w @slownib/api",
+    "seed": "npm run seed -w @slownib/db",
+    "db:migrate": "npm run db:migrate -w @slownib/db",
+    "start": "npm run start -w @slownib/api"
+  }
+}

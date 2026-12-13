@@ -1,0 +1,72 @@
+# Local SlowNib stack: PostgreSQL, the API, and the vision engine.
+# Copy .env.example to .env first. YOLO weights stay out of git; mount them
+# into vision-engine when that image runs a real detector.
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-slownib}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-slownib}
+      POSTGRES_DB: ${POSTGRES_DB:-slownib}
+    ports:
+      - "5432:5432"
+    volumes:
+      - slownib_pg:/var/lib/postgresql/data
+      - ./packages/db/migrations/0001_init.sql:/docker-entrypoint-initdb.d/0001_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-slownib} -d ${POSTGRES_DB:-slownib}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-slownib}:${POSTGRES_PASSWORD:-slownib}@postgres:5432/${POSTGRES_DB:-slownib}
+      API_PORT: "3000"
+      HOST: 0.0.0.0
+      INGEST_TOKEN: ${INGEST_TOKEN:-change-me}
+      SEED_ON_BOOT: "true"
+      MIGRATE_ON_BOOT: "true"
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+    ports:
+      - "${API_PORT:-3000}:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 25s
+
+  # Implementation lives in services/vision-engine (separate package).
+  # It posts JSON telemetry to the API and does not upload frames.
+  vision-engine:
+    build:
+      context: ./services/vision-engine
+      dockerfile: Dockerfile
+    image: slownib-vision-engine:local
+    environment:
+      API_BASE: http://api:3000
+      SNAPSHOT_INGEST_URL: http://api:3000/api/v1/snapshots/ingest
+      CASHLESS_EVENTS_URL: http://api:3000/api/v1/cashless/events
+      INGEST_TOKEN: ${INGEST_TOKEN:-change-me}
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  slownib_pg:
