@@ -133,6 +133,11 @@ function handler(req, res) {
       res.end();
       return;
     }
+    const localRoot = path.join(publicDir, "tech-poc");
+    if (!fs.existsSync(localRoot)) {
+      send(req, res, 404, "Nu am găsit pagina.", "text/plain; charset=utf-8");
+      return;
+    }
     if (rawPath === "/tech-poc") {
       res.writeHead(308, { Location: "/tech-poc/" });
       res.end();
