@@ -1,0 +1,15 @@
+.git
+**/.git
+**/node_modules
+**/dist
+.env
+.env.*
+**/*.tsbuildinfo
+router
+prototype
+client-prototype
+tech-poc
+poc
+docs
+mobile
+backend
